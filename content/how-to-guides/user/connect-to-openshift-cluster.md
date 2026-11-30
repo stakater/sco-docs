@@ -159,27 +159,28 @@ If it names another interface, find what owns the range, for example with `ip -b
 
 ### If Pages Hang or Load Only Partly
 
-The mesh tunnel has a default MTU of 1280. When your connection to the cluster is relayed rather than direct, the path can carry less than that, and larger packets are dropped without an error. Small requests still get through, so the symptoms are misleading:
+The mesh tunnel has a default MTU of 1280. A relayed connection, or a VPN between you and the cluster, can carry less than that. The platform adjusts the packet size of connections to your clusters so they fit, and you can keep the default.
+
+On an older platform version, or on a path narrower than the platform allows for, larger packets are dropped without an error. Small requests still get through, so the symptoms are misleading:
 
 - `netbird status` reads `Connected`, and `nslookup` and `curl` against the console succeed
 - the browser stays on a blank page, hangs on the redirect to the sign-in page, or loads the console frame without its content
 - `oc` commands that return a lot of output stall
 
-Check whether the connection is relayed and, on Linux, what the tunnel MTU is:
+Check the tunnel MTU on Linux. A value saved on an earlier connection stays in effect:
 
 ```bash
-netbird status -d | grep "Connection type"
 ip link show wt0 | grep -o "mtu [0-9]*"
 ```
 
-If the connection type is `Relayed`, reconnect with a smaller MTU:
+If the symptoms match, tell your platform administrator, and reconnect with a smaller MTU until it is fixed:
 
 ```bash
 netbird down
 netbird up --mtu 1200 --management-url=<management URL>
 ```
 
-You are usually not asked to sign in again. The setting is kept for later connections on that device.
+You are usually not asked to sign in again. The setting is kept for later connections on that device. To go back to the default later, run `netbird up --mtu 1280`.
 
 ## Step 4: Connect with the CLI
 
@@ -208,7 +209,7 @@ oc get projects
 | `Invalid parameter` or a CSRF token error on first sign-in | The sign-in expired before it completed | Open the console URL again; do not refresh |
 | `DNS address could not be found` for the console or the sign-in page | Your local resolver drops private-address answers | Per-domain public resolver entries, see [If the Console Does Not Resolve](#if-the-console-does-not-resolve) |
 | `No route to host` or an immediate connection failure while `netbird status` reads `Connected` | A local network (often Docker or a VPN) uses `172.30.0.0/16` and takes the traffic | Check `ip route get <address>`; remove or re-address the local network, see [If the Connection Fails Straight Away](#if-the-connection-fails-straight-away) |
-| Blank page, a hang on the sign-in redirect, or a console frame with no content, while `curl` to the same address works | MTU too large for a relayed mesh connection | Reconnect with `netbird up --mtu 1200`, see [If Pages Hang or Load Only Partly](#if-pages-hang-or-load-only-partly) |
+| Blank page, a hang on the sign-in redirect, or a console frame with no content, while `curl` to the same address works | MTU too large for the path to the cluster, on an older platform version or a narrow path | Tell your platform administrator; until then reconnect with `netbird up --mtu 1200`, see [If Pages Hang or Load Only Partly](#if-pages-hang-or-load-only-partly) |
 | Console or API times out, and `netbird status -d` shows a different management URL from the Mesh detail page | The device is still enrolled in another mesh (another region or organisation); a saved profile keeps its management URL | Create and select a profile for this mesh, see [Clusters in more than one region or organisation](#clusters-in-more-than-one-region-or-organisation) |
 | `oc login` times out against an IP | Connecting by address instead of name | Use `https://api.<cluster>.<base-domain>:6443` |
 | Signed in, console is empty | Network access only, through `<cluster>-mesh-access`, with no role | Add your group under `access.groups` on the claim |

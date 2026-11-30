@@ -92,9 +92,7 @@
   {
     "version": "docs-sco-footprint",
     "title": "docs-sco-footprint",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-release-notes-and-admin-config",
@@ -114,7 +112,9 @@
   {
     "version": "docs-mesh-mtu-fallback-sa9517",
     "title": "docs-mesh-mtu-fallback-sa9517",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-installation",

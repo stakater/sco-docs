@@ -112,7 +112,7 @@ NAME         READY   SYNCED   AGE
 my-project   True    True     2m
 ```
 
-In the console, the project shows **Ready** next to its name. Its detail page lists the quota and the network, and the address, sign-in role and folder of the project in your organisation's [Vault](../../api-reference/public-apis/vault.md#project-access):
+In the console, the project shows **Ready** next to its name. Its detail page lists the quota and the network, and the address, sign-in role and folder of the project in your organisation's Vault. To sign in and read the folder, see [Access the organisation Vault](access-vault.md).
 
 ![The detail page of a Ready project, showing its quota, network and Vault folder]({{ screenshot: project-detail }})
 

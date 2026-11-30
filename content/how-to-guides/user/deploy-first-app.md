@@ -99,7 +99,7 @@ kubectl apply -f project.yaml
 !!! note
     Grant the least-privileged role that does the job. Do **not** use `cluster-admin` in `access`: it gives full control of the project, including granting access to others and deleting it.
 
-In the console, the same project is created from **Projects** > **Create**:
+In the console, a project is created from **Projects** > **Create**. The screenshot shows the values from the [Create a Project](create-project.md) guide, not the ones in the YAML above:
 
 ![The Create a new project form, with the project name and the network CIDR filled in]({{ screenshot: project-create-filled }})
 

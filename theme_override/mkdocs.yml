@@ -71,6 +71,7 @@ nav:
       - Platform Operations:
           - installation/overview.md
           - installation/prerequisites.md
+          - installation/footprint.md
           - installation/openshift.md
           - installation/scobasic.md
           - installation/private-ca.md

@@ -12,7 +12,9 @@
   {
     "version": "renovate-0.1-dotenv-17.x-lockfile",
     "title": "renovate-0.1-dotenv-17.x-lockfile",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "renovate-main-node-26.x",
@@ -117,9 +119,7 @@
   {
     "version": "ci-screenshots-capture-retry",
     "title": "ci-screenshots-capture-retry",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "architecture",

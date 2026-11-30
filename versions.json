@@ -92,6 +92,11 @@
     "aliases": []
   },
   {
+    "version": "docs-sco-footprint",
+    "title": "docs-sco-footprint",
+    "aliases": []
+  },
+  {
     "version": "docs-release-notes-and-admin-config",
     "title": "docs-release-notes-and-admin-config",
     "aliases": []

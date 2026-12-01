@@ -57,21 +57,18 @@ the `viewport:` block of every flow so all captures come out the same size.
 | Flow | Docs page | Images |
 |---|---|---|
 | `login` | `accessing-the-console.md`, `dashboard.md`, `overview.md` | `login-org-slug`, `dashboard-org-stats`, `sidebar-resources`, `user-menu` |
-| `projects` | `projects.md` | `project-list`, `project-create` |
+| `projects` | `projects.md`, `create-project.md`, `deploy-first-app.md` | `project-list`, `project-create`, `project-create-filled`, `project-detail` |
 | `resources` | `resources.md`, `overview.md` | `resource-list`, `resource-detail`, `create-form-standard`, `resource-detail-1`, `detail-advanced` |
 | `iam` | `create-iam-user.md`, `create-iam-group.md` | `iam-users-list`, `iam-user-create`, `iam-group-create`, `iam-group-create-members`, `iam-group-detail` |
 | `mesh` | `create-mesh.md` | `mesh-list`, `mesh-create`, `mesh-detail` |
 | `clusters` | `provision-openshift-cluster.md`, `connect-to-openshift-cluster.md` | `cluster-list`, `cluster-create-standard`, `cluster-create-advanced`, `cluster-detail`, `cluster-detail-advanced` |
 | `s3` | `create-s3-bucket.md` | `s3-create`, `s3-list`, `s3-detail` |
+| `vm` | `provision-virtual-machine.md` | `vm-create-standard`, `vm-create-advanced`, `vm-list`, `vm-detail` |
 | `postgres` | `create-postgres.md` | `postgres-create`, `postgres-create-advanced`, `postgres-list`, `postgres-detail` |
 | `vault` | `access-vault.md` | `vault-list`, `vault-detail` |
 | `windows-vm` | `provision-windows-virtual-machine.md` | `windows-vm-create`, `windows-vm-list`, `windows-vm-detail` |
-| none (taken by hand) | `create-postgres.md` | `vault-oidc-sign-in`, `vault-database-credentials` |
 
-`dashboard-org-stats`, `create-form-standard`, `cluster-list`, `cluster-detail` and `mesh-detail` are each referenced by two pages.
-
-The two `vault-*` images show the Vault's own web UI, which no flow opens. A capture run
-does not refresh them; retake them by hand when that UI changes.
+`dashboard-org-stats`, `create-form-standard`, `sidebar-resources`, `project-create-filled`, `cluster-list`, `cluster-detail` and `mesh-detail` are each referenced by two pages.
 
 The `iam`, `mesh` and `clusters` flows cover how-to guides rather than console pages, so
 they carry a console section into a `kubectl`-first guide. They are still read-only: a
@@ -122,6 +119,7 @@ The flows create nothing, but they do need somewhere to point and something to s
   `DOCS_PROJECT_PLURAL`, `DOCS_USER_PLURAL`, `DOCS_MESH_PLURAL`) — an empty list renders
   an empty state and no table, which fails the capture rather than publishing a
   screenshot of "No <resources>"
+- the project named in `DOCS_PROJECT_NAME`, Ready, for the project detail shot
 - the resource named in `DOCS_VM_NAME`, used for the detail, delete-panel and
   Advanced shots so all three agree
 - the bucket named in `DOCS_S3_NAME`, Ready, created through the console in the same
@@ -145,10 +143,18 @@ console is reachable only over the organization mesh, and a CI runner is not on 
 Those images are static files under `content/how-to-guides/user/images/`
 (`hosted-cluster-console.png`, `hosted-cluster-console-user-menu.png`).
 
+Two more static files there are taken by hand, for `create-postgres.md`:
+`vault-oidc-sign-in.png` and `vault-database-credentials.png`. They show the web UI of
+the Vault, which no flow opens. Retake them by hand when that UI changes.
+
+Keep hand-taken images out of `screenshots/captured/` and link them with a plain path,
+not a `{{ screenshot: ... }}` directive: a capture run empties `captured/` before it
+starts, so anything a flow does not write is deleted.
+
 Retake them from a device enrolled in the `CONSOLE_ORG` mesh with the flow in
 `screenshots/local/`, which `capture.sh` never runs. The container needs the host
-network to use the mesh, and a relayed connection needs `netbird up --mtu 1200` first,
-or the browser hangs on the sign-in redirect:
+network to use the mesh. Leave the tunnel at the default MTU of 1280; if the browser hangs
+on the sign-in redirect, see "If Pages Hang or Load Only Partly" in the connect guide:
 
 ```sh
 mkdir -p /tmp/mesh-shots && chmod 0777 /tmp/mesh-shots

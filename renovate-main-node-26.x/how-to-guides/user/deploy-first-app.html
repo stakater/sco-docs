@@ -6352,6 +6352,8 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> <
 <p class="admonition-title">Note</p>
 <p>Grant the least-privileged role that does the job. Do <strong>not</strong> use <code>cluster-admin</code> in <code>access</code>: it gives full control of the project, including granting access to others and deleting it.</p>
 </div>
+<p>In the console, a project is created from <strong>Projects</strong> &gt; <strong>Create</strong>. The screenshot shows the values from the <a href="create-project.html">Create a Project</a> guide, not the ones in the YAML above:</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/generated/project-create-filled.png" data-desc-position="bottom"><img alt="The Create a new project form, with the project name and the network CIDR filled in" src="../../images/generated/project-create-filled.png"></a></p>
 <p>See the full guide: <a href="create-project.html">Create a Project</a></p>
 <h2 id="step-3-provision-a-virtual-machine-with-your-application">Step 3: Provision a Virtual Machine with Your Application<a class="headerlink" href="#step-3-provision-a-virtual-machine-with-your-application" title="Permanent link">#</a></h2>
 <p>Switch to the new project's kubeconfig (see <a href="../../cloud-user-guide/kubectl-access/setup-kubectl.html">Set Up kubectl Access</a>). Deploy a VM whose cloud-init installs and starts a small web application on port <code>8080</code>, and turn on its Mesh Route:</p>
@@ -6384,6 +6386,8 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> <
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>vm.yaml
 </code></pre></div>
+<p>In the console, virtual machines and the other services of the project are in the sidebar. Each entry opens to <strong>All</strong> and <strong>Create</strong>:</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/generated/sidebar-resources.png" data-desc-position="bottom"><img alt="The sidebar with resource groups expanded to show All and Create entries" src="../../images/generated/sidebar-resources.png"></a></p>
 <p>Replace the <code>write_files</code> and <code>runcmd</code> entries with the commands that install and start your own application.</p>
 <p>Wait for the VM to be Ready and note its private IP address:</p>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>virtualmachine<span class="w"> </span>app-server

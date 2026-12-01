@@ -6520,21 +6520,21 @@ route<span class="w"> </span>-n<span class="w"> </span>get<span class="w"> </spa
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"default-address-pools"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10.200.0.0/16"</span><span class="p">,</span><span class="w"> </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="p">}]}</span>
 </code></pre></div>
 <h3 id="if-pages-hang-or-load-only-partly">If Pages Hang or Load Only Partly<a class="headerlink" href="#if-pages-hang-or-load-only-partly" title="Permanent link">#</a></h3>
-<p>The mesh tunnel has a default MTU of 1280. When your connection to the cluster is relayed rather than direct, the path can carry less than that, and larger packets are dropped without an error. Small requests still get through, so the symptoms are misleading:</p>
+<p>The mesh tunnel has a default MTU of 1280. A relayed connection, or a VPN between you and the cluster, can carry less than that. The platform adjusts the packet size of connections to your clusters so they fit, and you can keep the default.</p>
+<p>On an older platform version, or on a path narrower than the platform allows for, larger packets are dropped without an error. Small requests still get through, so the symptoms are misleading:</p>
 <ul>
 <li><code>netbird status</code> reads <code>Connected</code>, and <code>nslookup</code> and <code>curl</code> against the console succeed</li>
 <li>the browser stays on a blank page, hangs on the redirect to the sign-in page, or loads the console frame without its content</li>
 <li><code>oc</code> commands that return a lot of output stall</li>
 </ul>
-<p>Check whether the connection is relayed and, on Linux, what the tunnel MTU is:</p>
-<div class="highlight"><pre><span></span><code>netbird<span class="w"> </span>status<span class="w"> </span>-d<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"Connection type"</span>
-ip<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>wt0<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-o<span class="w"> </span><span class="s2">"mtu [0-9]*"</span>
+<p>Check the tunnel MTU on Linux. A value saved on an earlier connection stays in effect:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>wt0<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-o<span class="w"> </span><span class="s2">"mtu [0-9]*"</span>
 </code></pre></div>
-<p>If the connection type is <code>Relayed</code>, reconnect with a smaller MTU:</p>
+<p>If the symptoms match, tell your platform administrator, and reconnect with a smaller MTU until it is fixed:</p>
 <div class="highlight"><pre><span></span><code>netbird<span class="w"> </span>down
 netbird<span class="w"> </span>up<span class="w"> </span>--mtu<span class="w"> </span><span class="m">1200</span><span class="w"> </span>--management-url<span class="o">=</span>&lt;management<span class="w"> </span>URL&gt;
 </code></pre></div>
-<p>You are usually not asked to sign in again. The setting is kept for later connections on that device.</p>
+<p>You are usually not asked to sign in again. The setting is kept for later connections on that device. To go back to the default later, run <code>netbird up --mtu 1280</code>.</p>
 <h2 id="step-4-connect-with-the-cli">Step 4: Connect with the CLI<a class="headerlink" href="#step-4-connect-with-the-cli" title="Permanent link">#</a></h2>
 <p>In the cluster console, open your user menu and choose <strong>Copy login command</strong> to get a token:</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/hosted-cluster-console-user-menu.png" data-desc-position="bottom"><img alt="The user menu in the cluster console, with Copy login command at the top" src="images/hosted-cluster-console-user-menu.png"></a></p>
@@ -6577,8 +6577,8 @@ oc<span class="w"> </span>get<span class="w"> </span>projects
 </tr>
 <tr>
 <td>Blank page, a hang on the sign-in redirect, or a console frame with no content, while <code>curl</code> to the same address works</td>
-<td>MTU too large for a relayed mesh connection</td>
-<td>Reconnect with <code>netbird up --mtu 1200</code>, see <a href="#if-pages-hang-or-load-only-partly">If Pages Hang or Load Only Partly</a></td>
+<td>MTU too large for the path to the cluster, on an older platform version or a narrow path</td>
+<td>Tell your platform administrator; until then reconnect with <code>netbird up --mtu 1200</code>, see <a href="#if-pages-hang-or-load-only-partly">If Pages Hang or Load Only Partly</a></td>
 </tr>
 <tr>
 <td>Console or API times out, and <code>netbird status -d</code> shows a different management URL from the Mesh detail page</td>

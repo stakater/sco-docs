@@ -85,13 +85,6 @@
     "aliases": []
   },
   {
-    "version": "docs-screenshots-s01-linux-vm",
-    "title": "docs-screenshots-s01-linux-vm",
-    "aliases": [
-      "latest"
-    ]
-  },
-  {
     "version": "docs-sco-footprint",
     "title": "docs-sco-footprint",
     "aliases": []

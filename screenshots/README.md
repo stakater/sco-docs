@@ -150,8 +150,8 @@ starts, so anything a flow does not write is deleted.
 
 Retake them from a device enrolled in the `CONSOLE_ORG` mesh with the flow in
 `screenshots/local/`, which `capture.sh` never runs. The container needs the host
-network to use the mesh, and a relayed connection needs `netbird up --mtu 1200` first,
-or the browser hangs on the sign-in redirect:
+network to use the mesh. Leave the tunnel at the default MTU of 1280; if the browser hangs
+on the sign-in redirect, see "If Pages Hang or Load Only Partly" in the connect guide:
 
 ```sh
 mkdir -p /tmp/mesh-shots && chmod 0777 /tmp/mesh-shots

@@ -12,9 +12,7 @@
   {
     "version": "renovate-0.1-dotenv-17.x-lockfile",
     "title": "renovate-0.1-dotenv-17.x-lockfile",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "renovate-main-node-26.x",
@@ -89,7 +87,9 @@
   {
     "version": "docs-screenshots-s01-linux-vm",
     "title": "docs-screenshots-s01-linux-vm",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-sco-footprint",

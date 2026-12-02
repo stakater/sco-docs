@@ -6360,11 +6360,11 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <h2 id="what-gets-created">What Gets Created<a class="headerlink" href="#what-gets-created" title="Permanent link">#</a></h2>
 <p>When you create an S3Bucket claim, the platform provisions:</p>
 <ul>
-<li>An <strong>S3-compatible bucket</strong> in the platform's object storage</li>
-<li><strong>Credentials in your organisation's Vault</strong>, at the path published in the claim's status</li>
+<li>An <strong>S3-compatible bucket</strong> in the platform's object storage, private by default</li>
+<li><strong>Access keys in your organisation's <a href="access-vault.html">Vault</a></strong>, in your project's folder, at the path published in the claim's status</li>
 </ul>
 <h2 id="in-the-console">In the Console<a class="headerlink" href="#in-the-console" title="Permanent link">#</a></h2>
-<p>Buckets are under <strong>Storage</strong> in the sidebar. The create form is as short as the claim below: a project and a name are all it asks for.</p>
+<p>Buckets are under <strong>Storage</strong> in the sidebar. The standard create form asks only for a project and a name, and creates a private bucket.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/generated/s3-create.png" data-desc-position="bottom"><img alt="The Create S3 Bucket form" src="../../images/generated/s3-create.png"></a></p>
 <h2 id="step-1-define-an-s3bucket-claim">Step 1: Define an S3Bucket Claim<a class="headerlink" href="#step-1-define-an-s3bucket-claim" title="Permanent link">#</a></h2>
 <p>Create a file named <code>bucket.yaml</code>:</p>
@@ -6373,9 +6373,29 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-bucket</span>
 <span class="nt">spec</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">parameters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
+<span class="w">  </span><span class="nt">parameters</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">private</span>
 </code></pre></div>
-<p><code>spec.parameters</code> is empty — sizing and backend configuration are handled by the platform. The claim itself has no user-tunable fields.</p>
+<p><code>access</code> is the only parameter:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>private</code> (default)</td>
+<td>The bucket is reachable only over your organisation's <a href="create-mesh.html">Mesh</a>.</td>
+</tr>
+<tr>
+<td><code>public</code></td>
+<td>The bucket is reachable from the internet.</td>
+</tr>
+</tbody>
+</table>
+<p>You cannot change <code>access</code> after the bucket is created. To switch, create a new bucket and copy the data across.</p>
 <h2 id="step-2-apply-the-claim">Step 2: Apply the Claim<a class="headerlink" href="#step-2-apply-the-claim" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>bucket.yaml
 </code></pre></div>
@@ -6389,20 +6409,67 @@ my-bucket   True     True    1m
 </code></pre></div>
 <p>The list in the console shows the same readiness:</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/generated/s3-list.png" data-desc-position="bottom"><img alt="The S3 Buckets list in the console" src="../../images/generated/s3-list.png"></a></p>
-<p>Open the bucket to see its endpoint and generated bucket name, with the Vault path holding the credentials further down the page:</p>
+<p>Open the bucket to see its endpoint and generated bucket name:</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/generated/s3-detail.png" data-desc-position="bottom"><img alt="An S3 Bucket detail page, showing the endpoint and bucket name" src="../../images/generated/s3-detail.png"></a></p>
 <p>Or inspect the same values with <code>kubectl</code>:</p>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>s3bucket<span class="w"> </span>my-bucket<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.bucket}'</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"my-bucket-0c1a2b3c"</span><span class="p">,</span><span class="nt">"endpoint"</span><span class="p">:</span><span class="s2">"s3.apps.example.stakater.cloud"</span><span class="p">,</span><span class="nt">"credentialsRef"</span><span class="p">:{</span><span class="nt">"vault"</span><span class="p">:</span><span class="s2">"https://bao.acme.mesh.example.stakater.cloud"</span><span class="p">,</span><span class="nt">"mount"</span><span class="p">:</span><span class="s2">"services"</span><span class="p">,</span><span class="nt">"path"</span><span class="p">:</span><span class="s2">"my-project/s3bucket/my-bucket"</span><span class="p">}}</span>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"my-bucket-0c1a2b3c"</span><span class="p">,</span><span class="nt">"endpoint"</span><span class="p">:</span><span class="s2">"s3.example.stakater.cloud"</span><span class="p">,</span><span class="nt">"access"</span><span class="p">:</span><span class="s2">"private"</span><span class="p">,</span><span class="nt">"credentials"</span><span class="p">:{</span><span class="nt">"delivered"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">"message"</span><span class="p">:</span><span class="s2">"Stored in your organization's OpenBao"</span><span class="p">,</span><span class="nt">"secretPath"</span><span class="p">:</span><span class="s2">"stakater/projects/acme-my-project/buckets/my-bucket"</span><span class="p">,</span><span class="nt">"secretStore"</span><span class="p">:</span><span class="s2">"acme-bao"</span><span class="p">}}</span>
 </code></pre></div>
 <h2 id="step-4-read-the-credentials">Step 4: Read the Credentials<a class="headerlink" href="#step-4-read-the-credentials" title="Permanent link">#</a></h2>
-<p>The platform stores the credentials in your organisation's Vault at <code>status.bucket.credentialsRef</code>. Open the Vault URL in a browser (from a Mesh-enrolled device) and navigate to the <code>services</code> secret engine, or use the CLI:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">BAO_ADDR</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>s3bucket<span class="w"> </span>my-bucket<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.bucket.credentialsRef.vault}'</span><span class="k">)</span>
-bao<span class="w"> </span>login<span class="w"> </span>-method<span class="o">=</span>oidc
-bao<span class="w"> </span>kv<span class="w"> </span>get<span class="w"> </span>-mount<span class="o">=</span>services<span class="w"> </span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>s3bucket<span class="w"> </span>my-bucket<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.bucket.credentialsRef.path}'</span><span class="k">)</span>
+<p>The platform generates the bucket's access keys and stores them in your organisation's <a href="access-vault.html">Vault</a>, in your project's folder. <code>status.bucket.credentials</code> names the exact path:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>s3bucket<span class="w"> </span>my-bucket<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.bucket.credentials}'</span>
 </code></pre></div>
-<p>Keys match the AWS SDK / CLI environment variable convention:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"delivered"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">"message"</span><span class="p">:</span><span class="s2">"Stored in your organization's OpenBao"</span><span class="p">,</span><span class="nt">"secretPath"</span><span class="p">:</span><span class="s2">"stakater/projects/acme-my-project/buckets/my-bucket"</span><span class="p">,</span><span class="nt">"secretStore"</span><span class="p">:</span><span class="s2">"acme-bao"</span><span class="p">}</span>
+</code></pre></div>
+<p>Read the path from left to right:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stakater</code></td>
+<td>The secrets engine (mount) that holds your organisation's secrets</td>
+</tr>
+<tr>
+<td><code>projects/acme-my-project</code></td>
+<td>Your project's folder, named <code>&lt;organisation&gt;-&lt;project&gt;</code></td>
+</tr>
+<tr>
+<td><code>buckets/my-bucket</code></td>
+<td>The entry for this bucket</td>
+</tr>
+</tbody>
+</table>
+<p>Wait for <code>delivered</code> to be <code>true</code>, then read the entry. You need to sign in to the Vault with one of your project's roles first. Any role that can see the project folder works, including the read-only ones (see <a href="../../api-reference/public-apis/vault.html#project-access">Project access</a>).</p>
+<ol>
+<li>
+<p>Find the Vault address and your role:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>project<span class="w"> </span>my-project<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.openbao}'</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"available"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">"address"</span><span class="p">:</span><span class="s2">"https://bao.acme.mesh.example.com"</span><span class="p">,</span><span class="nt">"secretPath"</span><span class="p">:</span><span class="s2">"stakater/projects/acme-my-project/"</span><span class="p">,</span><span class="nt">"roles"</span><span class="p">:[</span><span class="s2">"acme-my-project-rw"</span><span class="p">],</span><span class="nt">"message"</span><span class="p">:</span><span class="s2">"Log in to your organization's OpenBao with OIDC and one of the listed roles"</span><span class="p">}</span>
+</code></pre></div>
+</li>
+<li>
+<p>Read the keys in the web UI or the CLI.</p>
+<p><strong>Web UI:</strong> open the address, choose method <strong>OIDC</strong>, enter your role in <strong>Role</strong>, and sign in. Then open <strong>Secrets engines</strong> → <code>stakater</code> → <code>projects</code> → <code>acme-my-project</code> → <code>buckets</code> → <code>my-bucket</code>.</p>
+<p><strong>CLI:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">BAO_ADDR</span><span class="o">=</span>https://bao.acme.mesh.example.com
+bao<span class="w"> </span>login<span class="w"> </span>-method<span class="o">=</span>oidc<span class="w"> </span><span class="nv">role</span><span class="o">=</span>acme-my-project-rw
+bao<span class="w"> </span>kv<span class="w"> </span>get<span class="w"> </span>-mount<span class="o">=</span>stakater<span class="w"> </span>projects/acme-my-project/buckets/my-bucket
+</code></pre></div>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Signing in without a role succeeds but shows you nothing in your project's folder. A sign-in lasts one hour; sign in again with the role if the Vault stops showing the folder.</p>
+</div>
+<p>If <code>delivered</code> is <code>false</code>, the <code>message</code> field says why — most often, the organisation has no Vault.</p>
+<p>The entry holds two keys, named after the AWS SDK and CLI environment variables:</p>
 <table>
 <thead>
 <tr>
@@ -6419,25 +6486,17 @@ bao<span class="w"> </span>kv<span class="w"> </span>get<span class="w"> </span>
 <td><code>AWS_SECRET_ACCESS_KEY</code></td>
 <td>Secret key</td>
 </tr>
-<tr>
-<td><code>BUCKET_NAME</code></td>
-<td>Bucket name (same as <code>status.bucket.name</code>)</td>
-</tr>
-<tr>
-<td><code>BUCKET_HOST</code></td>
-<td>S3 endpoint host (same as <code>status.bucket.endpoint</code>)</td>
-</tr>
-<tr>
-<td><code>BUCKET_PORT</code></td>
-<td>S3 endpoint port</td>
-</tr>
 </tbody>
 </table>
+<p>The bucket name and endpoint are not in the Vault entry. Take them from <code>status.bucket.name</code> and <code>status.bucket.endpoint</code>.</p>
 <h3 id="mount-the-credentials-into-a-workload">Mount the credentials into a workload<a class="headerlink" href="#mount-the-credentials-into-a-workload" title="Permanent link">#</a></h3>
-<p>Create a Secret next to your workload from the Vault values, then reference it with <code>envFrom</code> so every key becomes an environment variable:</p>
-<div class="highlight"><pre><span></span><code>bao<span class="w"> </span>kv<span class="w"> </span>get<span class="w"> </span>-mount<span class="o">=</span>services<span class="w"> </span>-format<span class="o">=</span>json<span class="w"> </span>my-project/s3bucket/my-bucket<span class="w"> </span><span class="se">\</span>
+<p>Create a Secret next to your workload from the Vault keys and the bucket's status, then reference it with <code>envFrom</code> so every key becomes an environment variable:</p>
+<div class="highlight"><pre><span></span><code>bao<span class="w"> </span>kv<span class="w"> </span>get<span class="w"> </span>-mount<span class="o">=</span>stakater<span class="w"> </span>-format<span class="o">=</span>json<span class="w"> </span>projects/acme-my-project/buckets/my-bucket<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.data.data'</span><span class="w"> </span>&gt;<span class="w"> </span>creds.json
-kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-bucket<span class="w"> </span>--from-env-file<span class="o">=</span>&lt;<span class="o">(</span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'to_entries[] | "\(.key)=\(.value)"'</span><span class="w"> </span>creds.json<span class="o">)</span>
+kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-bucket<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-env-file<span class="o">=</span>&lt;<span class="o">(</span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'to_entries[] | "\(.key)=\(.value)"'</span><span class="w"> </span>creds.json<span class="o">)</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-literal<span class="o">=</span><span class="nv">BUCKET_NAME</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>s3bucket<span class="w"> </span>my-bucket<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.bucket.name}'</span><span class="k">)</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-literal<span class="o">=</span><span class="nv">BUCKET_HOST</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>s3bucket<span class="w"> </span>my-bucket<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.bucket.endpoint}'</span><span class="k">)</span>
 rm<span class="w"> </span>creds.json
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps/v1</span>
@@ -6466,12 +6525,12 @@ rm<span class="w"> </span>creds.json
 <span class="w">              </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://$(BUCKET_HOST)</span>
 </code></pre></div>
 <h3 id="test-from-your-workstation">Test from your workstation<a class="headerlink" href="#test-from-your-workstation" title="Permanent link">#</a></h3>
-<p>Export the credentials from the Vault and use the AWS CLI with the bucket's endpoint:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">CREDS</span><span class="o">=</span><span class="k">$(</span>bao<span class="w"> </span>kv<span class="w"> </span>get<span class="w"> </span>-mount<span class="o">=</span>services<span class="w"> </span>-format<span class="o">=</span>json<span class="w"> </span>my-project/s3bucket/my-bucket<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.data.data'</span><span class="k">)</span>
+<p>Export the keys from the Vault and the name and endpoint from the bucket's status, then use the AWS CLI. For a private bucket, run this from a device enrolled on the <a href="create-mesh.html">Mesh</a>:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">CREDS</span><span class="o">=</span><span class="k">$(</span>bao<span class="w"> </span>kv<span class="w"> </span>get<span class="w"> </span>-mount<span class="o">=</span>stakater<span class="w"> </span>-format<span class="o">=</span>json<span class="w"> </span>projects/acme-my-project/buckets/my-bucket<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.data.data'</span><span class="k">)</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">AWS_ACCESS_KEY_ID</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CREDS</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.AWS_ACCESS_KEY_ID'</span><span class="k">)</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">AWS_SECRET_ACCESS_KEY</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CREDS</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.AWS_SECRET_ACCESS_KEY'</span><span class="k">)</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">BUCKET_HOST</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CREDS</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.BUCKET_HOST'</span><span class="k">)</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">BUCKET_NAME</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CREDS</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.BUCKET_NAME'</span><span class="k">)</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">BUCKET_HOST</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>s3bucket<span class="w"> </span>my-bucket<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.bucket.endpoint}'</span><span class="k">)</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">BUCKET_NAME</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>s3bucket<span class="w"> </span>my-bucket<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.bucket.name}'</span><span class="k">)</span>
 
 aws<span class="w"> </span>--endpoint-url<span class="w"> </span>https://<span class="nv">$BUCKET_HOST</span><span class="w"> </span>s3<span class="w"> </span>ls<span class="w"> </span>s3://<span class="nv">$BUCKET_NAME</span>/
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"hello"</span><span class="w"> </span>&gt;<span class="w"> </span>hello.txt

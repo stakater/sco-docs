@@ -87,9 +87,7 @@
   {
     "version": "docs-sco-footprint",
     "title": "docs-sco-footprint",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-release-notes-and-admin-config",
@@ -99,7 +97,9 @@
   {
     "version": "docs-postgres-storage-sizes",
     "title": "docs-postgres-storage-sizes",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-postgres-backup-byo",

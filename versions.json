@@ -97,9 +97,7 @@
   {
     "version": "docs-postgres-storage-sizes",
     "title": "docs-postgres-storage-sizes",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-postgres-backup-byo",
@@ -124,7 +122,9 @@
   {
     "version": "docs-branded-urls-admin-cidrs-exposure-legacy-issuer",
     "title": "docs-branded-urls-admin-cidrs-exposure-legacy-issuer",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "architecture",

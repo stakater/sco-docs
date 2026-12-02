@@ -82,14 +82,14 @@
   {
     "version": "docs-screenshots-s02-s3-bucket",
     "title": "docs-screenshots-s02-s3-bucket",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-sco-footprint",
     "title": "docs-sco-footprint",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-release-notes-and-admin-config",

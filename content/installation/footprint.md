@@ -2,7 +2,7 @@
 
 How much CPU, memory and storage Stakater Cloud Orchestrator (SCO) needs on your cluster, for a default `scobasic` installation.
 
-These figures are SCO's own overhead. Virtual machines and other workloads you run through SCO use their own resources on top of this, not SCO's.
+These figures are the overhead of SCO itself. Virtual machines and other workloads you run through SCO use their own resources on top of this.
 
 ## Summary
 
@@ -12,7 +12,7 @@ These figures are SCO's own overhead. Virtual machines and other workloads you r
 | **Typical use** under load | 9 to 18 | 105 | 120 used |
 | **Recommended** to plan for | 20 | 120 | 600 |
 
-- **Minimum** is the total of SCO's resource requests. Your cluster must have at least this much free, or SCO's pods can't be scheduled.
+- **Minimum** is the total of the resource requests of SCO. Your cluster must have at least this much free, or the SCO pods can't be scheduled.
 - **Typical use** is what SCO used on a running platform (95th percentile over four days). The CPU range depends on how much the platform is reconciling (note 1).
 - **Recommended** covers the measured typical CPU and the measured peak memory, rounded up.
 

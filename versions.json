@@ -82,7 +82,9 @@
   {
     "version": "docs-screenshots-s02-s3-bucket",
     "title": "docs-screenshots-s02-s3-bucket",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-sco-footprint",
@@ -122,9 +124,7 @@
   {
     "version": "docs-branded-urls-admin-cidrs-exposure-legacy-issuer",
     "title": "docs-branded-urls-admin-cidrs-exposure-legacy-issuer",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "architecture",

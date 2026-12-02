@@ -3691,10 +3691,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#how-the-figures-were-measured" class="md-nav__link">
+  <a href="#summary" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How the figures were measured
+        Summary
       
     </span>
   </a>
@@ -3702,10 +3702,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
-  <a href="#sco-control-plane" class="md-nav__link">
+  <a href="#what-each-part-uses" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SCO control plane
+        What each part uses
       
     </span>
   </a>
@@ -3713,10 +3713,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
-  <a href="#each-extra-organisation-and-project" class="md-nav__link">
+  <a href="#each-extra-organisation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Each extra organisation and project
+        Each extra organisation
       
     </span>
   </a>
@@ -3746,13 +3746,52 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
-  <a href="#comparing-with-the-capacity-section" class="md-nav__link">
+  <a href="#details" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Comparing with the Capacity section
+        Details
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Details">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-the-figures-were-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the figures were measured
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#full-measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full measurements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compared-with-the-capacity-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compared with the Capacity section
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -6171,10 +6210,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#how-the-figures-were-measured" class="md-nav__link">
+  <a href="#summary" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How the figures were measured
+        Summary
       
     </span>
   </a>
@@ -6182,10 +6221,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
-  <a href="#sco-control-plane" class="md-nav__link">
+  <a href="#what-each-part-uses" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SCO control plane
+        What each part uses
       
     </span>
   </a>
@@ -6193,10 +6232,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
-  <a href="#each-extra-organisation-and-project" class="md-nav__link">
+  <a href="#each-extra-organisation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Each extra organisation and project
+        Each extra organisation
       
     </span>
   </a>
@@ -6226,13 +6265,52 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
-  <a href="#comparing-with-the-capacity-section" class="md-nav__link">
+  <a href="#details" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Comparing with the Capacity section
+        Details
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Details">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-the-figures-were-measured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the figures were measured
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#full-measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full measurements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compared-with-the-capacity-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compared with the Capacity section
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -6254,21 +6332,261 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
 
 <h1 id="resource-footprint">Resource footprint<a class="headerlink" href="#resource-footprint" title="Permanent link">#</a></h1>
-<p>What a default <code>scobasic</code> installation of Stakater Cloud Orchestrator (SCO) runs on your cluster, and the CPU, memory and storage each part uses. Optional features are listed separately, with their own figures.</p>
-<p>The figures are measured on a running platform, not taken from resource requests, except where a row says otherwise. Use them to plan capacity before you install. See <a href="prerequisites.html">Prerequisites</a> for what the cluster must provide, and <a href="scobasic.html#capacity">Capacity</a> for whole-cluster sizing.</p>
-<h2 id="how-the-figures-were-measured">How the figures were measured<a class="headerlink" href="#how-the-figures-were-measured" title="Permanent link">#</a></h2>
+<p>How much CPU, memory and storage Stakater Cloud Orchestrator (SCO) needs on your cluster, for a default <code>scobasic</code> installation.</p>
+<p>These figures are SCO's own overhead. Virtual machines and other workloads you run through SCO use their own resources on top of this, not SCO's.</p>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>CPU (cores)</th>
+<th>Memory (GiB)</th>
+<th>Storage (GiB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Minimum:</strong> what SCO reserves on the cluster</td>
+<td>18</td>
+<td>38</td>
+<td>563</td>
+</tr>
+<tr>
+<td><strong>Typical use</strong> under load</td>
+<td>9 to 18</td>
+<td>105</td>
+<td>120 used</td>
+</tr>
+<tr>
+<td><strong>Recommended</strong> to plan for</td>
+<td>20</td>
+<td>120</td>
+<td>600</td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li><strong>Cluster:</strong> a staging cluster that runs SCO alongside other platform work. Only the components a default <code>scobasic</code> installation deploys are counted. Everything else on that cluster is left out.</li>
+<li><strong>Minimum</strong> is the total of SCO's resource requests. Your cluster must have at least this much free, or SCO's pods can't be scheduled.</li>
+<li><strong>Typical use</strong> is what SCO used on a running platform (95th percentile over four days). The CPU range depends on how much the platform is reconciling (note 1).</li>
+<li><strong>Recommended</strong> covers the measured typical CPU and the measured peak memory, rounded up.</li>
+</ul>
+<p>This is for SCO only. For the size of the whole cluster, including OpenShift itself and storage, see <a href="scobasic.html#capacity">Capacity</a>. For what the cluster must provide, see <a href="prerequisites.html">Prerequisites</a>.</p>
+<h2 id="what-each-part-uses">What each part uses<a class="headerlink" href="#what-each-part-uses" title="Permanent link">#</a></h2>
+<p>Typical use (95th percentile). CPU in cores, memory and storage in GiB. Storage is the size of the persistent volumes to provision. A dash means none.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>CPU</th>
+<th>Memory</th>
+<th>Storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crossplane core</td>
+<td>1.4</td>
+<td>5.5</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Crossplane KCL function (note 1)</td>
+<td>up to 9</td>
+<td>up to 20</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Other Crossplane functions</td>
+<td>0.4</td>
+<td>0.7</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Crossplane providers: AWS, Helm, Kubernetes, Keycloak and Vault</td>
+<td>1.0</td>
+<td>12.3</td>
+<td>–</td>
+</tr>
+<tr>
+<td>kcp and its operator</td>
+<td>0.4</td>
+<td>9.4</td>
+<td>48</td>
+</tr>
+<tr>
+<td>Console and API gateway</td>
+<td>0.0</td>
+<td>0.3</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Multi Tenant Operator, with its Prometheus, OpenCost and PostgreSQL, and the Template Operator (note 2)</td>
+<td>1.6</td>
+<td>22.5</td>
+<td>80</td>
+</tr>
+<tr>
+<td>Keycloak, SCO and public instances</td>
+<td>0.2</td>
+<td>6.2</td>
+<td>60</td>
+</tr>
+<tr>
+<td>OpenBao</td>
+<td>0.2</td>
+<td>0.5</td>
+<td>75</td>
+</tr>
+<tr>
+<td>STUN and TURN gateway</td>
+<td>0.0</td>
+<td>0.2</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Argo CD</td>
+<td>2.3</td>
+<td>6.1</td>
+<td>–</td>
+</tr>
+<tr>
+<td>cert-manager and cert-utils</td>
+<td>0.0</td>
+<td>1.8</td>
+<td>–</td>
+</tr>
+<tr>
+<td>External Secrets</td>
+<td>0.1</td>
+<td>1.4</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Cost authorisation and metrics relay</td>
+<td>0.0</td>
+<td>0.1</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Backup (OADP)</td>
+<td>0.0</td>
+<td>1.3</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Monitoring: user-workload monitoring, Alertmanager, Cluster Observability Operator, Pushgateway and the logging operator (note 2)</td>
+<td>1.0</td>
+<td>11.8</td>
+<td>300</td>
+</tr>
+<tr>
+<td>Other operators: CloudNativePG, patch, Reloader, group sync, RBAC, vertical pod autoscaler, volume expander and storage health checks</td>
+<td>0.3</td>
+<td>5.0</td>
+<td>–</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>9 to 18</strong></td>
+<td><strong>105</strong></td>
+<td><strong>563</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Notes:</p>
+<ol>
+<li><strong>The KCL function</strong> renders the platform's resources. Its CPU grows with how much the platform is reconciling: up to about 9 cores while managing about 650 resources. Its memory follows its limit, not its load: 3 replicas with an 8 GiB limit each, so up to about 20 GiB.</li>
+<li><strong>The Prometheus instances</strong> in the Multi Tenant Operator and in monitoring grow with the number of namespaces and metrics on the cluster. The measured cluster has more of both than a cluster dedicated to SCO, so these figures are an upper bound.</li>
+</ol>
+<h2 id="each-extra-organisation">Each extra organisation<a class="headerlink" href="#each-extra-organisation" title="Permanent link">#</a></h2>
+<p>Each organisation adds its own OpenBao instance and authorisation relay: about 0.05 CPU cores, 0.3 GiB of memory and a 75 GiB volume. With the default settings, a project adds nothing on the cluster.</p>
+<h2 id="optional-features">Optional features<a class="headerlink" href="#optional-features" title="Permanent link">#</a></h2>
+<p>These are off by default on <code>scobasic</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Turn on with</th>
+<th>CPU</th>
+<th>Memory</th>
+<th>Storage</th>
+<th>Each organisation adds</th>
+<th>Each project adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NetBird mesh</td>
+<td><code>meshPlatform.enabled: true</code></td>
+<td>0.0</td>
+<td>0.6</td>
+<td>10</td>
+<td>0.4 GiB memory, 10 GiB storage</td>
+<td>a virtual machine mesh router, under 0.1 GiB</td>
+</tr>
+<tr>
+<td>Audit pipeline (needs OpenShift Data Foundation)</td>
+<td><code>audit.enabled: true</code></td>
+<td>0.0</td>
+<td>0.3</td>
+<td>–</td>
+<td>0.2 GiB memory</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<h2 id="catalog-service-infrastructure">Catalog-service infrastructure<a class="headerlink" href="#catalog-service-infrastructure" title="Permanent link">#</a></h2>
+<p>What delivering the catalog services uses on the same cluster. It's listed separately because it isn't SCO overhead. On <code>scobasic</code> you provide this yourself, and you need OpenShift Virtualization only to offer virtual machines (see <a href="prerequisites.html#which-variant-are-you-installing">Which variant are you installing?</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>CPU</th>
+<th>Memory</th>
+<th>Storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenShift Virtualization</td>
+<td>0.3</td>
+<td>10.0</td>
+<td>–</td>
+</tr>
+<tr>
+<td>OpenShift Data Foundation</td>
+<td>8.3</td>
+<td>55.6</td>
+<td>Raw disks for Ceph, sized to your workload</td>
+</tr>
+<tr>
+<td>Local Storage Operator</td>
+<td>0.4</td>
+<td>0.7</td>
+<td>–</td>
+</tr>
+<tr>
+<td>NMState</td>
+<td>0.4</td>
+<td>0.5</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<h2 id="details">Details<a class="headerlink" href="#details" title="Permanent link">#</a></h2>
+<h3 id="how-the-figures-were-measured">How the figures were measured<a class="headerlink" href="#how-the-figures-were-measured" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Cluster:</strong> a staging cluster that runs SCO alongside other platform work. Only the components a default <code>scobasic</code> installation deploys are counted.</li>
 <li><strong>Window:</strong> 96 hours, sampled every 10 minutes, ending 30 November 2026.</li>
-<li><strong>Load during the window:</strong> 8 organisations, 9 projects and about 650 platform resources.</li>
+<li><strong>Load:</strong> 8 organisations, 9 projects and about 650 platform resources.</li>
 <li><strong>CPU:</strong> <code>node_namespace_pod_container:container_cpu_usage_seconds_total:sum_irate</code>, added up per workload.</li>
 <li><strong>Memory:</strong> working set (<code>container_memory_working_set_bytes</code>), added up per workload.</li>
-<li><strong>p50, p95 and peak:</strong> <code>quantile_over_time</code> and <code>max_over_time</code> over the window for each workload, then added up for each row.</li>
-<li><strong>Requests and limits:</strong> as configured during the window, except where a note gives the <code>scobasic</code> default instead.</li>
-<li><strong>Storage:</strong> the requested size of each persistent volume claim (PVC), and the bytes used on it (<code>kubelet_volume_stats_used_bytes</code>).</li>
+<li><strong>Percentiles and peak:</strong> <code>quantile_over_time</code> and <code>max_over_time</code> over the window for each workload, then added up.</li>
+<li><strong>Requests and limits:</strong> as configured during the window. For Argo CD and the KCL function they are the <code>scobasic</code> defaults (note 3).</li>
+<li><strong>Storage:</strong> the requested size of each persistent volume claim, and the bytes used on it (<code>kubelet_volume_stats_used_bytes</code>).</li>
 </ul>
-<h2 id="sco-control-plane">SCO control plane<a class="headerlink" href="#sco-control-plane" title="Permanent link">#</a></h2>
-<p>What a <code>scobasic</code> installation deploys with its default settings. CPU is in cores, memory and storage in GiB. A dash means the value is not set. A <code>+</code> after a limit means some containers in that row set a request but no limit, so their real ceiling is higher than the figure shown.</p>
+<h3 id="full-measurements">Full measurements<a class="headerlink" href="#full-measurements" title="Permanent link">#</a></h3>
+<p>CPU in cores, memory and storage in GiB. A dash means not set. A <code>+</code> after a limit means some containers in that row set a request but no limit, so the real ceiling is higher.</p>
 <table>
 <thead>
 <tr>
@@ -6277,7 +6595,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <th>CPU request / limit</th>
 <th>Memory p50 / p95 / peak</th>
 <th>Memory request / limit</th>
-<th>PVC requested / used</th>
+<th>Storage requested / used</th>
 </tr>
 </thead>
 <tbody>
@@ -6306,7 +6624,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <td>–</td>
 </tr>
 <tr>
-<td>Crossplane providers: AWS, Helm, Kubernetes, Keycloak and Vault</td>
+<td>Crossplane providers</td>
 <td>0.70 / 0.99 / 1.29</td>
 <td>–</td>
 <td>11.8 / 12.3 / 12.8</td>
@@ -6330,7 +6648,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <td>–</td>
 </tr>
 <tr>
-<td>Multi Tenant Operator, with its Prometheus, OpenCost and PostgreSQL, and the Template Operator (note 2)</td>
+<td>Multi Tenant Operator and Template Operator</td>
 <td>0.42 / 1.57 / 4.43</td>
 <td>2.10 / 32.5+</td>
 <td>17.6 / 22.5 / 27.4</td>
@@ -6338,7 +6656,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <td>80 / 14.4</td>
 </tr>
 <tr>
-<td>Keycloak, SCO and public instances (note 3)</td>
+<td>Keycloak (note 4)</td>
 <td>0.15 / 0.17 / 0.32</td>
 <td>0.60 / 1.40</td>
 <td>5.9 / 6.2 / 6.2</td>
@@ -6346,7 +6664,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <td>60 / 3.6</td>
 </tr>
 <tr>
-<td>OpenBao, platform instance</td>
+<td>OpenBao</td>
 <td>0.15 / 0.16 / 0.16</td>
 <td>0.06 / 1.80</td>
 <td>0.5 / 0.5 / 0.5</td>
@@ -6354,7 +6672,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <td>75 / 0.1</td>
 </tr>
 <tr>
-<td>STUN and TURN gateway for the mesh, deployed even with the mesh turned off</td>
+<td>STUN and TURN gateway</td>
 <td>0.00 / 0.00 / 0.01</td>
 <td>0.75 / 3.00</td>
 <td>0.2 / 0.2 / 0.2</td>
@@ -6362,7 +6680,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <td>–</td>
 </tr>
 <tr>
-<td>Argo CD (note 4)</td>
+<td>Argo CD (note 3)</td>
 <td>1.36 / 2.33 / 3.95</td>
 <td>4.15 / 5.85</td>
 <td>4.5 / 6.1 / 11.1</td>
@@ -6394,7 +6712,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <td>–</td>
 </tr>
 <tr>
-<td>Backup (OADP, note 5)</td>
+<td>Backup (note 5)</td>
 <td>0.01 / 0.03 / 0.05</td>
 <td>3.06 / 1.10+</td>
 <td>1.3 / 1.3 / 1.3</td>
@@ -6402,7 +6720,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <td>–</td>
 </tr>
 <tr>
-<td>Monitoring: user-workload monitoring, Alertmanager, Cluster Observability Operator, Pushgateway and the logging operator (note 2)</td>
+<td>Monitoring</td>
 <td>0.81 / 0.97 / 2.97</td>
 <td>0.36 / 1.45+</td>
 <td>10.9 / 11.8 / 12.9</td>
@@ -6410,7 +6728,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <td>300 / 100.4</td>
 </tr>
 <tr>
-<td>Other operators: CloudNativePG, patch, Reloader, group sync, RBAC, vertical pod autoscaler, volume expander and storage health checks</td>
+<td>Other operators</td>
 <td>0.07 / 0.29 / 0.62</td>
 <td>1.61 / 2.24+</td>
 <td>4.7 / 5.0 / 6.0</td>
@@ -6419,181 +6737,23 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td><strong>about 9–18 at p95</strong></td>
-<td><strong>about 18 / at least 100</strong></td>
-<td><strong>about 105 at p95</strong></td>
-<td><strong>about 38 / at least 194</strong></td>
+<td><strong>9 to 18 at p95</strong></td>
+<td><strong>18.5 / 99.8+</strong></td>
+<td><strong>105 at p95, about 120 at peak</strong></td>
+<td><strong>38.5 / 193.6+</strong></td>
 <td><strong>563 / 120</strong></td>
 </tr>
 </tbody>
 </table>
-<p>The lower end of the CPU range leaves out the KCL function. The upper end adds what it used under the measured load (note 1).</p>
-<p>Not measured, because they did not run on the measured cluster: the NetBird operator, which a <code>scobasic</code> installation deploys even with the mesh turned off. The OpenShift ingress routers are counted as part of OpenShift, not SCO.</p>
-<p>Notes:</p>
-<ol>
-<li><strong>The KCL function's memory follows its limit, not its load.</strong> Each replica restarts itself when it reaches 85% of its memory limit. A <code>scobasic</code> installation runs 3 replicas, each with a 500m CPU and 1 GiB request and an 8 core and 8 GiB limit, so plan for up to about 20 GiB in total. Its CPU depends on how much the platform is reconciling: about 9 cores at p95 under the measured load.</li>
-<li><strong>The Prometheus instances grow with your cluster.</strong> The Multi Tenant Operator's Prometheus and user-workload monitoring grow with the number of namespaces and metric series. The measured cluster has more of both than a cluster dedicated to SCO would, so treat these rows as an upper bound.</li>
-<li><strong>Keycloak.</strong> On the measured cluster, a wider platform instance stands in for the SCO instance, which serves only SCO sign-in. Treat this row as an upper bound.</li>
-<li><strong>Argo CD.</strong> CPU and memory use are measured. Requests and limits are the <code>scobasic</code> defaults: the application controller requests 1 core and 5 GiB, with a limit of 2 cores and 16 GiB.</li>
-<li><strong>Backup.</strong> The OADP node agent runs on every node, so its share grows with the number of nodes.</li>
-</ol>
-<p>Plan from the measured usage, not the requests. Some components, such as Crossplane core and the Multi Tenant Operator, use well above what they request.</p>
-<h2 id="each-extra-organisation-and-project">Each extra organisation and project<a class="headerlink" href="#each-extra-organisation-and-project" title="Permanent link">#</a></h2>
-<table>
-<thead>
-<tr>
-<th>Each extra</th>
-<th>CPU p95</th>
-<th>CPU request</th>
-<th>Memory p95</th>
-<th>Memory request</th>
-<th>PVC requested / used</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Organisation: its OpenBao instance and authorisation relay</td>
-<td>0.05</td>
-<td>0.04</td>
-<td>0.3</td>
-<td>0.25</td>
-<td>75 / 0.1</td>
-</tr>
-<tr>
-<td>Project</td>
-<td>–</td>
-<td>–</td>
-<td>–</td>
-<td>–</td>
-<td>–</td>
-</tr>
-</tbody>
-</table>
-<p>These are averages over the 8 organisations present during the window. With the default settings a project adds no workloads of its own on the cluster. The optional features below add more per organisation and per project.</p>
-<h2 id="optional-features">Optional features<a class="headerlink" href="#optional-features" title="Permanent link">#</a></h2>
-<p>These are off by default on <code>scobasic</code>. Each one adds the figures below to the control plane and to each organisation or project.</p>
-<table>
-<thead>
-<tr>
-<th>Feature</th>
-<th>Turned on with</th>
-<th>CPU p50 / p95 / peak</th>
-<th>CPU request / limit</th>
-<th>Memory p50 / p95 / peak</th>
-<th>Memory request / limit</th>
-<th>PVC requested / used</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>NetBird mesh: management, signal and relay servers, dashboard, database, router and its Crossplane provider</td>
-<td><code>meshPlatform.enabled: true</code></td>
-<td>0.03 / 0.04 / 0.05</td>
-<td>0.30 / 1.50</td>
-<td>0.5 / 0.6 / 0.7</td>
-<td>0.3 / 1.2</td>
-<td>10 / 0.6</td>
-</tr>
-<tr>
-<td>Audit pipeline</td>
-<td><code>audit.enabled: true</code> (needs OpenShift Data Foundation)</td>
-<td>0.00 / 0.00 / 0.00</td>
-<td>0.25 / –</td>
-<td>0.3 / 0.3 / 0.3</td>
-<td>0.6 / 1.1</td>
-<td>–</td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>Each extra, with the feature on</th>
-<th>CPU p95</th>
-<th>CPU request</th>
-<th>Memory p95</th>
-<th>Memory request</th>
-<th>PVC requested / used</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Organisation: its mesh (mesh on)</td>
-<td>0.02</td>
-<td>0.31</td>
-<td>0.4</td>
-<td>0.3</td>
-<td>10 / 0.6</td>
-</tr>
-<tr>
-<td>Organisation: its audit components (audit on)</td>
-<td>0.00</td>
-<td>0.30</td>
-<td>0.2</td>
-<td>0.9</td>
-<td>–</td>
-</tr>
-<tr>
-<td>Project: its virtual machine mesh router (mesh on)</td>
-<td>0.00</td>
-<td>0.06</td>
-<td>0.03</td>
-<td>0.07</td>
-<td>0.1 / 0.0</td>
-</tr>
-</tbody>
-</table>
-<p>The organisation figures are averages over 8 organisations, and the project figure over 9 projects.</p>
-<h2 id="catalog-service-infrastructure">Catalog-service infrastructure<a class="headerlink" href="#catalog-service-infrastructure" title="Permanent link">#</a></h2>
-<p>What the catalog services can use, shown separately because it isn't SCO overhead. On <code>scobasic</code> you provide this infrastructure yourself: you need OpenShift Virtualization only to offer virtual machines (see <a href="prerequisites.html#which-variant-are-you-installing">Which variant are you installing?</a>). These figures come from the same cluster and show what it typically uses there.</p>
-<table>
-<thead>
-<tr>
-<th>Component</th>
-<th>CPU p50 / p95</th>
-<th>CPU request</th>
-<th>Memory p50 / p95</th>
-<th>Memory request</th>
-<th>Storage</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>OpenShift Virtualization</td>
-<td>0.13 / 0.30</td>
-<td>1.36</td>
-<td>9.6 / 10.0</td>
-<td>6.4</td>
-<td>–</td>
-</tr>
-<tr>
-<td>OpenShift Data Foundation</td>
-<td>5.44 / 8.30</td>
-<td>20.9</td>
-<td>47.4 / 55.6</td>
-<td>63.0</td>
-<td>Raw disks for Ceph, sized to your workload</td>
-</tr>
-<tr>
-<td>Local Storage Operator</td>
-<td>0.14 / 0.36</td>
-<td>0.13</td>
-<td>0.7 / 0.7</td>
-<td>0.5</td>
-<td>–</td>
-</tr>
-<tr>
-<td>NMState</td>
-<td>0.22 / 0.37</td>
-<td>0.45</td>
-<td>0.4 / 0.5</td>
-<td>0.5</td>
-<td>–</td>
-</tr>
-</tbody>
-</table>
-<h2 id="comparing-with-the-capacity-section">Comparing with the Capacity section<a class="headerlink" href="#comparing-with-the-capacity-section" title="Permanent link">#</a></h2>
-<p><a href="scobasic.html#capacity">Capacity</a> gives about 15 CPU and 39 GB of requests for the SCO platform, measured on a dedicated three-node cluster. This page's request total is about 18 CPU and 38 GiB. The two were measured on different clusters, with different versions and loads. For planning, take the higher figure for each, and size memory from the measured usage above.</p>
+<p>More notes:</p>
+<ul>
+<li><strong>Note 3, Argo CD.</strong> CPU and memory use are measured. Requests and limits are the <code>scobasic</code> defaults: the application controller requests 1 core and 5 GiB, with a limit of 2 cores and 16 GiB.</li>
+<li><strong>Note 4, Keycloak.</strong> On the measured cluster a wider platform instance stands in for the SCO instance, which serves only SCO sign-in, so treat this row as an upper bound.</li>
+<li><strong>Note 5, Backup.</strong> The OADP node agent runs on every node, so its share grows with the number of nodes.</li>
+</ul>
+<p>Not measured, because it did not run on the measured cluster: the NetBird operator, which a <code>scobasic</code> installation deploys even with the mesh turned off. OpenShift's own ingress routers count as OpenShift, not SCO.</p>
+<h3 id="compared-with-the-capacity-section">Compared with the Capacity section<a class="headerlink" href="#compared-with-the-capacity-section" title="Permanent link">#</a></h3>
+<p><a href="scobasic.html#capacity">Capacity</a> gives about 15 CPU and 39 GB of requests for the SCO platform, measured on a dedicated three-node cluster. This page's minimum is about 18 CPU and 38 GiB. The two were measured on different clusters, with different versions and loads. For planning, take the higher figure of each.</p>
 
 
 

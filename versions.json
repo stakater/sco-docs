@@ -82,9 +82,7 @@
   {
     "version": "docs-versioning-and-upgrades",
     "title": "docs-versioning-and-upgrades",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-screenshots-s02-s3-bucket",
@@ -99,7 +97,9 @@
   {
     "version": "docs-sa-9358-admin-sign-in",
     "title": "docs-sa-9358-admin-sign-in",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-release-notes-and-admin-config",

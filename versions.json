@@ -87,9 +87,7 @@
   {
     "version": "docs-sco-footprint",
     "title": "docs-sco-footprint",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-release-notes-and-admin-config",
@@ -109,7 +107,9 @@
   {
     "version": "docs-org-access-platform-api-over-mesh",
     "title": "docs-org-access-platform-api-over-mesh",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-netbird-macos-enrolment",

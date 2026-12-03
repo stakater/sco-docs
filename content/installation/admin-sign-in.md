@@ -13,7 +13,7 @@ themselves, with access managed through a group in their identity provider.
 - A `KubeStackConfig` on kubestack-config **0.9.4** or later. The dev variant is
   not supported.
 - An OIDC provider whose certificate is publicly trusted. This can be the platform's
-  own login service or your own identity provider (IDP).
+  own login service or your own identity provider (IdP).
 - A group in that provider for your administrators.
 - On each administrator's machine: `kubectl` and the
   [`kubelogin`](https://github.com/int128/kubelogin) plugin (`kubectl oidc-login`).
@@ -43,7 +43,7 @@ The client must be a **public** client (no client secret) that allows the
 you. Use the cluster realm as the issuer and set `clusterRealmClient: true` in
 Step 2. The groups claim carries your Azure groups by object ID.
 
-**With your own IDP**, create the client there before Step 2, with:
+**With your own IdP**, create the client there before Step 2, with:
 
 - the two callback addresses above
 - an `email` claim (or set `usernameClaim`)

@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.svg">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
       
@@ -2415,6 +2415,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
+  <a href="#reaching-kcp-over-the-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reaching kcp over the Mesh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#troubleshooting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3233,6 +3244,62 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../../how-to-guides/user/connect-openshift-cluster-to-virtual-machine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Connect an OpenShift Cluster to a Virtual Machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to-guides/user/back-up-virtual-machine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Back Up and Snapshot a Virtual Machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-to-guides/user/provision-windows-virtual-machine.html" class="md-nav__link">
         
   
@@ -3317,14 +3384,14 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
-      <a href="../../how-to-guides/user/create-vault.html" class="md-nav__link">
+      <a href="../../how-to-guides/user/access-vault.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Create a Vault
+    How to Access Your Organisation's Vault
   
 
     
@@ -3789,6 +3856,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../../installation/branded-urls.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Branded URLs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../installation/openbao-unseal.html" class="md-nav__link">
         
   
@@ -4039,6 +4134,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     
   
     Modelling Child Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../service-provider-guide/solutions/modeling-related-resources.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modelling Related Resources
   
 
     
@@ -6137,6 +6260,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
+  <a href="#reaching-kcp-over-the-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reaching kcp over the Mesh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#troubleshooting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6270,6 +6404,36 @@ bao<span class="w"> </span>login<span class="w"> </span>-method<span class="o">=
 <p>If a cluster's login page shows <strong>no</strong> identity provider button at all, the cluster cannot reach your organisation's identity realm — contact your platform administrator rather than retrying credentials.</p>
 </div>
 <hr>
+<h2 id="reaching-kcp-over-the-mesh">Reaching kcp over the Mesh<a class="headerlink" href="#reaching-kcp-over-the-mesh" title="Permanent link">#</a></h2>
+<p><code>kcp</code> is the endpoint behind your project kubeconfig (the host in its <code>server</code> URL). It is published to Mesh peers, so you can use <code>kubectl</code> against your projects without any other VPN. Who may reach it is set in the <code>access</code> list of the <code>Organization</code> claim, which an organisation administrator manages:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">parameters</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">access</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">viewer</span>
+<span class="w">        </span><span class="nt">groups</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">developers</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admin</span>
+<span class="w">        </span><span class="nt">groups</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">platform-admins</span>
+</code></pre></div>
+<p>How the flow works, and where it goes wrong:</p>
+<ol>
+<li><strong>Only groups count.</strong> Every group named in <code>access</code> is allowed to reach <code>kcp</code> over the Mesh, whatever its role. Entries listed under <code>users</code> get their organisation role but no Mesh access: put those users in a group. Members of the organisation administrators group are always allowed.</li>
+<li><strong>The group must exist.</strong> Create it first with an <a href="../../how-to-guides/user/create-iam-group.html">IAM Group</a> claim. If <strong>none</strong> of the groups in <code>access</code> exists, the Mesh rule is not created and nobody except the administrators can connect. If at least one exists, the missing groups are silently left out, so a typo in a group name gives no error, just no access for that group.</li>
+<li><strong>A group member list is read in order.</strong> A member whose username cannot be found can stop the rest of the list from being applied. Use the full email address as the username, and add new members at the end of the list.</li>
+<li><strong>Group membership is read at sign-in.</strong> The device receives its groups from the sign-in token when it enrols or signs in again. Adding a user to a group does not change a device that is already signed in; run <code>netbird login --extend</code> (or sign out and in again) to get a fresh token. <code>netbird down</code> followed by <code>netbird up</code> reuses the existing session and does not refresh it.</li>
+<li>
+<p><strong>Check that <code>kcp</code> is reachable through the Mesh.</strong> The <code>kcp</code> host name from your kubeconfig is resolved by the Mesh. Verify before blaming <code>kubectl</code>:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'%{http_code}\n'</span><span class="w"> </span>https://&lt;kcp<span class="w"> </span>host&gt;/readyz
+</code></pre></div>
+<p><code>200</code> means the path works. <code>ping</code> is not a valid test: the Mesh rule allows <code>tcp/443</code> only.</p>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Another VPN that uses the <code>100.64.0.0/10</code> range, such as <code>Tailscale</code>, overlaps the Mesh address range. While it is connected, replies from Mesh peers are dropped and <code>kcp</code> appears unreachable. Disconnect it while you test.</p>
+</div>
+<hr>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -6300,6 +6464,26 @@ bao<span class="w"> </span>login<span class="w"> </span>-method<span class="o">=
 <td>It was already consumed by the forced first-login change</td>
 <td>Use the password set at first login, or ask an administrator to reset</td>
 </tr>
+<tr>
+<td><code>kcp</code> unreachable over the Mesh for a user who is in a group listed in <code>access</code></td>
+<td>The device signed in before the user was added to the group, so its token has no such group</td>
+<td>Run <code>netbird login --extend</code>, then retry</td>
+</tr>
+<tr>
+<td><code>kcp</code> unreachable for everyone except administrators</td>
+<td>None of the groups in <code>access</code> exists, or the group is listed under <code>users</code> instead of <code>groups</code></td>
+<td>Create the group with an IAM Group claim and list it under <code>groups</code></td>
+</tr>
+<tr>
+<td>Group members are missing after adding a new user</td>
+<td>A username earlier in the list was not found, so later entries were not applied</td>
+<td>Use full email addresses and add new members last; check the group claim status</td>
+</tr>
+<tr>
+<td><code>kcp</code> times out only while another VPN is on</td>
+<td>The other VPN uses an address range that overlaps the Mesh range</td>
+<td>Disconnect the other VPN while using the Mesh</td>
+</tr>
 </tbody>
 </table>
 <h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>
@@ -6307,7 +6491,7 @@ bao<span class="w"> </span>login<span class="w"> </span>-method<span class="o">=
 <li><a href="logging-in.html">Logging In</a></li>
 <li><a href="managing-users.html">Managing Users</a></li>
 <li><a href="../../how-to-guides/user/create-mesh.html">How to Create a Mesh</a></li>
-<li><a href="../../how-to-guides/user/create-vault.html">How to Create a Vault</a></li>
+<li><a href="../../how-to-guides/user/access-vault.html">How to Access Your Organisation's Vault</a></li>
 </ul>
 
 

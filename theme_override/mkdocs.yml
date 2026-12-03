@@ -75,6 +75,7 @@ nav:
           - installation/scobasic.md
           - installation/private-ca.md
           - installation/branded-urls.md
+          - installation/admin-sign-in.md
           - installation/openbao-unseal.md
           - installation/configuration.md
       - Solutions and Marketplace:

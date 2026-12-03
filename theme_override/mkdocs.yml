@@ -77,7 +77,7 @@ nav:
           - installation/private-ca.md
           - installation/http-proxy.md
           - installation/branded-urls.md
-          - installation/admin-sign-in.md
+          - installation/kcp-admin-sign-in.md
           - installation/openbao-unseal.md
           - installation/configuration.md
       - Solutions and Marketplace:

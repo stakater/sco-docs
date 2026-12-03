@@ -1,11 +1,15 @@
-# Administrator Sign-in
+# KCP Administrator Sign-in
 
-Let your platform administrators sign in to the SCO control plane with their own
-identity from your OIDC provider, instead of sharing one admin credential. The
+Let your platform administrators sign in to KCP, the SCO control plane, with their
+own identity from your OIDC provider, instead of sharing one admin credential. The
 audit log then names the person who made each change.
 
+!!! note
+    This page covers sign-in to KCP only. Sign-in to the hosting OpenShift cluster
+    is not affected.
+
 Sam, a platform administrator at ACME Corp, today uses a shared admin kubeconfig
-for the control plane. Sam's team wants each administrator to sign in as
+for KCP. Sam's team wants each administrator to sign in as
 themselves, with access managed through a group in their identity provider.
 
 ## Prerequisites

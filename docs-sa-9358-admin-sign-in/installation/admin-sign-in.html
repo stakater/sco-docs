@@ -6375,7 +6375,7 @@ themselves, with access managed through a group in their identity provider.</p>
 <li>A <code>KubeStackConfig</code> on kubestack-config <strong>0.9.4</strong> or later. The dev variant is
   not supported.</li>
 <li>An OIDC provider whose certificate is publicly trusted. This can be the platform's
-  own login service or your own identity provider (IDP).</li>
+  own login service or your own identity provider (IdP).</li>
 <li>A group in that provider for your administrators.</li>
 <li>On each administrator's machine: <code>kubectl</code> and the
   <a href="https://github.com/int128/kubelogin"><code>kubelogin</code></a> plugin (<code>kubectl oidc-login</code>).</li>
@@ -6403,7 +6403,7 @@ themselves, with access managed through a group in their identity provider.</p>
 <p><strong>With the platform's own login service</strong>, the platform creates the client for
 you. Use the cluster realm as the issuer and set <code>clusterRealmClient: true</code> in
 Step 2. The groups claim carries your Azure groups by object ID.</p>
-<p><strong>With your own IDP</strong>, create the client there before Step 2, with:</p>
+<p><strong>With your own IdP</strong>, create the client there before Step 2, with:</p>
 <ul>
 <li>the two callback addresses above</li>
 <li>an <code>email</code> claim (or set <code>usernameClaim</code>)</li>

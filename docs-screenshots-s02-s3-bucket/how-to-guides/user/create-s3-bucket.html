@@ -3288,6 +3288,23 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Step 1: Define an S3Bucket Claim">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#who-can-reach-the-bucket-and-the-vault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who can reach the bucket and the Vault
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3897,6 +3914,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     
   
     Branded URLs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/kcp-admin-sign-in.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KCP Administrator Sign-in
   
 
     
@@ -6245,6 +6290,23 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Step 1: Define an S3Bucket Claim">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#who-can-reach-the-bucket-and-the-vault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who can reach the bucket and the Vault
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -6355,7 +6417,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <li>A <a href="create-project.html">Project</a> already created</li>
 <li>The <code>s3bucket.storage.cloud.stakater.com</code> API available</li>
 <li><code>kubectl</code> configured with your project kubeconfig</li>
-<li>To read the credentials: access to your organisation's <a href="access-vault.html">Vault</a> from a device enrolled on the <a href="create-mesh.html">Mesh</a></li>
+<li>To read the credentials: a device enrolled on the <a href="create-mesh.html">Mesh</a>, and membership of a group that the Mesh lets through to your organisation's <a href="access-vault.html">Vault</a> (see <a href="#who-can-reach-the-bucket-and-the-vault">Who can reach the bucket and the Vault</a>)</li>
 </ul>
 <h2 id="what-gets-created">What Gets Created<a class="headerlink" href="#what-gets-created" title="Permanent link">#</a></h2>
 <p>When you create an S3Bucket claim, the platform provisions:</p>
@@ -6387,7 +6449,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <tbody>
 <tr>
 <td><code>private</code> (default)</td>
-<td>The bucket is reachable only over your organisation's <a href="create-mesh.html">Mesh</a>.</td>
+<td>The bucket is reachable only over your organisation's <a href="create-mesh.html">Mesh</a>, and only by members of the groups allowed to S3. See <a href="#who-can-reach-the-bucket-and-the-vault">Who can reach the bucket and the Vault</a>.</td>
 </tr>
 <tr>
 <td><code>public</code></td>
@@ -6396,6 +6458,28 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </tbody>
 </table>
 <p>You cannot change <code>access</code> after the bucket is created. To switch, create a new bucket and copy the data across.</p>
+<h3 id="who-can-reach-the-bucket-and-the-vault">Who can reach the bucket and the Vault<a class="headerlink" href="#who-can-reach-the-bucket-and-the-vault" title="Permanent link">#</a></h3>
+<p>Enrolling a device on the Mesh is not enough on its own. The Mesh only routes S3 and the Vault to members of the groups that the <code>access</code> list of your <code>Organization</code> allows, and an organisation administrator manages that list:</p>
+<table>
+<thead>
+<tr>
+<th>To reach</th>
+<th>Your group must be in <code>access</code> with role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A private bucket</td>
+<td><code>storage-user</code>, <code>admin</code> or <code>cluster-admin</code></td>
+</tr>
+<tr>
+<td>The Vault, to read the keys</td>
+<td><code>secrets-user</code>, <code>admin</code> or <code>cluster-admin</code></td>
+</tr>
+</tbody>
+</table>
+<p>Organisation administrators can always reach the Vault. They reach a private bucket only through a group in <code>access</code>, like everyone else.</p>
+<p>Being a member of the project is not enough: without one of these groups, connections from your device time out. Only groups count, the group must exist, and a device picks up a new group membership only when it signs in again. <a href="../../cloud-user-guide/authentication/organisation-identity.html#reaching-kcp-over-the-mesh">Reaching kcp over the Mesh</a> explains each of these, with an example <code>access</code> list.</p>
 <h2 id="step-2-apply-the-claim">Step 2: Apply the Claim<a class="headerlink" href="#step-2-apply-the-claim" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>bucket.yaml
 </code></pre></div>
@@ -6525,7 +6609,7 @@ rm<span class="w"> </span>creds.json
 <span class="w">              </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://$(BUCKET_HOST)</span>
 </code></pre></div>
 <h3 id="test-from-your-workstation">Test from your workstation<a class="headerlink" href="#test-from-your-workstation" title="Permanent link">#</a></h3>
-<p>Export the keys from the Vault and the name and endpoint from the bucket's status, then use the AWS CLI. For a private bucket, run this from a device enrolled on the <a href="create-mesh.html">Mesh</a>:</p>
+<p>Export the keys from the Vault and the name and endpoint from the bucket's status, then use the AWS CLI. For a private bucket, run this from a device enrolled on the <a href="create-mesh.html">Mesh</a>, signed in as a member of a group allowed to S3 (see <a href="#who-can-reach-the-bucket-and-the-vault">Who can reach the bucket and the Vault</a>):</p>
 <div class="highlight"><pre><span></span><code><span class="nv">CREDS</span><span class="o">=</span><span class="k">$(</span>bao<span class="w"> </span>kv<span class="w"> </span>get<span class="w"> </span>-mount<span class="o">=</span>stakater<span class="w"> </span>-format<span class="o">=</span>json<span class="w"> </span>projects/acme-my-project/buckets/my-bucket<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.data.data'</span><span class="k">)</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">AWS_ACCESS_KEY_ID</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CREDS</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.AWS_ACCESS_KEY_ID'</span><span class="k">)</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">AWS_SECRET_ACCESS_KEY</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CREDS</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.AWS_SECRET_ACCESS_KEY'</span><span class="k">)</span>

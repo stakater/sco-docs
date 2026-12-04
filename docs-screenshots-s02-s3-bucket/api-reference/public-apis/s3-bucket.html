@@ -3737,6 +3737,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../../installation/kcp-admin-sign-in.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KCP Administrator Sign-in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../installation/openbao-unseal.html" class="md-nav__link">
         
   
@@ -6347,7 +6375,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <td><code>access</code></td>
 <td><code>string</code></td>
 <td><code>private</code></td>
-<td><code>private</code>: reachable only over your organisation's <a href="mesh.html">Mesh</a>. <code>public</code>: reachable from the internet. Cannot be changed after the bucket is created.</td>
+<td><code>private</code>: reachable only over your organisation's <a href="mesh.html">Mesh</a>, by members of groups in the <code>Organization</code>'s <code>access</code> list with role <code>storage-user</code>, <code>admin</code> or <code>cluster-admin</code>. <code>public</code>: reachable from the internet. Cannot be changed after the bucket is created.</td>
 </tr>
 </tbody>
 </table>
@@ -6400,7 +6428,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </tbody>
 </table>
 <h2 id="credentials">Credentials<a class="headerlink" href="#credentials" title="Permanent link">#</a></h2>
-<p>When the bucket is ready, the platform writes its access keys into your organisation's <a href="vault.html">Vault</a>, in your project's folder, at <code>status.bucket.credentials.secretPath</code>. Sign in with OIDC and one of your project's roles (see <a href="vault.html#project-access">Project access</a>), from a device enrolled on your organisation's Mesh:</p>
+<p>When the bucket is ready, the platform writes its access keys into your organisation's <a href="vault.html">Vault</a>, in your project's folder, at <code>status.bucket.credentials.secretPath</code>. Sign in with OIDC and one of your project's roles (see <a href="vault.html#project-access">Project access</a>), from a device enrolled on your organisation's Mesh. The Mesh routes the Vault only to members of groups in the <code>Organization</code>'s <code>access</code> list with role <code>secrets-user</code>, <code>admin</code> or <code>cluster-admin</code>; see <a href="../../cloud-user-guide/authentication/organisation-identity.html#reaching-kcp-over-the-mesh">Reaching kcp over the Mesh</a> for how the <code>access</code> list works:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">BAO_ADDR</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>project<span class="w"> </span>my-project<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.openbao.address}'</span><span class="k">)</span>
 bao<span class="w"> </span>login<span class="w"> </span>-method<span class="o">=</span>oidc<span class="w"> </span><span class="nv">role</span><span class="o">=</span>acme-my-project-rw
 bao<span class="w"> </span>kv<span class="w"> </span>get<span class="w"> </span>-mount<span class="o">=</span>stakater<span class="w"> </span>projects/acme-my-project/buckets/my-bucket

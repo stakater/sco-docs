@@ -15,7 +15,7 @@ Provisions an S3-compatible object storage bucket.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `access` | `string` | `private` | `private`: reachable only over your organisation's [Mesh](./mesh.md). `public`: reachable from the internet. Cannot be changed after the bucket is created. |
+| `access` | `string` | `private` | `private`: reachable only over your organisation's [Mesh](./mesh.md), by members of groups in the `Organization`'s `access` list with role `storage-user`, `admin` or `cluster-admin`. `public`: reachable from the internet. Cannot be changed after the bucket is created. |
 
 ## Status Fields
 
@@ -33,7 +33,7 @@ Provisions an S3-compatible object storage bucket.
 
 ## Credentials
 
-When the bucket is ready, the platform writes its access keys into your organisation's [Vault](./vault.md), in your project's folder, at `status.bucket.credentials.secretPath`. Sign in with OIDC and one of your project's roles (see [Project access](./vault.md#project-access)), from a device enrolled on your organisation's Mesh:
+When the bucket is ready, the platform writes its access keys into your organisation's [Vault](./vault.md), in your project's folder, at `status.bucket.credentials.secretPath`. Sign in with OIDC and one of your project's roles (see [Project access](./vault.md#project-access)), from a device enrolled on your organisation's Mesh. The Mesh routes the Vault only to members of groups in the `Organization`'s `access` list with role `secrets-user`, `admin` or `cluster-admin`; see [Reaching kcp over the Mesh](../../cloud-user-guide/authentication/organisation-identity.md#reaching-kcp-over-the-mesh) for how the `access` list works:
 
 ```bash
 export BAO_ADDR=$(kubectl get project my-project -o jsonpath='{.status.openbao.address}')

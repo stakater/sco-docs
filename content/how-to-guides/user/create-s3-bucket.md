@@ -9,7 +9,7 @@ Emma, a developer at ACME Corp, needs persistent object storage for her applicat
 - A [Project](create-project.md) already created
 - The `s3bucket.storage.cloud.stakater.com` API available
 - `kubectl` configured with your project kubeconfig
-- To read the credentials: access to your organisation's [Vault](access-vault.md) from a device enrolled on the [Mesh](create-mesh.md)
+- To read the credentials: a device enrolled on the [Mesh](create-mesh.md), and membership of a group that the Mesh lets through to your organisation's [Vault](access-vault.md) (see [Who can reach the bucket and the Vault](#who-can-reach-the-bucket-and-the-vault))
 
 ## What Gets Created
 
@@ -42,10 +42,23 @@ spec:
 
 | Value | Meaning |
 |-------|---------|
-| `private` (default) | The bucket is reachable only over your organisation's [Mesh](create-mesh.md). |
+| `private` (default) | The bucket is reachable only over your organisation's [Mesh](create-mesh.md), and only by members of the groups allowed to S3. See [Who can reach the bucket and the Vault](#who-can-reach-the-bucket-and-the-vault). |
 | `public` | The bucket is reachable from the internet. |
 
 You cannot change `access` after the bucket is created. To switch, create a new bucket and copy the data across.
+
+### Who can reach the bucket and the Vault
+
+Enrolling a device on the Mesh is not enough on its own. The Mesh only routes S3 and the Vault to members of the groups that the `access` list of your `Organization` allows, and an organisation administrator manages that list:
+
+| To reach | Your group must be in `access` with role |
+|----------|------------------------------------------|
+| A private bucket | `storage-user`, `admin` or `cluster-admin` |
+| The Vault, to read the keys | `secrets-user`, `admin` or `cluster-admin` |
+
+Organisation administrators can always reach the Vault. They reach a private bucket only through a group in `access`, like everyone else.
+
+Being a member of the project is not enough: without one of these groups, connections from your device time out. Only groups count, the group must exist, and a device picks up a new group membership only when it signs in again. [Reaching kcp over the Mesh](../../cloud-user-guide/authentication/organisation-identity.md#reaching-kcp-over-the-mesh) explains each of these, with an example `access` list.
 
 ## Step 2: Apply the Claim
 
@@ -187,7 +200,7 @@ spec:
 
 ### Test from your workstation
 
-Export the keys from the Vault and the name and endpoint from the bucket's status, then use the AWS CLI. For a private bucket, run this from a device enrolled on the [Mesh](create-mesh.md):
+Export the keys from the Vault and the name and endpoint from the bucket's status, then use the AWS CLI. For a private bucket, run this from a device enrolled on the [Mesh](create-mesh.md), signed in as a member of a group allowed to S3 (see [Who can reach the bucket and the Vault](#who-can-reach-the-bucket-and-the-vault)):
 
 ```bash
 CREDS=$(bao kv get -mount=stakater -format=json projects/acme-my-project/buckets/my-bucket | jq -r '.data.data')

@@ -8,19 +8,17 @@ These figures are the overhead of SCO itself. Virtual machines and other workloa
 
 | | CPU (cores) | Memory (GiB) | Storage (GiB) |
 |---|---|---|---|
-| **Minimum:** what SCO reserves on the cluster | 18 | 38 | 563 |
-| **Typical use** under load | 9 to 18 | 105 | 120 used |
-| **Recommended** to plan for | 20 | 120 | 600 |
+| **Minimum** | 18 | 38 | 563 |
+| **Recommended** | 20 | 120 | 600 |
 
-- **Minimum** is the total of the resource requests of SCO. Your cluster must have at least this much free, or the SCO pods can't be scheduled.
-- **Typical use** is what SCO used on a running platform (95th percentile over four days). The CPU range depends on how much the platform is reconciling (note 1).
-- **Recommended** covers the measured typical CPU and the measured peak memory, rounded up.
+- **Minimum:** SCO doesn't install with less free capacity than this.
+- **Recommended:** what SCO uses on a busy platform, with some headroom. Plan for this.
 
 This is for SCO only. For the size of the whole cluster, including OpenShift itself and storage, see [Capacity](scobasic.md#capacity). For what the cluster must provide, see [Prerequisites](prerequisites.md).
 
 ## What each part uses
 
-Typical use (95th percentile). CPU in cores, memory and storage in GiB. Storage is the size of the persistent volumes to provision. A dash means none.
+Measured use on a busy platform (95th percentile). CPU in cores, memory and storage in GiB. Storage is the size of the persistent volumes to provision. A dash means none.
 
 | Component | CPU | Memory | Storage |
 |---|---|---|---|

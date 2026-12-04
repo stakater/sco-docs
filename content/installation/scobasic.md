@@ -167,14 +167,17 @@ systems that need them, you do not need it.
 
 ### Capacity
 
-Measured on a three-node OpenShift 4.21 cluster, as requested resources:
+OpenShift and the storage layer are their requested resources, measured on a
+three-node OpenShift 4.21 cluster. SCO is its actual use in normal operation,
+from [Resource footprint](footprint.md); when it is busy, plan for up to 25 vCPU
+and 130 GB.
 
-| | CPU | Memory |
+| | CPU (vCPU) | Memory (GB) |
 |---|---|---|
-| OpenShift itself | 9 | 30 GB |
-| Storage layer (ODF, `lean` profile) | 18 | 43 GB |
-| SCO platform | 15 | 39 GB |
-| **Total** | **~42** | **~111 GB** |
+| OpenShift itself | 9 | 30 |
+| Storage layer (ODF, `lean` profile) | 18 | 43 |
+| SCO platform | 10 | 75 to 95 |
+| **Total** | **~37** | **~150 to 170** |
 
 Practical sizing:
 
@@ -182,10 +185,10 @@ Practical sizing:
     leaves very little headroom. 3 × 24 vCPU is comfortable. Set the ODF
     `resourceProfile` to `lean` — the default profile requests substantially
     more and will leave pods unscheduled on a three-node cluster.
-- **If your storage is provided elsewhere**, budget roughly 24 vCPU / 68 GB for
-    OpenShift plus SCO.
-- **Size memory from observed usage, not from requests.** Actual consumption
-    runs well above the requested figure.
+- **If your storage is provided elsewhere**, budget roughly 20 vCPU / 125 GB for
+    OpenShift plus SCO, and up to 34 vCPU / 160 GB when SCO is busy.
+- **Size memory from observed usage, not from requests.** SCO requests about
+    39 GB of memory but uses 75 to 95 GB.
 
 ## Preparing the claim files
 

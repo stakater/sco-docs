@@ -92,7 +92,9 @@
   {
     "version": "docs-screenshots-s02-s3-bucket",
     "title": "docs-screenshots-s02-s3-bucket",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-sco-footprint",
@@ -102,9 +104,7 @@
   {
     "version": "docs-sa-9416-keep-default-certs-fields",
     "title": "docs-sa-9416-keep-default-certs-fields",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-sa-9358-admin-sign-in",

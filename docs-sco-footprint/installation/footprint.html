@@ -6346,19 +6346,13 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </thead>
 <tbody>
 <tr>
-<td><strong>Minimum:</strong> what SCO reserves on the cluster</td>
+<td><strong>Minimum</strong></td>
 <td>18</td>
 <td>38</td>
 <td>563</td>
 </tr>
 <tr>
-<td><strong>Typical use</strong> under load</td>
-<td>9 to 18</td>
-<td>105</td>
-<td>120 used</td>
-</tr>
-<tr>
-<td><strong>Recommended</strong> to plan for</td>
+<td><strong>Recommended</strong></td>
 <td>20</td>
 <td>120</td>
 <td>600</td>
@@ -6366,13 +6360,12 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </tbody>
 </table>
 <ul>
-<li><strong>Minimum</strong> is the total of the resource requests of SCO. Your cluster must have at least this much free, or the SCO pods can't be scheduled.</li>
-<li><strong>Typical use</strong> is what SCO used on a running platform (95th percentile over four days). The CPU range depends on how much the platform is reconciling (note 1).</li>
-<li><strong>Recommended</strong> covers the measured typical CPU and the measured peak memory, rounded up.</li>
+<li><strong>Minimum:</strong> SCO doesn't install with less free capacity than this.</li>
+<li><strong>Recommended:</strong> what SCO uses on a busy platform, with some headroom. Plan for this.</li>
 </ul>
 <p>This is for SCO only. For the size of the whole cluster, including OpenShift itself and storage, see <a href="scobasic.html#capacity">Capacity</a>. For what the cluster must provide, see <a href="prerequisites.html">Prerequisites</a>.</p>
 <h2 id="what-each-part-uses">What each part uses<a class="headerlink" href="#what-each-part-uses" title="Permanent link">#</a></h2>
-<p>Typical use (95th percentile). CPU in cores, memory and storage in GiB. Storage is the size of the persistent volumes to provision. A dash means none.</p>
+<p>Measured use on a busy platform (95th percentile). CPU in cores, memory and storage in GiB. Storage is the size of the persistent volumes to provision. A dash means none.</p>
 <table>
 <thead>
 <tr>

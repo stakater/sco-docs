@@ -14,6 +14,8 @@ These figures are SCO itself. Virtual machines and other workloads you run throu
 - **Normal use** is what SCO used on two running platforms, measured over four days.
 - **Plan for** is what to keep free for SCO: every part at its busy level at the same time, plus some memory headroom.
 
+These are upper bounds. They were measured on larger SCO platforms, counting only the parts `scobasic` installs, so a cluster that runs only `scobasic` uses less, mostly memory.
+
 **Storage:** SCO creates volumes totalling about 490 GiB, plus 75 GiB for each organisation, so your storage must offer that much. About 100 GiB of it holds data on a running platform. On thin-provisioned storage, such as Ceph, only the data takes up disk space.
 
 This is for SCO only. For the size of the whole cluster, including OpenShift itself, see [Capacity](scobasic.md#capacity). For what the cluster must provide, see [Prerequisites](prerequisites.md).
@@ -72,7 +74,7 @@ What delivering the catalog services uses on the same cluster. It isn't SCO, so 
 
 ## How the figures were measured
 
-- **Where:** two running SCO platforms, a staging and a development cluster, with 3 to 8 organisations and about 650 platform resources. Only the parts a default `scobasic` installation deploys are counted.
+- **Where:** two running SCO platforms, a staging and a development cluster, with 3 to 8 organisations and about 650 platform resources. Both run a larger variant than `scobasic`, with more namespaces and hosted clusters. Only the parts a default `scobasic` installation deploys are counted.
 - **What:** actual use, not configured requests. CPU from `container_cpu_usage_seconds_total`, memory as working set (`container_memory_working_set_bytes`), storage as the default size of each volume a `scobasic` installation creates. Sampled every 10 minutes over 96 hours ending 4 December 2026.
 - **Normal and busy:** the median and the 95th percentile over the window, per part, then added up.
 - **The KCL function** runs larger on the measured platforms than on `scobasic`, so its memory is set to its `scobasic` cap. Its CPU is between the two measurements: about 10 cores on the staging cluster and 23 on the development cluster, which re-renders constantly.

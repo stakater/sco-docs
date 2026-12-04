@@ -394,32 +394,47 @@ certificate needs and the DNS records you create.
 
 ### Keeping the default router and API server certificates
 
+!!! note "Needs `ksp-system` 0.0.59 or later"
+    Earlier versions do not have the two fields below. Upgrade first, see
+    [Upgrading the platform](#upgrading-the-platform).
+
 In this mode the platform also points the default router and the API server
-at the certificates it issues. To keep the certificates they serve today,
-create this override before you set `certificate.type: byo` (replace
-`<cluster-name>` with the cluster name in your claim):
+at the certificate it uses. To keep the certificates they serve today, add two
+fields to the `certificate` block when you set `certificate.type: byo`:
 
 ```yaml
-apiVersion: apiextensions.crossplane.io/v1beta1
-kind: EnvironmentConfig
-metadata:
-  name: <cluster-name>-ocp-cluster-certificates-scobasic-addon-env-override
-  labels:
-    kubestack.stakater.com/config-scope: addon
-    kubestack.stakater.com/addon-name: ocp-cluster-certificates-scobasic
-    kubestack.stakater.com/name: <cluster-name>
-data:
-  SCOBASIC-OCP-VALUES: |
-    ingess-apiserver-patch:
-      enabled: false
+certificate:
+  type: byo
+  clusterIssuer: <your-cluster-issuer>
+  patchDefaultIngress: false   # leave the default router's certificate alone
+  patchApiServer: false        # leave the API server's certificates alone
 ```
 
-The key is spelled `ingess` in the chart; keep it that way. The platform
-still issues its own certificates, including `cluster-certificate` in
-`openshift-ingress` for its second router, but leaves the default
-IngressController and the API server alone. If you already keep a
-certificate of your own in a Secret named `cluster-certificate` in
-`openshift-ingress`, rename it first: the platform writes to that Secret.
+- Each field works on its own. Leave a field out, or set it to `true`, and the
+  platform configures that part as before.
+- Both fields need `certificate.type: byo`.
+- The router that serves the platform's addresses under `*.apps.<base>` must
+  then present a certificate that is valid for them.
+- Set the fields when you first switch to `byo`. Setting a field to `false`
+  later does not undo what the platform already configured: the default router
+  and the API server keep the platform certificate until you change them
+  yourself.
+
+The platform still issues its own certificates, including
+`cluster-certificate` in `openshift-ingress` for its second router. If you
+already keep a certificate of your own in a Secret named `cluster-certificate`
+in `openshift-ingress`, rename it first: the platform writes to that Secret.
+
+!!! warning "Used the override from an earlier version of this page?"
+    Earlier versions of this page turned the same behaviour off with an
+    `EnvironmentConfig` named
+    `<cluster-name>-ocp-cluster-certificates-scobasic-addon-env-override`.
+    Once the two fields are in your claim, delete that object with
+    `oc delete environmentconfig` and its name.
+    Do not keep both. If you install your own certificate without a
+    `clusterIssuer` and set both fields to `false`, the platform has nothing
+    left to configure here, and a leftover override would switch that part back
+    on with default settings.
 
 ## Choosing how the secret store unseals
 

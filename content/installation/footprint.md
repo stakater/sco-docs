@@ -12,7 +12,7 @@ These figures are SCO itself. Virtual machines and other workloads you run throu
 | **Plan for** | 25 | 130 | 600 |
 
 - **Normal use** is what SCO used on two running platforms, measured over four days.
-- **Plan for** is what to keep free for SCO: every part at its busy level at the same time, plus some memory headroom. Storage is what SCO's volumes are created with.
+- **Plan for** is what to keep free for SCO: every part at its busy level at the same time, plus some memory headroom. Storage is the total size of the volumes SCO creates.
 
 This is for SCO only. For the size of the whole cluster, including OpenShift itself, see [Capacity](scobasic.md#capacity). For what the cluster must provide, see [Prerequisites](prerequisites.md).
 

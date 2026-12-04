@@ -6,13 +6,15 @@ These figures are SCO itself. Virtual machines and other workloads you run throu
 
 ## Summary
 
-| | CPU (cores) | Memory (GiB) | Storage (GiB) |
-|---|---|---|---|
-| **Normal use** | 10 | 75 to 95 | 90 to 140 used |
-| **Plan for** | 25 | 130 | 600 |
+| | CPU (cores) | Memory (GiB) |
+|---|---|---|
+| **Normal use** | 10 | 75 to 95 |
+| **Plan for** | 25 | 130 |
 
 - **Normal use** is what SCO used on two running platforms, measured over four days.
-- **Plan for** is what to keep free for SCO: every part at its busy level at the same time, plus some memory headroom. Storage is the total size of the volumes SCO creates.
+- **Plan for** is what to keep free for SCO: every part at its busy level at the same time, plus some memory headroom.
+
+**Storage:** SCO creates volumes totalling about 490 GiB, plus 75 GiB for each organisation, so your storage must offer that much. About 100 GiB of it holds data on a running platform. On thin-provisioned storage, such as Ceph, only the data takes up disk space.
 
 This is for SCO only. For the size of the whole cluster, including OpenShift itself, see [Capacity](scobasic.md#capacity). For what the cluster must provide, see [Prerequisites](prerequisites.md).
 
@@ -28,18 +30,18 @@ Busy use: the 95th percentile over four days, taking the higher of the two measu
 | Crossplane providers | 1.1 | 13.2 | – |
 | kcp | 0.4 | 9.7 | 48 |
 | Console and API gateway | 0.1 | 0.7 | – |
-| Multi Tenant Operator (note 2) | 1.9 | 24.3 | 80 |
-| Keycloak | 0.2 | 6.1 | 60 |
+| Multi Tenant Operator (note 2) | 1.9 | 24.3 | 38 |
+| Keycloak (note 2) | 0.2 | 6.1 | 30 |
 | OpenBao | 0.2 | 0.6 | 75 |
 | Argo CD | 2.3 | 7.6 | – |
 | Monitoring (note 2) | 1.0 | 12.5 | 300 |
 | Other operators (note 3) | 1.0 | 11.6 | – |
-| **Total** | **25** | **113** | **563** |
+| **Total** | **25** | **113** | **491** |
 
 Notes:
 
 1. **The KCL function** renders the platform's resources. Its CPU rises when the platform re-renders many resources at once, for example during an upgrade, and is low the rest of the time. Its memory is capped at about 20 GiB by its default size.
-1. **Monitoring and the Multi Tenant Operator** each run a Prometheus that grows with the number of namespaces on the cluster. The measured platforms have 350 to 420 namespaces, more than a cluster that only runs SCO, so expect less.
+1. **Upper bounds.** Monitoring and the Multi Tenant Operator each run a Prometheus that grows with the number of namespaces on the cluster. The measured platforms have 350 to 420 namespaces, more than a cluster that only runs SCO. They also run two Keycloak instances, where `scobasic` runs one. Expect less memory for these rows.
 1. **Other operators:** cert-manager, External Secrets, backup (OADP), the STUN and TURN gateway, CloudNativePG, Reloader, group sync, RBAC, vertical pod autoscaler, volume expander, health checks and the cost and metrics relays. Each uses under 2 GiB.
 
 ## Each extra organisation
@@ -71,6 +73,6 @@ What delivering the catalog services uses on the same cluster. It isn't SCO, so 
 ## How the figures were measured
 
 - **Where:** two running SCO platforms, a staging and a development cluster, with 3 to 8 organisations and about 650 platform resources. Only the parts a default `scobasic` installation deploys are counted.
-- **What:** actual use, not configured requests. CPU from `container_cpu_usage_seconds_total`, memory as working set (`container_memory_working_set_bytes`), storage as the size of each volume claim. Sampled every 10 minutes over 96 hours ending 4 December 2026.
+- **What:** actual use, not configured requests. CPU from `container_cpu_usage_seconds_total`, memory as working set (`container_memory_working_set_bytes`), storage as the default size of each volume a `scobasic` installation creates. Sampled every 10 minutes over 96 hours ending 4 December 2026.
 - **Normal and busy:** the median and the 95th percentile over the window, per part, then added up.
 - **The KCL function** runs larger on the measured platforms than on `scobasic`, so its memory is set to its `scobasic` cap. Its CPU is between the two measurements: about 10 cores on the staging cluster and 23 on the development cluster, which re-renders constantly.

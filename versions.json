@@ -97,14 +97,14 @@
   {
     "version": "docs-sco-footprint",
     "title": "docs-sco-footprint",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-sa-9416-keep-default-certs-fields",
     "title": "docs-sa-9416-keep-default-certs-fields",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-sa-9358-admin-sign-in",

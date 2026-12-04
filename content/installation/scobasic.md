@@ -394,6 +394,10 @@ certificate needs and the DNS records you create.
 
 ### Keeping the default router and API server certificates
 
+!!! note "Needs `ksp-system` 0.0.59 or later"
+    Earlier versions do not have the two fields below. Upgrade first, see
+    [Upgrading the platform](#upgrading-the-platform).
+
 In this mode the platform also points the default router and the API server
 at the certificate it uses. To keep the certificates they serve today, add two
 fields to the `certificate` block when you set `certificate.type: byo`:
@@ -425,12 +429,8 @@ in `openshift-ingress`, rename it first: the platform writes to that Secret.
     Earlier versions of this page turned the same behaviour off with an
     `EnvironmentConfig` named
     `<cluster-name>-ocp-cluster-certificates-scobasic-addon-env-override`.
-    Once the two fields are in your claim, delete that object:
-
-    ```bash
-    oc delete environmentconfig <cluster-name>-ocp-cluster-certificates-scobasic-addon-env-override
-    ```
-
+    Once the two fields are in your claim, delete that object with
+    `oc delete environmentconfig` and its name.
     Do not keep both. If you install your own certificate without a
     `clusterIssuer` and set both fields to `false`, the platform has nothing
     left to configure here, and a leftover override would switch that part back

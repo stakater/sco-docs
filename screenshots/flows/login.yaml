@@ -1,4 +1,5 @@
-# console/accessing-the-console.md, console/dashboard.md, console/overview.md -> 4 images.
+# console/accessing-the-console.md, console/dashboard.md, console/overview.md,
+# cloud-user-guide/authentication/logging-in.md -> 4 images.
 # Read-only: this flow creates nothing, so there is no teardown.
 name: sco-docs-login
 

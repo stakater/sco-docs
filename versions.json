@@ -87,7 +87,9 @@
   {
     "version": "docs-screenshots-s07-login",
     "title": "docs-screenshots-s07-login",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-screenshots-s02-s3-bucket",
@@ -102,9 +104,7 @@
   {
     "version": "docs-sa-9358-admin-sign-in",
     "title": "docs-sa-9358-admin-sign-in",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-release-notes-and-admin-config",

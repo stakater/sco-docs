@@ -1,24 +1,27 @@
 # Logging In
 
-Access to SCO is scoped per organisation. Each organisation has its own authentication realm and console URL — your credentials for one organisation cannot be used to access another.
+Access to SCO is scoped per organisation. Each organisation has its own authentication realm, and you sign in to one organisation at a time — your credentials for one organisation cannot be used to access another.
 
 ---
 
-## Step 1: Get Your Console URL
+## Step 1: Get Your Console URL and Organisation
 
-Your platform administrator will provide your organisation's console URL. It typically looks like:
+Your platform administrator provides two things:
 
-```text
-https://console.example.com/org/acme-corp
-```
+- The **console URL** of the platform, for example `https://console.example.com`
+- Your **organisation identifier**, a short slug such as `acme`
 
-Or you may receive a direct login URL in a welcome email when your account is first created.
+You may also receive both in a welcome email when your account is first created.
 
 ---
 
 ## Step 2: Log In
 
-Navigate to your console URL in a browser. You will be presented with the login page for your organisation.
+Navigate to your console URL in a browser. The console first asks for your organisation: enter your organisation identifier and select **Continue**. Select **Remember me** to skip this step next time on the same browser.
+
+![The console sign-in screen with the organisation field]({{ screenshot: login-org-slug }})
+
+You are then taken to the login page of your organisation.
 
 ### Standard login
 
@@ -48,7 +51,11 @@ If this is your first login with credentials provided by an administrator, you w
 
 ## After Login
 
-After logging in, you will see the projects you have access to. Select a project to enter it, or configure `kubectl` using your project's kubeconfig for command-line access.
+After logging in, you land on the console dashboard. It summarises your organisation: its projects, users and groups, and the resources running in it.
+
+![The dashboard showing the organisation summary]({{ screenshot: dashboard-org-stats }})
+
+Open **Projects** in the sidebar to work in a project, or configure `kubectl` using your project's kubeconfig for command-line access.
 
 See [Setup kubectl](../kubectl-access/setup-kubectl.md) for CLI access.
 
@@ -58,7 +65,9 @@ The same account signs you in to every surface your organisation reaches — the
 
 ## Logging Out
 
-To log out, use the account menu in the top-right corner of the console and select **Sign out**.
+To log out, open the account menu in the top-right corner of the console and select **Log out**.
+
+![The account menu in the top bar, with Log out at the bottom]({{ screenshot: user-menu }})
 
 ---
 

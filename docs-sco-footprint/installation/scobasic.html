@@ -7272,35 +7272,38 @@ mesh is disabled it needs about <strong>three</strong>.</p>
 your cluster's API and applications are already reachable by the people and
 systems that need them, you do not need it.</p>
 <h3 id="capacity">Capacity<a class="headerlink" href="#capacity" title="Permanent link">#</a></h3>
-<p>Measured on a three-node OpenShift 4.21 cluster, as requested resources:</p>
+<p>OpenShift and the storage layer are their requested resources, measured on a
+three-node OpenShift 4.21 cluster. SCO is its actual use in normal operation,
+from <a href="footprint.html">Resource footprint</a>; when it is busy, plan for up to 25 vCPU
+and 130 GB.</p>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>CPU</th>
-<th>Memory</th>
+<th>CPU (vCPU)</th>
+<th>Memory (GB)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>OpenShift itself</td>
 <td>9</td>
-<td>30 GB</td>
+<td>30</td>
 </tr>
 <tr>
 <td>Storage layer (ODF, <code>lean</code> profile)</td>
 <td>18</td>
-<td>43 GB</td>
+<td>43</td>
 </tr>
 <tr>
 <td>SCO platform</td>
-<td>15</td>
-<td>39 GB</td>
+<td>10</td>
+<td>75 to 95</td>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td><strong>~42</strong></td>
-<td><strong>~111 GB</strong></td>
+<td><strong>~37</strong></td>
+<td><strong>~150 to 170</strong></td>
 </tr>
 </tbody>
 </table>
@@ -7310,10 +7313,10 @@ systems that need them, you do not need it.</p>
     leaves very little headroom. 3 × 24 vCPU is comfortable. Set the ODF
     <code>resourceProfile</code> to <code>lean</code> — the default profile requests substantially
     more and will leave pods unscheduled on a three-node cluster.</li>
-<li><strong>If your storage is provided elsewhere</strong>, budget roughly 24 vCPU / 68 GB for
-    OpenShift plus SCO.</li>
-<li><strong>Size memory from observed usage, not from requests.</strong> Actual consumption
-    runs well above the requested figure.</li>
+<li><strong>If your storage is provided elsewhere</strong>, budget roughly 20 vCPU / 125 GB for
+    OpenShift plus SCO, and up to 34 vCPU / 160 GB when SCO is busy.</li>
+<li><strong>Size memory from observed usage, not from requests.</strong> SCO requests about
+    39 GB of memory but uses 75 to 95 GB.</li>
 </ul>
 <h2 id="preparing-the-claim-files">Preparing the claim files<a class="headerlink" href="#preparing-the-claim-files" title="Permanent link">#</a></h2>
 <p><code>ksp up</code> applies three files. The structure matches the

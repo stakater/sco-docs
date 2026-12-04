@@ -6289,8 +6289,8 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <thead>
 <tr>
 <th></th>
-<th>CPU (cores)</th>
-<th>Memory (GiB)</th>
+<th>CPU (vCPU)</th>
+<th>Memory (GB)</th>
 </tr>
 </thead>
 <tbody>
@@ -6311,7 +6311,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <li><strong>Plan for</strong> is what to keep free for SCO: every part at its busy level at the same time, plus some memory headroom.</li>
 </ul>
 <p>These are upper bounds. They were measured on larger SCO platforms, counting only the parts <code>scobasic</code> installs, so a cluster that runs only <code>scobasic</code> uses less, mostly memory.</p>
-<p><strong>Storage:</strong> SCO creates volumes totalling about 490 GiB, plus 75 GiB for each organisation, so your storage must offer that much. About 100 GiB of it holds data on a running platform. On thin-provisioned storage, such as Ceph, only the data takes up disk space.</p>
+<p><strong>Storage:</strong> SCO creates volumes totalling about 490 GB, plus 75 GB for each organisation, so your storage must offer that much. About 100 GB of it holds data on a running platform. On thin-provisioned storage, such as Ceph, only the data takes up disk space.</p>
 <p>This is for SCO only. For the size of the whole cluster, including OpenShift itself, see <a href="scobasic.html#capacity">Capacity</a>. For what the cluster must provide, see <a href="prerequisites.html">Prerequisites</a>.</p>
 <h2 id="what-each-part-uses">What each part uses<a class="headerlink" href="#what-each-part-uses" title="Permanent link">#</a></h2>
 <p>Busy use: the 95th percentile over four days, taking the higher of the two measured platforms. Storage is the size of the volumes each part creates.</p>
@@ -6319,9 +6319,9 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <thead>
 <tr>
 <th>Component</th>
-<th>CPU (cores)</th>
-<th>Memory (GiB)</th>
-<th>Storage (GiB)</th>
+<th>CPU (vCPU)</th>
+<th>Memory (GB)</th>
+<th>Storage (GB)</th>
 </tr>
 </thead>
 <tbody>
@@ -6407,12 +6407,12 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </table>
 <p>Notes:</p>
 <ol>
-<li><strong>The KCL function</strong> renders the platform's resources. Its CPU rises when the platform re-renders many resources at once, for example during an upgrade, and is low the rest of the time. Its memory is capped at about 20 GiB by its default size.</li>
+<li><strong>The KCL function</strong> renders the platform's resources. Its CPU rises when the platform re-renders many resources at once, for example during an upgrade, and is low the rest of the time. Its memory is capped at about 20 GB by its default size.</li>
 <li><strong>Upper bounds.</strong> Monitoring and the Multi Tenant Operator each run a Prometheus that grows with the number of namespaces on the cluster. The measured platforms have 350 to 420 namespaces, more than a cluster that only runs SCO. They also run two Keycloak instances, where <code>scobasic</code> runs one. Expect less memory for these rows.</li>
-<li><strong>Other operators:</strong> cert-manager, External Secrets, backup (OADP), the STUN and TURN gateway, CloudNativePG, Reloader, group sync, RBAC, vertical pod autoscaler, volume expander, health checks and the cost and metrics relays. Each uses under 2 GiB.</li>
+<li><strong>Other operators:</strong> cert-manager, External Secrets, backup (OADP), the STUN and TURN gateway, CloudNativePG, Reloader, group sync, RBAC, vertical pod autoscaler, volume expander, health checks and the cost and metrics relays. Each uses under 2 GB.</li>
 </ol>
 <h2 id="each-extra-organisation">Each extra organisation<a class="headerlink" href="#each-extra-organisation" title="Permanent link">#</a></h2>
-<p>Each organisation adds its own OpenBao: about 0.05 CPU cores, 0.4 GiB of memory and a 75 GiB volume. A project adds nothing with the default settings.</p>
+<p>Each organisation adds its own OpenBao: about 0.05 vCPU, 0.4 GB of memory and a 75 GB volume. A project adds nothing with the default settings.</p>
 <h2 id="optional-features">Optional features<a class="headerlink" href="#optional-features" title="Permanent link">#</a></h2>
 <p>These are off by default on <code>scobasic</code>. Turn them on in the <code>KubeStackConfig</code>.</p>
 <table>
@@ -6429,28 +6429,28 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <tr>
 <td>NetBird mesh</td>
 <td><code>meshPlatform.enabled: true</code></td>
-<td>0.5 GiB</td>
-<td>10 GiB</td>
-<td>0.5 GiB memory, 10 GiB storage</td>
+<td>0.5 GB</td>
+<td>10 GB</td>
+<td>0.5 GB memory, 10 GB storage</td>
 </tr>
 <tr>
 <td>Audit logs (needs OpenShift Data Foundation)</td>
 <td><code>audit.enabled: true</code></td>
-<td>0.3 GiB</td>
+<td>0.3 GB</td>
 <td>–</td>
-<td>0.3 GiB memory</td>
+<td>0.3 GB memory</td>
 </tr>
 </tbody>
 </table>
-<p>With the mesh on, each project's virtual machine mesh router adds under 0.1 GiB. CPU use of both features is under 0.1 cores.</p>
+<p>With the mesh on, each project's virtual machine mesh router adds under 0.1 GB. CPU use of both features is under 0.1 vCPU.</p>
 <h2 id="catalog-service-infrastructure">Catalog-service infrastructure<a class="headerlink" href="#catalog-service-infrastructure" title="Permanent link">#</a></h2>
 <p>What delivering the catalog services uses on the same cluster. It isn't SCO, so it's not in the figures above. On <code>scobasic</code> you provide this yourself, and you need OpenShift Virtualization only to offer virtual machines (see <a href="prerequisites.html#which-variant-are-you-installing">Which variant are you installing?</a>).</p>
 <table>
 <thead>
 <tr>
 <th>Component</th>
-<th>CPU (cores)</th>
-<th>Memory (GiB)</th>
+<th>CPU (vCPU)</th>
+<th>Memory (GB)</th>
 <th>Storage</th>
 </tr>
 </thead>
@@ -6486,7 +6486,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <li><strong>Where:</strong> two running SCO platforms, a staging and a development cluster, with 3 to 8 organisations and about 650 platform resources. Both run a larger variant than <code>scobasic</code>, with more namespaces and hosted clusters. Only the parts a default <code>scobasic</code> installation deploys are counted.</li>
 <li><strong>What:</strong> actual use, not configured requests. CPU from <code>container_cpu_usage_seconds_total</code>, memory as working set (<code>container_memory_working_set_bytes</code>), storage as the default size of each volume a <code>scobasic</code> installation creates. Sampled every 10 minutes over 96 hours ending 4 December 2026.</li>
 <li><strong>Normal and busy:</strong> the median and the 95th percentile over the window, per part, then added up.</li>
-<li><strong>The KCL function</strong> runs larger on the measured platforms than on <code>scobasic</code>, so its memory is set to its <code>scobasic</code> cap. Its CPU is between the two measurements: about 10 cores on the staging cluster and 23 on the development cluster, which re-renders constantly.</li>
+<li><strong>The KCL function</strong> runs larger on the measured platforms than on <code>scobasic</code>, so its memory is set to its <code>scobasic</code> cap. Its CPU is between the two measurements: about 10 vCPU on the staging cluster and 23 on the development cluster, which re-renders constantly.</li>
 </ul>
 
 

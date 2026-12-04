@@ -87,9 +87,7 @@
   {
     "version": "docs-screenshots-s07-login",
     "title": "docs-screenshots-s07-login",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-screenshots-s02-s3-bucket",
@@ -99,7 +97,9 @@
   {
     "version": "docs-sco-footprint",
     "title": "docs-sco-footprint",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-sa-9358-admin-sign-in",

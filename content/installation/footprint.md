@@ -4,18 +4,17 @@ How big a cluster a default `scobasic` installation of Stakater Cloud Orchestrat
 
 ## Cluster size
 
-For a three-node cluster that runs OpenShift, ODF storage and SCO together:
+For a three-node cluster that runs OpenShift, ODF storage and SCO together, we recommend:
 
 | | Per node | Whole cluster |
 |---|---|---|
 | **Recommended** | 32 vCPU, 128 GB memory | 96 vCPU, 384 GB memory |
-| **Minimum** | 16 vCPU, 96 GB memory | 48 vCPU, 288 GB memory |
 
-Each node also needs a 120 GB OS disk and a 1 TB data disk for ODF. ODF keeps three copies of every volume, so each node's data disk holds all the SCO volumes (see [Storage](#storage)).
+Each node also needs a 120 GB OS disk and a 1 TB data disk for ODF. ODF keeps three copies of every volume, so each node's data disk holds all the SCO volumes (see [Storage](#storage)). If your storage is provided elsewhere, start from 3 × 24 vCPU / 96 GB.
 
-If your storage is provided elsewhere, 3 × 24 vCPU / 96 GB is enough.
+This recommendation comes from larger SCO platforms that run more than `scobasic`, so it is on the generous side. We have not yet measured a cluster that runs only `scobasic`; until then there is no tested minimum.
 
-Virtual machines and other workloads you run through SCO come on top of this. How the cluster size splits between OpenShift, ODF and SCO is in [Capacity](scobasic.md#capacity); what the cluster must provide is in [Prerequisites](prerequisites.md).
+Virtual machines and other workloads you run through SCO come on top of this. See also [Capacity](scobasic.md#capacity) and [Prerequisites](prerequisites.md).
 
 ## SCO alone
 

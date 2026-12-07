@@ -7272,51 +7272,68 @@ mesh is disabled it needs about <strong>three</strong>.</p>
 your cluster's API and applications are already reachable by the people and
 systems that need them, you do not need it.</p>
 <h3 id="capacity">Capacity<a class="headerlink" href="#capacity" title="Permanent link">#</a></h3>
-<p>OpenShift and the storage layer are their requested resources, measured on a
-three-node OpenShift 4.21 cluster. SCO is its actual use in normal operation,
-from <a href="footprint.html">Resource footprint</a>; when it is busy, plan for up to 25 vCPU
-and 130 GB.</p>
+<p>Actual use on two running SCO platforms, each a three-node OpenShift 4.22
+cluster with ODF on the same nodes (<code>lean</code> profile), measured over four days.
+<strong>Normal use</strong> is the median. <strong>Plan for</strong> is every part at its busy level at
+the same time.</p>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>CPU (vCPU)</th>
-<th>Memory (GB)</th>
+<th>Normal use: CPU (vCPU)</th>
+<th>Normal use: Memory (GB)</th>
+<th>Plan for: CPU (vCPU)</th>
+<th>Plan for: Memory (GB)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>OpenShift itself</td>
-<td>9</td>
-<td>30</td>
+<td>24</td>
+<td>105</td>
+<td>63</td>
+<td>130</td>
 </tr>
 <tr>
-<td>Storage layer (ODF, <code>lean</code> profile)</td>
-<td>18</td>
-<td>43</td>
+<td>Storage layer (ODF)</td>
+<td>5</td>
+<td>30 to 45</td>
+<td>11</td>
+<td>60</td>
 </tr>
 <tr>
 <td>SCO platform</td>
 <td>10</td>
 <td>75 to 95</td>
+<td>25</td>
+<td>130</td>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td><strong>~37</strong></td>
-<td><strong>~150 to 170</strong></td>
+<td><strong>~39</strong></td>
+<td><strong>~210 to 245</strong></td>
+<td><strong>~99</strong></td>
+<td><strong>~320</strong></td>
 </tr>
 </tbody>
 </table>
+<p>These are upper bounds. Both platforms are larger than a <code>scobasic</code> install,
+and the OpenShift API server's memory grows with the number of objects in the
+cluster, so a cluster that runs only <code>scobasic</code> uses less, mostly memory. The
+CPU peaks are short; the parts rarely peak together. SCO's figures are broken
+down in <a href="footprint.html">Resource footprint</a>.</p>
 <p>Practical sizing:</p>
 <ul>
-<li><strong>If you run ODF on the same cluster</strong>, 3 × 16 vCPU / 64 GB is the floor and
-    leaves very little headroom. 3 × 24 vCPU is comfortable. Set the ODF
-    <code>resourceProfile</code> to <code>lean</code> — the default profile requests substantially
-    more and will leave pods unscheduled on a three-node cluster.</li>
-<li><strong>If your storage is provided elsewhere</strong>, budget roughly 20 vCPU / 125 GB for
-    OpenShift plus SCO, and up to 34 vCPU / 160 GB when SCO is busy.</li>
-<li><strong>Size memory from observed usage, not from requests.</strong> SCO requests about
-    39 GB of memory but uses 75 to 95 GB.</li>
+<li><strong>If you run ODF on the same cluster</strong>, 3 × 32 vCPU / 128 GB is
+    recommended. 3 × 16 vCPU / 96 GB is the minimum and leaves little memory
+    headroom. Set the ODF <code>resourceProfile</code> to <code>lean</code>: the default profile
+    requests substantially more and will leave pods unscheduled on a
+    three-node cluster.</li>
+<li><strong>If your storage is provided elsewhere</strong>, OpenShift plus SCO uses about
+    34 vCPU / 200 GB, and up to 88 vCPU / 260 GB when busy. 3 × 24 vCPU /
+    96 GB is enough.</li>
+<li><strong>Size from observed usage, not from requests.</strong> Together these parts
+    request about 42 vCPU / 111 GB, far less memory than they use.</li>
 </ul>
 <h2 id="preparing-the-claim-files">Preparing the claim files<a class="headerlink" href="#preparing-the-claim-files" title="Permanent link">#</a></h2>
 <p><code>ksp up</code> applies three files. The structure matches the
@@ -7487,12 +7504,19 @@ reports an error.</p>
 <h2 id="certificates-and-dns">Certificates and DNS<a class="headerlink" href="#certificates-and-dns" title="Permanent link">#</a></h2>
 <p>The platform does not bring a certificate authority or DNS provider for your
 domain. It uses one certificate issuer that you provide.</p>
+<div class="admonition warning">
+<p class="admonition-title">Do not install cert-manager yourself</p>
+<p>The platform installs and manages cert-manager. A second cert-manager on the
+cluster, for example the cert-manager Operator for Red Hat OpenShift,
+conflicts with it. If the cluster already runs cert-manager, contact us
+before installing.</p>
+</div>
 <ol>
-<li>Before installing, create a cert-manager <code>ClusterIssuer</code> that can issue
-   certificates for <code>&lt;apps-domain&gt;</code>. Use either ACME with a DNS-01 solver for
-   your DNS provider, or a CA issuer backed by your own certificate authority.
-   The platform's router certificate is a wildcard, so ACME HTTP-01 does not
-   work.</li>
+<li>Choose the cert-manager <code>ClusterIssuer</code> that will issue certificates for
+   <code>&lt;apps-domain&gt;</code>. Use either ACME with a DNS-01 solver for your DNS provider,
+   or a CA issuer backed by your own certificate authority. The platform's
+   router certificate is a wildcard, so ACME HTTP-01 does not work. You create
+   the issuer in the last step, after <code>ksp up</code> has run.</li>
 <li>Set its name in the claim as <code>certificate.clusterIssuer</code>, with
    <code>certificate.type: byo</code>. The platform then requests and renews all of its
    certificates through that issuer.</li>
@@ -7510,6 +7534,21 @@ domain. It uses one certificate issuer that you provide.</p>
 load. <code>*.public</code> does not mean the router faces the internet; see
 <a href="private-ca.html">Private Certificate Authority</a> for the full list of names
 and records.</p>
+</li>
+<li>
+<p>Once <code>ksp up</code> has run, create the <code>ClusterIssuer</code>. The platform installs
+   cert-manager during the installation, so on a new cluster you cannot create
+   the issuer earlier. Wait until cert-manager is running, then apply your
+   issuer and check that it becomes ready:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>cert-manager
+oc<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>cluster-issuer.yaml
+oc<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>clusterissuer/&lt;cluster-issuer&gt;<span class="w"> </span>--for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Ready<span class="w"> </span>--timeout<span class="o">=</span>120s
+</code></pre></div>
+<p>A <code>ClusterIssuer</code> reads its Secrets, such as a CA key pair or DNS provider
+credentials, from the <code>cert-manager</code> namespace. Until the issuer is ready,
+the platform's certificates stay pending, and the SCO console and the
+sign-in pages do not load. Once it is ready the certificates are issued; you
+do not need to run <code>ksp up</code> again.</p>
 </li>
 </ol>
 <p>If your issuer is backed by a private CA that clients do not trust by default,

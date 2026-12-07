@@ -1,10 +1,25 @@
 # Resource footprint
 
-How much CPU, memory and storage Stakater Cloud Orchestrator (SCO) uses on your cluster, for a default `scobasic` installation.
+How big a cluster a default `scobasic` installation of Stakater Cloud Orchestrator (SCO) needs, and how much of it SCO itself uses.
 
-These figures are SCO itself. Virtual machines and other workloads you run through SCO use their own resources on top of this.
+## Cluster size
 
-## Summary
+For a three-node cluster that runs OpenShift, ODF storage and SCO together:
+
+| | Per node | Whole cluster |
+|---|---|---|
+| **Recommended** | 32 vCPU, 128 GB memory | 96 vCPU, 384 GB memory |
+| **Minimum** | 16 vCPU, 96 GB memory | 48 vCPU, 288 GB memory |
+
+Each node also needs a 120 GB OS disk and a 1 TB data disk for ODF. ODF keeps three copies of every volume, so each node's data disk holds all of SCO's volumes (see [Storage](#storage)).
+
+If your storage is provided elsewhere, 3 × 24 vCPU / 96 GB is enough.
+
+Virtual machines and other workloads you run through SCO come on top of this. How the cluster size splits between OpenShift, ODF and SCO is in [Capacity](scobasic.md#capacity); what the cluster must provide is in [Prerequisites](prerequisites.md).
+
+## SCO alone
+
+SCO's own share of the cluster above. This is not the size of the cluster.
 
 | | CPU (vCPU) | Memory (GB) |
 |---|---|---|
@@ -16,9 +31,9 @@ These figures are SCO itself. Virtual machines and other workloads you run throu
 
 These are upper bounds. They were measured on larger SCO platforms, counting only the parts `scobasic` installs, so a cluster that runs only `scobasic` uses less, mostly memory.
 
-**Storage:** SCO creates volumes totalling about 490 GB, plus 75 GB for each organisation, so your storage must offer that much. About 100 GB of it holds data on a running platform. On thin-provisioned storage, such as Ceph, only the data takes up disk space.
+### Storage
 
-This is for SCO only. For the size of the whole cluster, including OpenShift itself, see [Capacity](scobasic.md#capacity). For what the cluster must provide, see [Prerequisites](prerequisites.md).
+SCO creates volumes totalling about 490 GB, plus 75 GB for each organisation, so your storage must offer that much. About 100 GB of it holds data on a running platform. On thin-provisioned storage, such as Ceph, only the data takes up disk space.
 
 ## What each part uses
 

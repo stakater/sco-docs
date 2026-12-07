@@ -7298,10 +7298,8 @@ parts <code>scobasic</code> installs. <strong>Plan for</strong> is every part at
 same time. The breakdown is in <a href="footprint.html">Resource footprint</a>.</p>
 <p>OpenShift and the storage layer are not in the table. What they use depends on
 everything else that runs on the cluster, and we have not yet measured a
-cluster that runs only <code>scobasic</code>. Size them from Red Hat's requirements for
-<a href="https://docs.redhat.com/en/documentation/openshift_container_platform/">OpenShift</a>
-and <a href="https://docs.redhat.com/en/documentation/red_hat_openshift_data_foundation/">OpenShift Data Foundation</a>,
-then add the SCO row.</p>
+cluster that runs only <code>scobasic</code>. Size them from Red Hat's documented
+requirements for OpenShift and OpenShift Data Foundation, then add the SCO row.</p>
 <p>As a starting point, we recommend 3 × 32 vCPU / 128 GB with ODF on the same
 nodes; see <a href="footprint.html#cluster-size">Cluster size</a>. It comes from larger SCO
 platforms, so it is on the generous side for <code>scobasic</code>.</p>

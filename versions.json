@@ -2,9 +2,7 @@
   {
     "version": "sync-128-to-0.1",
     "title": "sync-128-to-0.1",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "sync-122-to-0.1",
@@ -49,7 +47,9 @@
   {
     "version": "renovate-main-dotenv-18.x",
     "title": "renovate-main-dotenv-18.x",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "renovate-main-dotenv-17.x-lockfile",

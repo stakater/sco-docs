@@ -182,7 +182,7 @@ the same time.
 These are upper bounds. Both platforms are larger than a `scobasic` install,
 and the OpenShift API server's memory grows with the number of objects in the
 cluster, so a cluster that runs only `scobasic` uses less, mostly memory. The
-CPU peaks are short; the parts rarely peak together. SCO's figures are broken
+CPU peaks are short; the parts rarely peak together. The SCO figures are broken
 down in [Resource footprint](footprint.md).
 
 Practical sizing:

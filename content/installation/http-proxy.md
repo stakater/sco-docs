@@ -6,7 +6,7 @@ You configure the proxy once, in OpenShift. `ksp up` reads it from the cluster a
 
 ## Prerequisites
 
-- OpenShift's cluster-wide proxy is configured: `proxy/cluster` shows your proxy in its **status**. See [Configuring the cluster-wide proxy](https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html/networking/enable-cluster-wide-proxy) in the OpenShift documentation.
+- OpenShift's cluster-wide proxy is configured: `proxy/cluster` shows your proxy in its **status**. See "Configuring the cluster-wide proxy" in the OpenShift networking documentation.
 - `ksp` with cluster proxy support (2.13.0 or later). It installs a platform release that keeps the proxy after the platform takes over its own components.
 - Your proxy allows the destinations in [Destinations the proxy must allow](#destinations-the-proxy-must-allow).
 

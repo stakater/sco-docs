@@ -97,7 +97,9 @@
   {
     "version": "docs-sco-footprint",
     "title": "docs-sco-footprint",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-sa-9416-keep-default-certs-fields",
@@ -137,9 +139,7 @@
   {
     "version": "docs-machine-access-reach-vm-ports",
     "title": "docs-machine-access-reach-vm-ports",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-installation",

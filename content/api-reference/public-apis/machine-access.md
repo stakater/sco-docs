@@ -19,7 +19,7 @@ For each claim the platform provisions:
 - A **setup key** that adds the machine to that group on enrolment
 - One **access policy** for the platform services you list under `services`, from the machine group to those services. The policy is created only when you list at least one service
 
-The setup key is stored in your organisation's [Vault](./vault.md) in the `stakater` mount at `mesh/machine-access/<claim name>`, in the property `setup-key`. The platform does not write it to a Secret in your project.
+The setup key is stored in your organisation's [Vault](./vault.md), in the `stakater` mount, in the property `setup-key`. For a claim in a project the path is `projects/<organisation>-<project>/machine-access/<claim name>`, so the people with access to the project can read it. For a claim at organisation level it is `org/machine-access/<claim name>`, readable by organisation administrators. The platform reports the path in `status.setupKey.secretPath` and does not write the key to a Secret in your project.
 
 Access to a single virtual machine port is not granted by this claim. Grant it with a [MeshPolicy](./mesh-policy.md) whose source is the machine group. See [Connect a Machine Outside the Mesh to a Virtual Machine](../../how-to-guides/user/connect-machine-to-virtual-machine.md).
 
@@ -53,6 +53,7 @@ All parameters are nested under `spec.parameters`.
 |-------|------|-------------|
 | `status.setupKey.setupKeyId` | `string` | ID of the setup key on the Mesh. The claim becomes Ready once this is set. |
 | `status.setupKey.name` | `string` | Name of the setup key. |
+| `status.setupKey.secretPath` | `string` | Path of the setup key in your organisation's Vault, under the `stakater` mount. The key is in the property `setup-key`. |
 
 ## Examples
 

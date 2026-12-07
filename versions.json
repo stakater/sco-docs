@@ -27,7 +27,9 @@
   {
     "version": "renovate-main-node-24.x-lockfile",
     "title": "renovate-main-node-24.x-lockfile",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "renovate-main-node-24.x",
@@ -147,9 +149,7 @@
   {
     "version": "docs-clusterissuer-after-install",
     "title": "docs-clusterissuer-after-install",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-branded-urls-admin-cidrs-exposure-legacy-issuer",

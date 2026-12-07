@@ -74,10 +74,16 @@ The platform creates the machine group `app-server-machines`.
 
 ## Step 3: Read the Setup Key and Enrol the Machine
 
-The setup key is in your organisation's Vault, in the `stakater` mount at `mesh/machine-access/app-server`, in the property `setup-key`. Sign in as described in [Access Your Organisation's Vault](access-vault.md), then read it:
+The platform stores the setup key in your organisation's Vault, in your project's folder, and reports the path in the claim status:
 
 ```bash
-bao kv get -mount=stakater -field=setup-key mesh/machine-access/app-server
+kubectl get machineaccess app-server -o jsonpath='{.status.setupKey.secretPath}'
+```
+
+The path is `projects/<organisation>-<project>/machine-access/app-server` under the `stakater` mount, and the key is in the property `setup-key`. Sign in as described in [Access Your Organisation's Vault](access-vault.md) with a role of the project, then read it:
+
+```bash
+bao kv get -mount=stakater -field=setup-key projects/acme-qa/machine-access/app-server
 ```
 
 Treat the key like a password. Anyone who holds it can enrol a machine into the machine group while the key is valid.

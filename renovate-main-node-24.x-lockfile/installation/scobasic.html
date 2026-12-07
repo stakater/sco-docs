@@ -4272,6 +4272,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="kcp-admin-sign-in.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KCP Administrator Sign-in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="openbao-unseal.html" class="md-nav__link">
         
   
@@ -7428,12 +7456,19 @@ reports an error.</p>
 <h2 id="certificates-and-dns">Certificates and DNS<a class="headerlink" href="#certificates-and-dns" title="Permanent link">#</a></h2>
 <p>The platform does not bring a certificate authority or DNS provider for your
 domain. It uses one certificate issuer that you provide.</p>
+<div class="admonition warning">
+<p class="admonition-title">Do not install cert-manager yourself</p>
+<p>The platform installs and manages cert-manager. A second cert-manager on the
+cluster, for example the cert-manager Operator for Red Hat OpenShift,
+conflicts with it. If the cluster already runs cert-manager, contact us
+before installing.</p>
+</div>
 <ol>
-<li>Before installing, create a cert-manager <code>ClusterIssuer</code> that can issue
-   certificates for <code>&lt;apps-domain&gt;</code>. Use either ACME with a DNS-01 solver for
-   your DNS provider, or a CA issuer backed by your own certificate authority.
-   The platform's router certificate is a wildcard, so ACME HTTP-01 does not
-   work.</li>
+<li>Choose the cert-manager <code>ClusterIssuer</code> that will issue certificates for
+   <code>&lt;apps-domain&gt;</code>. Use either ACME with a DNS-01 solver for your DNS provider,
+   or a CA issuer backed by your own certificate authority. The platform's
+   router certificate is a wildcard, so ACME HTTP-01 does not work. You create
+   the issuer in the last step, after <code>ksp up</code> has run.</li>
 <li>Set its name in the claim as <code>certificate.clusterIssuer</code>, with
    <code>certificate.type: byo</code>. The platform then requests and renews all of its
    certificates through that issuer.</li>
@@ -7451,6 +7486,21 @@ domain. It uses one certificate issuer that you provide.</p>
 load. <code>*.public</code> does not mean the router faces the internet; see
 <a href="private-ca.html">Private Certificate Authority</a> for the full list of names
 and records.</p>
+</li>
+<li>
+<p>Once <code>ksp up</code> has run, create the <code>ClusterIssuer</code>. The platform installs
+   cert-manager during the installation, so on a new cluster you cannot create
+   the issuer earlier. Wait until cert-manager is running, then apply your
+   issuer and check that it becomes ready:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>cert-manager
+oc<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>cluster-issuer.yaml
+oc<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>clusterissuer/&lt;cluster-issuer&gt;<span class="w"> </span>--for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Ready<span class="w"> </span>--timeout<span class="o">=</span>120s
+</code></pre></div>
+<p>A <code>ClusterIssuer</code> reads its Secrets, such as a CA key pair or DNS provider
+credentials, from the <code>cert-manager</code> namespace. Until the issuer is ready,
+the platform's certificates stay pending, and the SCO console and the
+sign-in pages do not load. Once it is ready the certificates are issued; you
+do not need to run <code>ksp up</code> again.</p>
 </li>
 </ol>
 <p>If your issuer is backed by a private CA that clients do not trust by default,

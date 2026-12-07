@@ -6501,7 +6501,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <li>A <strong>setup key</strong> that adds the machine to that group on enrolment</li>
 <li>One <strong>access policy</strong> for the platform services you list under <code>services</code>, from the machine group to those services. The policy is created only when you list at least one service</li>
 </ul>
-<p>The setup key is stored in your organisation's <a href="vault.html">Vault</a> in the <code>stakater</code> mount at <code>mesh/machine-access/&lt;claim name&gt;</code>, in the property <code>setup-key</code>. The platform does not write it to a Secret in your project.</p>
+<p>The setup key is stored in your organisation's <a href="vault.html">Vault</a>, in the <code>stakater</code> mount, in the property <code>setup-key</code>. For a claim in a project the path is <code>projects/&lt;organisation&gt;-&lt;project&gt;/machine-access/&lt;claim name&gt;</code>, so the people with access to the project can read it. For a claim at organisation level it is <code>org/machine-access/&lt;claim name&gt;</code>, readable by organisation administrators. The platform reports the path in <code>status.setupKey.secretPath</code> and does not write the key to a Secret in your project.</p>
 <p>Access to a single virtual machine port is not granted by this claim. Grant it with a <a href="mesh-policy.html">MeshPolicy</a> whose source is the machine group. See <a href="../../how-to-guides/user/connect-machine-to-virtual-machine.html">Connect a Machine Outside the Mesh to a Virtual Machine</a>.</p>
 <h2 id="spec-parameters">Spec Parameters<a class="headerlink" href="#spec-parameters" title="Permanent link">#</a></h2>
 <p>All parameters are nested under <code>spec.parameters</code>.</p>
@@ -6594,6 +6594,11 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <td><code>status.setupKey.name</code></td>
 <td><code>string</code></td>
 <td>Name of the setup key.</td>
+</tr>
+<tr>
+<td><code>status.setupKey.secretPath</code></td>
+<td><code>string</code></td>
+<td>Path of the setup key in your organisation's Vault, under the <code>stakater</code> mount. The key is in the property <code>setup-key</code>.</td>
 </tr>
 </tbody>
 </table>

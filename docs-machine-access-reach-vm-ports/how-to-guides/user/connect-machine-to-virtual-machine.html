@@ -6474,8 +6474,11 @@ kubectl<span class="w"> </span>get<span class="w"> </span>machineaccess<span cla
 </code></pre></div>
 <p>The platform creates the machine group <code>app-server-machines</code>.</p>
 <h2 id="step-3-read-the-setup-key-and-enrol-the-machine">Step 3: Read the Setup Key and Enrol the Machine<a class="headerlink" href="#step-3-read-the-setup-key-and-enrol-the-machine" title="Permanent link">#</a></h2>
-<p>The setup key is in your organisation's Vault, in the <code>stakater</code> mount at <code>mesh/machine-access/app-server</code>, in the property <code>setup-key</code>. Sign in as described in <a href="access-vault.html">Access Your Organisation's Vault</a>, then read it:</p>
-<div class="highlight"><pre><span></span><code>bao<span class="w"> </span>kv<span class="w"> </span>get<span class="w"> </span>-mount<span class="o">=</span>stakater<span class="w"> </span>-field<span class="o">=</span>setup-key<span class="w"> </span>mesh/machine-access/app-server
+<p>The platform stores the setup key in your organisation's Vault, in your project's folder, and reports the path in the claim status:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>machineaccess<span class="w"> </span>app-server<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.setupKey.secretPath}'</span>
+</code></pre></div>
+<p>The path is <code>projects/&lt;organisation&gt;-&lt;project&gt;/machine-access/app-server</code> under the <code>stakater</code> mount, and the key is in the property <code>setup-key</code>. Sign in as described in <a href="access-vault.html">Access Your Organisation's Vault</a> with a role of the project, then read it:</p>
+<div class="highlight"><pre><span></span><code>bao<span class="w"> </span>kv<span class="w"> </span>get<span class="w"> </span>-mount<span class="o">=</span>stakater<span class="w"> </span>-field<span class="o">=</span>setup-key<span class="w"> </span>projects/acme-qa/machine-access/app-server
 </code></pre></div>
 <p>Treat the key like a password. Anyone who holds it can enrol a machine into the machine group while the key is valid.</p>
 <p>Get the management URL of the Mesh from <code>status.mesh.mgmtURL</code> of the <a href="../../api-reference/public-apis/mesh.html">Mesh</a> claim, or ask your organisation administrator for it.</p>

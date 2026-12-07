@@ -179,10 +179,8 @@ same time. The breakdown is in [Resource footprint](footprint.md).
 
 OpenShift and the storage layer are not in the table. What they use depends on
 everything else that runs on the cluster, and we have not yet measured a
-cluster that runs only `scobasic`. Size them from Red Hat's requirements for
-[OpenShift](https://docs.redhat.com/en/documentation/openshift_container_platform/)
-and [OpenShift Data Foundation](https://docs.redhat.com/en/documentation/red_hat_openshift_data_foundation/),
-then add the SCO row.
+cluster that runs only `scobasic`. Size them from Red Hat's documented
+requirements for OpenShift and OpenShift Data Foundation, then add the SCO row.
 
 As a starting point, we recommend 3 × 32 vCPU / 128 GB with ODF on the same
 nodes; see [Cluster size](footprint.md#cluster-size). It comes from larger SCO

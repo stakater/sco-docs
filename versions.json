@@ -97,9 +97,7 @@
   {
     "version": "docs-sco-footprint",
     "title": "docs-sco-footprint",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-sa-9416-keep-default-certs-fields",
@@ -149,7 +147,9 @@
   {
     "version": "docs-clusterissuer-after-install",
     "title": "docs-clusterissuer-after-install",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-branded-urls-admin-cidrs-exposure-legacy-issuer",

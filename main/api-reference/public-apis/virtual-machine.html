@@ -3313,6 +3313,34 @@ This documentation is either for an old version, or for the unreleased 'main' ve
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to-guides/user/connect-machine-to-virtual-machine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Connect a Machine Outside the Mesh to a Virtual Machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5756,6 +5784,34 @@ This documentation is either for an old version, or for the unreleased 'main' ve
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="machine-access.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MachineAccess
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -6538,7 +6594,7 @@ This documentation is either for an old version, or for the unreleased 'main' ve
 <td><code>ports.mesh[].port</code></td>
 <td><code>integer</code></td>
 <td>—</td>
-<td>Extra TCP port that enrolled devices may reach over the Mesh, for example a database (1–65535, up to 16). Needs <code>meshRoute.enabled: true</code>. The SSH port is always available and need not be listed</td>
+<td>Extra TCP port that enrolled devices may reach over the Mesh, for example a database (1–65535, up to 16). Needs <code>meshRoute.enabled: true</code>. The SSH port is always available and need not be listed. The platform also creates a Mesh group <code>&lt;organisation&gt;-&lt;project&gt;-&lt;name&gt;-ports</code> for the virtual machine, which a <a href="mesh-policy.html">MeshPolicy</a> can name as a destination to allow one source group onto this virtual machine only. See <a href="../../how-to-guides/user/connect-machine-to-virtual-machine.html">Connect a Machine Outside the Mesh to a Virtual Machine</a></td>
 </tr>
 <tr>
 <td><code>sshPublicKey.data</code></td>
@@ -6661,6 +6717,11 @@ This documentation is either for an old version, or for the unreleased 'main' ve
 <td><code>status.vm.memory</code></td>
 <td><code>string</code></td>
 <td>Memory size (e.g., <code>4Gi</code>)</td>
+</tr>
+<tr>
+<td><code>status.vm.internalIP</code></td>
+<td><code>string</code></td>
+<td>Address of the virtual machine inside the platform, the one Mesh peers use to reach it. Shown once it is assigned</td>
 </tr>
 <tr>
 <td><code>status.vm.serviceIP</code></td>

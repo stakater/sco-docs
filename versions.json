@@ -2,7 +2,9 @@
   {
     "version": "sync-128-to-0.1",
     "title": "sync-128-to-0.1",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "sync-122-to-0.1",
@@ -142,9 +144,7 @@
   {
     "version": "docs-machine-access-reach-vm-ports",
     "title": "docs-machine-access-reach-vm-ports",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-installation",

@@ -3691,13 +3691,41 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#summary" class="md-nav__link">
+  <a href="#cluster-size" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Summary
+        Cluster size
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sco-alone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SCO alone
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SCO alone">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -6199,13 +6227,41 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#summary" class="md-nav__link">
+  <a href="#cluster-size" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Summary
+        Cluster size
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sco-alone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SCO alone
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SCO alone">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -6282,9 +6338,35 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
 
 <h1 id="resource-footprint">Resource footprint<a class="headerlink" href="#resource-footprint" title="Permanent link">#</a></h1>
-<p>How much CPU, memory and storage Stakater Cloud Orchestrator (SCO) uses on your cluster, for a default <code>scobasic</code> installation.</p>
-<p>These figures are SCO itself. Virtual machines and other workloads you run through SCO use their own resources on top of this.</p>
-<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">#</a></h2>
+<p>How big a cluster a default <code>scobasic</code> installation of Stakater Cloud Orchestrator (SCO) needs, and how much of it SCO itself uses.</p>
+<h2 id="cluster-size">Cluster size<a class="headerlink" href="#cluster-size" title="Permanent link">#</a></h2>
+<p>For a three-node cluster that runs OpenShift, ODF storage and SCO together:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Per node</th>
+<th>Whole cluster</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Recommended</strong></td>
+<td>32 vCPU, 128 GB memory</td>
+<td>96 vCPU, 384 GB memory</td>
+</tr>
+<tr>
+<td><strong>Minimum</strong></td>
+<td>16 vCPU, 96 GB memory</td>
+<td>48 vCPU, 288 GB memory</td>
+</tr>
+</tbody>
+</table>
+<p>Each node also needs a 120 GB OS disk and a 1 TB data disk for ODF. ODF keeps three copies of every volume, so each node's data disk holds all of SCO's volumes (see <a href="#storage">Storage</a>).</p>
+<p>If your storage is provided elsewhere, 3 × 24 vCPU / 96 GB is enough.</p>
+<p>Virtual machines and other workloads you run through SCO come on top of this. How the cluster size splits between OpenShift, ODF and SCO is in <a href="scobasic.html#capacity">Capacity</a>; what the cluster must provide is in <a href="prerequisites.html">Prerequisites</a>.</p>
+<h2 id="sco-alone">SCO alone<a class="headerlink" href="#sco-alone" title="Permanent link">#</a></h2>
+<p>SCO's own share of the cluster above. This is not the size of the cluster.</p>
 <table>
 <thead>
 <tr>
@@ -6311,8 +6393,8 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <li><strong>Plan for</strong> is what to keep free for SCO: every part at its busy level at the same time, plus some memory headroom.</li>
 </ul>
 <p>These are upper bounds. They were measured on larger SCO platforms, counting only the parts <code>scobasic</code> installs, so a cluster that runs only <code>scobasic</code> uses less, mostly memory.</p>
-<p><strong>Storage:</strong> SCO creates volumes totalling about 490 GB, plus 75 GB for each organisation, so your storage must offer that much. About 100 GB of it holds data on a running platform. On thin-provisioned storage, such as Ceph, only the data takes up disk space.</p>
-<p>This is for SCO only. For the size of the whole cluster, including OpenShift itself, see <a href="scobasic.html#capacity">Capacity</a>. For what the cluster must provide, see <a href="prerequisites.html">Prerequisites</a>.</p>
+<h3 id="storage">Storage<a class="headerlink" href="#storage" title="Permanent link">#</a></h3>
+<p>SCO creates volumes totalling about 490 GB, plus 75 GB for each organisation, so your storage must offer that much. About 100 GB of it holds data on a running platform. On thin-provisioned storage, such as Ceph, only the data takes up disk space.</p>
 <h2 id="what-each-part-uses">What each part uses<a class="headerlink" href="#what-each-part-uses" title="Permanent link">#</a></h2>
 <p>Busy use: the 95th percentile over four days, taking the higher of the two measured platforms. Storage is the size of the volumes each part creates.</p>
 <table>

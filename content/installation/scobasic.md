@@ -354,11 +354,17 @@ organization.
 The platform does not bring a certificate authority or DNS provider for your
 domain. It uses one certificate issuer that you provide.
 
-1. Before installing, create a cert-manager `ClusterIssuer` that can issue
-   certificates for `<apps-domain>`. Use either ACME with a DNS-01 solver for
-   your DNS provider, or a CA issuer backed by your own certificate authority.
-   The platform's router certificate is a wildcard, so ACME HTTP-01 does not
-   work.
+!!! warning "Do not install cert-manager yourself"
+    The platform installs and manages cert-manager. A second cert-manager on the
+    cluster, for example the cert-manager Operator for Red Hat OpenShift,
+    conflicts with it. If the cluster already runs cert-manager, contact us
+    before installing.
+
+1. Choose the cert-manager `ClusterIssuer` that will issue certificates for
+   `<apps-domain>`. Use either ACME with a DNS-01 solver for your DNS provider,
+   or a CA issuer backed by your own certificate authority. The platform's
+   router certificate is a wildcard, so ACME HTTP-01 does not work. You create
+   the issuer in the last step, after `ksp up` has run.
 1. Set its name in the claim as `certificate.clusterIssuer`, with
    `certificate.type: byo`. The platform then requests and renews all of its
    certificates through that issuer.
@@ -378,6 +384,23 @@ domain. It uses one certificate issuer that you provide.
     load. `*.public` does not mean the router faces the internet; see
     [Private Certificate Authority](private-ca.md) for the full list of names
     and records.
+
+1. Once `ksp up` has run, create the `ClusterIssuer`. The platform installs
+   cert-manager during the installation, so on a new cluster you cannot create
+   the issuer earlier. Wait until cert-manager is running, then apply your
+   issuer and check that it becomes ready:
+
+    ```bash
+    oc get pods -n cert-manager
+    oc apply -f cluster-issuer.yaml
+    oc wait clusterissuer/<cluster-issuer> --for=condition=Ready --timeout=120s
+    ```
+
+    A `ClusterIssuer` reads its Secrets, such as a CA key pair or DNS provider
+    credentials, from the `cert-manager` namespace. Until the issuer is ready,
+    the platform's certificates stay pending, and the SCO console and the
+    sign-in pages do not load. Once it is ready the certificates are issued; you
+    do not need to run `ksp up` again.
 
 If your issuer is backed by a private CA that clients do not trust by default,
 also set `certificate.privateCA: true` and pass the root CA to `ksp up` with

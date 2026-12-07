@@ -6665,7 +6665,7 @@ oc<span class="w"> </span>whoami
 <h2 id="network-requirements">Network Requirements<a class="headerlink" href="#network-requirements" title="Permanent link">#</a></h2>
 <ul>
 <li><strong>DNS</strong>: Wildcard DNS configured for cluster ingress (e.g., <code>*.apps.cluster.example.com</code>)</li>
-<li><strong>TLS</strong>: A cert-manager <code>ClusterIssuer</code> that can issue certificates for your apps domain, including a wildcard (ACME DNS-01 or your own CA). With a private CA that only hands out certificates, you install one certificate as files instead — see <a href="private-ca.html">Private Certificate Authority</a></li>
+<li><strong>TLS</strong>: A way to issue certificates for your apps domain, including a wildcard: ACME with DNS-01 access to your DNS provider, or your own CA. You create a cert-manager <code>ClusterIssuer</code> from it after <code>ksp up</code> has run — see <a href="scobasic.html#certificates-and-dns">Certificates and DNS</a>. SCO installs cert-manager itself, so do not install it on the cluster yourself. With a private CA that only hands out certificates, you install one certificate as files instead — see <a href="private-ca.html">Private Certificate Authority</a></li>
 <li><strong>Connectivity</strong>: Outbound access to container registries (docker.io, Quay.io, ghcr.io)</li>
 </ul>
 <h2 id="registry-access">Registry Access<a class="headerlink" href="#registry-access" title="Permanent link">#</a></h2>
@@ -6698,7 +6698,8 @@ helm<span class="w"> </span>pull<span class="w"> </span>oci://ghcr.io/stakater/r
 <li>[ ] <code>ksp</code> CLI installed and on PATH</li>
 <li>[ ] <code>oc</code> authenticated to the cluster</li>
 <li>[ ] Wildcard DNS configured</li>
-<li>[ ] Certificate issuer (<code>ClusterIssuer</code>) ready for your apps domain, or, with a private CA, the <a href="private-ca.html#option-2-certificate-files">certificate installed as files</a></li>
+<li>[ ] ACME DNS-01 credentials or a CA key pair ready for the certificate issuer (<code>ClusterIssuer</code>) you create after installing, or, with a private CA, the <a href="private-ca.html#option-2-certificate-files">certificate installed as files</a></li>
+<li>[ ] No cert-manager installed on the cluster: SCO installs its own</li>
 <li>[ ] Registry access granted to your GitHub account, and a <code>read:packages</code> token created</li>
 <li>[ ] <code>KubeStackConfig</code> claim file prepared</li>
 <li>[ ] <code>KubeStackPlus</code> claim file prepared</li>

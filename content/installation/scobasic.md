@@ -167,28 +167,27 @@ systems that need them, you do not need it.
 
 ### Capacity
 
-The cluster runs three things: OpenShift itself, the storage layer, and SCO.
+Keep this free on the cluster for SCO, on top of OpenShift itself and the
+workloads you provide through SCO:
 
-| | Normal use: CPU (vCPU) | Normal use: Memory (GB) | Plan for: CPU (vCPU) | Plan for: Memory (GB) |
-|---|---|---|---|---|
-| SCO platform | 10 | 75 to 95 | 25 | 130 |
+| | CPU (vCPU) | Memory (GB) |
+|---|---|---|
+| **Minimum** | 20 | 40 |
+| **Recommended** | 24 | 64 |
 
-The SCO row is actual use, measured over four days and counting only the
-parts `scobasic` installs. **Plan for** is every part at its busy level at the
-same time. The breakdown is in [Resource footprint](footprint.md).
+The minimum is what the SCO pods request; below it some SCO pods will not
+start. The recommended size covers every part at its peak at the same time.
+Both are measured on a cluster that runs `scobasic`; see
+[Resource footprint](footprint.md) for the breakdown and storage.
 
-OpenShift and the storage layer are not in the table. What they use depends on
-everything else that runs on the cluster, and we have not yet measured a
-cluster that runs only `scobasic`. Size them from Red Hat's documented
-requirements for OpenShift and OpenShift Data Foundation, then add the SCO row.
+`scobasic` does not install OpenShift's storage or its control plane. Size
+OpenShift and your storage from Red Hat's documented requirements, then add the
+SCO figures and room for the hosted clusters and virtual machines you plan to
+offer.
 
-As a starting point, we recommend 3 × 32 vCPU / 128 GB with ODF on the same
-nodes; see [Cluster size](footprint.md#cluster-size). It comes from larger SCO
-platforms, so it is on the generous side for `scobasic`.
-
-If you run ODF on the same cluster, set its `resourceProfile` to `lean`: the
-default profile requests substantially more and will leave pods unscheduled on
-a three-node cluster.
+If your storage is OpenShift Data Foundation on the same nodes, set its
+`resourceProfile` to `lean`: the default profile requests substantially more
+and will leave pods unscheduled on a three-node cluster.
 
 ## Preparing the claim files
 

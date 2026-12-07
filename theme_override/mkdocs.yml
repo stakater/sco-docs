@@ -63,6 +63,7 @@ nav:
           - how-to-guides/user/access-vault.md
           - how-to-guides/user/create-mesh.md
           - how-to-guides/user/expose-service-via-mesh.md
+          - how-to-guides/user/connect-machine-to-virtual-machine.md
   - For Platform Providers:
       - audience/platform-providers.md
       - Getting Started:
@@ -131,6 +132,7 @@ nav:
           - api-reference/public-apis/mesh.md
           - api-reference/public-apis/mesh-router.md
           - api-reference/public-apis/mesh-policy.md
+          - api-reference/public-apis/machine-access.md
       - Platform APIs:
           - api-reference/private-apis/hypershift-hosted-cluster.md
           - api-reference/private-apis/virtual-machine-infrastructure.md

@@ -7272,40 +7272,40 @@ mesh is disabled it needs about <strong>three</strong>.</p>
 your cluster's API and applications are already reachable by the people and
 systems that need them, you do not need it.</p>
 <h3 id="capacity">Capacity<a class="headerlink" href="#capacity" title="Permanent link">#</a></h3>
-<p>The cluster runs three things: OpenShift itself, the storage layer, and SCO.</p>
+<p>Keep this free on the cluster for SCO, on top of OpenShift itself and the
+workloads you provide through SCO:</p>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>Normal use: CPU (vCPU)</th>
-<th>Normal use: Memory (GB)</th>
-<th>Plan for: CPU (vCPU)</th>
-<th>Plan for: Memory (GB)</th>
+<th>CPU (vCPU)</th>
+<th>Memory (GB)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>SCO platform</td>
-<td>10</td>
-<td>75 to 95</td>
-<td>25</td>
-<td>130</td>
+<td><strong>Minimum</strong></td>
+<td>20</td>
+<td>40</td>
+</tr>
+<tr>
+<td><strong>Recommended</strong></td>
+<td>24</td>
+<td>64</td>
 </tr>
 </tbody>
 </table>
-<p>The SCO row is actual use, measured over four days and counting only the
-parts <code>scobasic</code> installs. <strong>Plan for</strong> is every part at its busy level at the
-same time. The breakdown is in <a href="footprint.html">Resource footprint</a>.</p>
-<p>OpenShift and the storage layer are not in the table. What they use depends on
-everything else that runs on the cluster, and we have not yet measured a
-cluster that runs only <code>scobasic</code>. Size them from Red Hat's documented
-requirements for OpenShift and OpenShift Data Foundation, then add the SCO row.</p>
-<p>As a starting point, we recommend 3 × 32 vCPU / 128 GB with ODF on the same
-nodes; see <a href="footprint.html#cluster-size">Cluster size</a>. It comes from larger SCO
-platforms, so it is on the generous side for <code>scobasic</code>.</p>
-<p>If you run ODF on the same cluster, set its <code>resourceProfile</code> to <code>lean</code>: the
-default profile requests substantially more and will leave pods unscheduled on
-a three-node cluster.</p>
+<p>The minimum is what the SCO pods request; below it some SCO pods will not
+start. The recommended size covers every part at its peak at the same time.
+Both are measured on a cluster that runs <code>scobasic</code>; see
+<a href="footprint.html">Resource footprint</a> for the breakdown and storage.</p>
+<p><code>scobasic</code> does not install OpenShift's storage or its control plane. Size
+OpenShift and your storage from Red Hat's documented requirements, then add the
+SCO figures and room for the hosted clusters and virtual machines you plan to
+offer.</p>
+<p>If your storage is OpenShift Data Foundation on the same nodes, set its
+<code>resourceProfile</code> to <code>lean</code>: the default profile requests substantially more
+and will leave pods unscheduled on a three-node cluster.</p>
 <h2 id="preparing-the-claim-files">Preparing the claim files<a class="headerlink" href="#preparing-the-claim-files" title="Permanent link">#</a></h2>
 <p><code>ksp up</code> applies three files. The structure matches the
 <a href="openshift.html#step-2-prepare-claim-files">hosting installation</a>; the values

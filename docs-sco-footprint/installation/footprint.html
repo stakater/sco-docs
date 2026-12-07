@@ -3691,26 +3691,15 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#cluster-size" class="md-nav__link">
+  <a href="#summary" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Cluster size
+        Summary
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#sco-alone" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SCO alone
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="SCO alone">
+    <nav class="md-nav" aria-label="Summary">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -6227,26 +6216,15 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#cluster-size" class="md-nav__link">
+  <a href="#summary" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Cluster size
+        Summary
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#sco-alone" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SCO alone
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="SCO alone">
+    <nav class="md-nav" aria-label="Summary">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -6338,30 +6316,9 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
 
 <h1 id="resource-footprint">Resource footprint<a class="headerlink" href="#resource-footprint" title="Permanent link">#</a></h1>
-<p>How big a cluster a default <code>scobasic</code> installation of Stakater Cloud Orchestrator (SCO) needs, and how much of it SCO itself uses.</p>
-<h2 id="cluster-size">Cluster size<a class="headerlink" href="#cluster-size" title="Permanent link">#</a></h2>
-<p>For a three-node cluster that runs OpenShift, ODF storage and SCO together, we recommend:</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Per node</th>
-<th>Whole cluster</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Recommended</strong></td>
-<td>32 vCPU, 128 GB memory</td>
-<td>96 vCPU, 384 GB memory</td>
-</tr>
-</tbody>
-</table>
-<p>Each node also needs a 120 GB OS disk and a 1 TB data disk for ODF. ODF keeps three copies of every volume, so each node's data disk holds all the SCO volumes (see <a href="#storage">Storage</a>). If your storage is provided elsewhere, start from 3 × 24 vCPU / 96 GB.</p>
-<p>This recommendation comes from larger SCO platforms that run more than <code>scobasic</code>, so it is on the generous side. We have not yet measured a cluster that runs only <code>scobasic</code>; until then there is no tested minimum.</p>
-<p>Virtual machines and other workloads you run through SCO come on top of this. See also <a href="scobasic.html#capacity">Capacity</a> and <a href="prerequisites.html">Prerequisites</a>.</p>
-<h2 id="sco-alone">SCO alone<a class="headerlink" href="#sco-alone" title="Permanent link">#</a></h2>
-<p>The share of the cluster above that SCO itself uses. This is not the size of the cluster.</p>
+<p>How much CPU, memory and storage Stakater Cloud Orchestrator (SCO) needs on your cluster, for a default <code>scobasic</code> installation, measured on a cluster that runs <code>scobasic</code>.</p>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">#</a></h2>
+<p>What to keep free on the cluster for SCO:</p>
 <table>
 <thead>
 <tr>
@@ -6372,126 +6329,196 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </thead>
 <tbody>
 <tr>
-<td><strong>Normal use</strong></td>
-<td>10</td>
-<td>75 to 95</td>
+<td><strong>Minimum</strong></td>
+<td>20</td>
+<td>40</td>
 </tr>
 <tr>
-<td><strong>Plan for</strong></td>
-<td>25</td>
-<td>130</td>
+<td><strong>Recommended</strong></td>
+<td>24</td>
+<td>64</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><strong>Normal use</strong> is what SCO used on two running platforms, measured over four days.</li>
-<li><strong>Plan for</strong> is what to keep free for SCO: every part at its busy level at the same time, plus some memory headroom.</li>
+<li><strong>Minimum</strong> is what the SCO pods request. The scheduler places pods by their requests, so below this some SCO pods will not start.</li>
+<li><strong>Recommended</strong> covers every part at its peak at the same time, for example during an upgrade, with headroom.</li>
 </ul>
-<p>These are upper bounds. They were measured on larger SCO platforms, counting only the parts <code>scobasic</code> installs, so a cluster that runs only <code>scobasic</code> uses less, mostly memory.</p>
+<p>Measured over four days on a cluster that runs <code>scobasic</code>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>CPU (vCPU)</th>
+<th>Memory (GB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requested</td>
+<td>19</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Normal use (median)</td>
+<td>3.5</td>
+<td>28</td>
+</tr>
+<tr>
+<td>Busy (95th percentile)</td>
+<td>5</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Peak (every part at its maximum)</td>
+<td>9</td>
+<td>46</td>
+</tr>
+</tbody>
+</table>
+<p>This is SCO alone. The cluster also runs OpenShift itself, and the hosted clusters, virtual machines and other workloads you provide through SCO. Size those from Red Hat's requirements and your own workload. As an example, a three-node lab that runs SCO plus a few hosted clusters and virtual machines uses 3 × 32 vCPU / 128 GB.</p>
+<p><code>scobasic</code> does not install storage; your cluster provides it.</p>
 <h3 id="storage">Storage<a class="headerlink" href="#storage" title="Permanent link">#</a></h3>
-<p>SCO creates volumes totalling about 490 GB, plus 75 GB for each organisation, so your storage must offer that much. About 100 GB of it holds data on a running platform. On thin-provisioned storage, such as Ceph, only the data takes up disk space.</p>
+<p>SCO creates volumes totalling about 200 GiB, plus 75 GiB for each organisation, so your storage must offer that much. On thin-provisioned storage, such as Ceph, only the data written takes up disk space.</p>
 <h2 id="what-each-part-uses">What each part uses<a class="headerlink" href="#what-each-part-uses" title="Permanent link">#</a></h2>
-<p>Busy use: the 95th percentile over four days, taking the higher of the two measured platforms. Storage is the size of the volumes each part creates.</p>
+<p>Busy use (the 95th percentile over four days) next to what each part requests. Storage is the size of the volumes each part creates.</p>
 <table>
 <thead>
 <tr>
 <th>Component</th>
-<th>CPU (vCPU)</th>
-<th>Memory (GB)</th>
-<th>Storage (GB)</th>
+<th>Busy CPU (vCPU)</th>
+<th>Busy memory (GB)</th>
+<th>Requested CPU (vCPU)</th>
+<th>Requested memory (GB)</th>
+<th>Storage (GiB)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Crossplane</td>
-<td>1.4</td>
-<td>5.5</td>
+<td>0.4</td>
+<td>1.8</td>
+<td>–</td>
+<td>–</td>
 <td>–</td>
 </tr>
 <tr>
 <td>Crossplane KCL function (note 1)</td>
-<td>15</td>
-<td>20</td>
+<td>1.2</td>
+<td>8.5</td>
+<td>–</td>
+<td>–</td>
 <td>–</td>
 </tr>
 <tr>
 <td>Other Crossplane functions</td>
-<td>0.4</td>
-<td>0.8</td>
+<td>0.1</td>
+<td>0.3</td>
+<td>–</td>
+<td>–</td>
 <td>–</td>
 </tr>
 <tr>
 <td>Crossplane providers</td>
-<td>1.1</td>
-<td>13.2</td>
+<td>0.9</td>
+<td>1.2</td>
+<td>1.9</td>
+<td>4.5</td>
 <td>–</td>
 </tr>
 <tr>
 <td>kcp</td>
 <td>0.4</td>
-<td>9.7</td>
+<td>5.0</td>
+<td>2.4</td>
+<td>3.4</td>
 <td>48</td>
 </tr>
 <tr>
 <td>Console and API gateway</td>
-<td>0.1</td>
-<td>0.7</td>
+<td>&lt; 0.1</td>
+<td>&lt; 0.1</td>
+<td>1.2</td>
+<td>1.3</td>
 <td>–</td>
 </tr>
 <tr>
-<td>Multi Tenant Operator (note 2)</td>
-<td>1.9</td>
-<td>24.3</td>
-<td>38</td>
+<td>Multi Tenant Operator</td>
+<td>0.4</td>
+<td>3.7</td>
+<td>2.0</td>
+<td>1.1</td>
+<td>16</td>
 </tr>
 <tr>
-<td>Keycloak (note 2)</td>
-<td>0.2</td>
-<td>6.1</td>
-<td>30</td>
+<td>Keycloak, two instances (note 2)</td>
+<td>0.5</td>
+<td>3.4</td>
+<td>0.6</td>
+<td>11.7</td>
+<td>60</td>
 </tr>
 <tr>
 <td>OpenBao</td>
-<td>0.2</td>
-<td>0.6</td>
+<td>0.1</td>
+<td>0.3</td>
+<td>–</td>
+<td>–</td>
 <td>75</td>
 </tr>
 <tr>
-<td>Argo CD</td>
-<td>2.3</td>
-<td>7.6</td>
+<td>STUN and TURN gateway</td>
+<td>&lt; 0.1</td>
+<td>0.1</td>
+<td>0.8</td>
+<td>0.2</td>
 <td>–</td>
 </tr>
 <tr>
-<td>Monitoring (note 2)</td>
-<td>1.0</td>
-<td>12.5</td>
-<td>300</td>
+<td>Argo CD</td>
+<td>0.8</td>
+<td>5.6</td>
+<td>3.5</td>
+<td>9.7</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Backup (OADP)</td>
+<td>&lt; 0.1</td>
+<td>0.4</td>
+<td>5.1</td>
+<td>1.4</td>
+<td>–</td>
 </tr>
 <tr>
 <td>Other operators (note 3)</td>
-<td>1.0</td>
-<td>11.6</td>
+<td>0.3</td>
+<td>4.2</td>
+<td>1.6</td>
+<td>3.0</td>
 <td>–</td>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td><strong>25</strong></td>
-<td><strong>113</strong></td>
-<td><strong>491</strong></td>
+<td><strong>5</strong></td>
+<td><strong>35</strong></td>
+<td><strong>19</strong></td>
+<td><strong>36</strong></td>
+<td><strong>199</strong></td>
 </tr>
 </tbody>
 </table>
+<p>A dash in a requests column means the part sets no request. Busy figures are added per part, so the total is slightly higher than the busy use of the whole.</p>
 <p>Notes:</p>
 <ol>
-<li><strong>The KCL function</strong> renders the platform's resources. Its CPU rises when the platform re-renders many resources at once, for example during an upgrade, and is low the rest of the time. Its memory is capped at about 20 GB by its default size.</li>
-<li><strong>Upper bounds.</strong> Monitoring and the Multi Tenant Operator each run a Prometheus that grows with the number of namespaces on the cluster. The measured platforms have 350 to 420 namespaces, more than a cluster that only runs SCO. They also run two Keycloak instances, where <code>scobasic</code> runs one. Expect less memory for these rows.</li>
-<li><strong>Other operators:</strong> cert-manager, External Secrets, backup (OADP), the STUN and TURN gateway, CloudNativePG, Reloader, group sync, RBAC, vertical pod autoscaler, volume expander, health checks and the cost and metrics relays. Each uses under 2 GB.</li>
+<li><strong>The KCL function</strong> renders the platform's resources. Its CPU and memory rise when the platform re-renders many resources at once, for example during an upgrade: it peaked at 2 vCPU and 16 GB in the window. Its memory is capped at about 20 GB by its default size.</li>
+<li><strong>Keycloak:</strong> <code>scobasic</code> runs two instances, one for the SCO console and one for public sign-in, each with a three-replica Postgres of 3 × 10 GiB.</li>
+<li><strong>Other operators:</strong> cert-manager, cert-utils, External Secrets, logging and observability operators, CloudNativePG, Reloader, group sync, RBAC, vertical pod autoscaler, volume expander, health checks, the patch operator and the cost and metrics relays. Each uses under 2 GB.</li>
 </ol>
 <h2 id="each-extra-organisation">Each extra organisation<a class="headerlink" href="#each-extra-organisation" title="Permanent link">#</a></h2>
-<p>Each organisation adds its own OpenBao: about 0.05 vCPU, 0.4 GB of memory and a 75 GB volume. A project adds nothing with the default settings.</p>
+<p>Each organisation adds its own OpenBao: about 0.1 vCPU, 0.3 GB of memory and 75 GiB of volumes. A project adds nothing with the default settings.</p>
 <h2 id="optional-features">Optional features<a class="headerlink" href="#optional-features" title="Permanent link">#</a></h2>
-<p>These are off by default on <code>scobasic</code>. Turn them on in the <code>KubeStackConfig</code>.</p>
+<p>These are off by default on <code>scobasic</code>. Turn them on in the <code>KubeStackConfig</code>. Their figures were measured on larger SCO platforms.</p>
 <table>
 <thead>
 <tr>
@@ -6521,7 +6548,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </table>
 <p>With the mesh on, each project's virtual machine mesh router adds under 0.1 GB. CPU use of both features is under 0.1 vCPU.</p>
 <h2 id="catalog-service-infrastructure">Catalog-service infrastructure<a class="headerlink" href="#catalog-service-infrastructure" title="Permanent link">#</a></h2>
-<p>What delivering the catalog services uses on the same cluster. It isn't SCO, so it's not in the figures above. On <code>scobasic</code> you provide this yourself, and you need OpenShift Virtualization only to offer virtual machines (see <a href="prerequisites.html#which-variant-are-you-installing">Which variant are you installing?</a>).</p>
+<p>What delivering the catalog services uses on the same cluster. It isn't SCO, so it's not in the figures above. On <code>scobasic</code> you provide this yourself. You need OpenShift Virtualization to offer virtual machines and OpenShift clusters. These figures were measured on larger SCO platforms (see <a href="prerequisites.html#which-variant-are-you-installing">Which variant are you installing?</a>).</p>
 <table>
 <thead>
 <tr>
@@ -6560,10 +6587,9 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </table>
 <h2 id="how-the-figures-were-measured">How the figures were measured<a class="headerlink" href="#how-the-figures-were-measured" title="Permanent link">#</a></h2>
 <ul>
-<li><strong>Where:</strong> two running SCO platforms, a staging and a development cluster, with 3 to 8 organisations and about 650 platform resources. Both run a larger variant than <code>scobasic</code>, with more namespaces and hosted clusters. Only the parts a default <code>scobasic</code> installation deploys are counted.</li>
-<li><strong>What:</strong> actual use, not configured requests. CPU from <code>container_cpu_usage_seconds_total</code>, memory as working set (<code>container_memory_working_set_bytes</code>), storage as the default size of each volume a <code>scobasic</code> installation creates. Sampled every 10 minutes over 96 hours ending 4 December 2026.</li>
-<li><strong>Normal and busy:</strong> the median and the 95th percentile over the window, per part, then added up.</li>
-<li><strong>The KCL function</strong> runs larger on the measured platforms than on <code>scobasic</code>, so its memory is set to its <code>scobasic</code> cap. Its CPU is between the two measurements: about 10 vCPU on the staging cluster and 23 on the development cluster, which re-renders constantly.</li>
+<li><strong>Where:</strong> a cluster that runs a default <code>scobasic</code> installation, with three organisations, the mesh and audit logs off, and its OpenShift control plane hosted elsewhere. Only the SCO parts are counted, not OpenShift's own pods.</li>
+<li><strong>What:</strong> CPU from <code>container_cpu_usage_seconds_total</code>, memory as working set (<code>container_memory_working_set_bytes</code>), requests from <code>kube_pod_container_resource_requests</code> for running pods, and storage as the size of each volume. Sampled every 10 minutes over 96 hours ending 7 December 2026.</li>
+<li><strong>Normal, busy and peak:</strong> the median, the 95th percentile and the maximum over the window, per part, then added up.</li>
 </ul>
 
 

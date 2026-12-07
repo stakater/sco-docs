@@ -6340,7 +6340,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <h1 id="resource-footprint">Resource footprint<a class="headerlink" href="#resource-footprint" title="Permanent link">#</a></h1>
 <p>How big a cluster a default <code>scobasic</code> installation of Stakater Cloud Orchestrator (SCO) needs, and how much of it SCO itself uses.</p>
 <h2 id="cluster-size">Cluster size<a class="headerlink" href="#cluster-size" title="Permanent link">#</a></h2>
-<p>For a three-node cluster that runs OpenShift, ODF storage and SCO together:</p>
+<p>For a three-node cluster that runs OpenShift, ODF storage and SCO together, we recommend:</p>
 <table>
 <thead>
 <tr>
@@ -6355,16 +6355,11 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <td>32 vCPU, 128 GB memory</td>
 <td>96 vCPU, 384 GB memory</td>
 </tr>
-<tr>
-<td><strong>Minimum</strong></td>
-<td>16 vCPU, 96 GB memory</td>
-<td>48 vCPU, 288 GB memory</td>
-</tr>
 </tbody>
 </table>
-<p>Each node also needs a 120 GB OS disk and a 1 TB data disk for ODF. ODF keeps three copies of every volume, so each node's data disk holds all the SCO volumes (see <a href="#storage">Storage</a>).</p>
-<p>If your storage is provided elsewhere, 3 × 24 vCPU / 96 GB is enough.</p>
-<p>Virtual machines and other workloads you run through SCO come on top of this. How the cluster size splits between OpenShift, ODF and SCO is in <a href="scobasic.html#capacity">Capacity</a>; what the cluster must provide is in <a href="prerequisites.html">Prerequisites</a>.</p>
+<p>Each node also needs a 120 GB OS disk and a 1 TB data disk for ODF. ODF keeps three copies of every volume, so each node's data disk holds all the SCO volumes (see <a href="#storage">Storage</a>). If your storage is provided elsewhere, start from 3 × 24 vCPU / 96 GB.</p>
+<p>This recommendation comes from larger SCO platforms that run more than <code>scobasic</code>, so it is on the generous side. We have not yet measured a cluster that runs only <code>scobasic</code>; until then there is no tested minimum.</p>
+<p>Virtual machines and other workloads you run through SCO come on top of this. See also <a href="scobasic.html#capacity">Capacity</a> and <a href="prerequisites.html">Prerequisites</a>.</p>
 <h2 id="sco-alone">SCO alone<a class="headerlink" href="#sco-alone" title="Permanent link">#</a></h2>
 <p>The share of the cluster above that SCO itself uses. This is not the size of the cluster.</p>
 <table>

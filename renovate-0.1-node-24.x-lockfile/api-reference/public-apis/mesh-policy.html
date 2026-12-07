@@ -11,7 +11,7 @@
         <link rel="prev" href="mesh-router.html">
       
       
-        <link rel="next" href="../private-apis/hypershift-hosted-cluster.html">
+        <link rel="next" href="machine-access.html">
       
       
         
@@ -3314,6 +3314,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to-guides/user/connect-machine-to-virtual-machine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Connect a Machine Outside the Mesh to a Virtual Machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5696,6 +5724,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="machine-access.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MachineAccess
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -6428,7 +6484,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <tr>
 <td><code>rules[].destinationGroupNames</code></td>
 <td><code>array</code> of <code>string</code></td>
-<td>Mesh groups the source peers may reach. At least one. For a MeshRouter, use <code>&lt;router claim name&gt;-routers</code>.</td>
+<td>Mesh groups the source peers may reach. At least one. For a MeshRouter, use <code>&lt;router claim name&gt;-routers</code>. For one virtual machine, use <code>&lt;organisation&gt;-&lt;project&gt;-&lt;name&gt;-ports</code>, which exists once the virtual machine lists a port under <code>ports.mesh</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -6565,6 +6621,7 @@ kubectl<span class="w"> </span>get<span class="w"> </span>meshpolicy<span class=
 <h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>
 <ul>
 <li><a href="mesh.html">Mesh</a> — the Mesh this policy applies to. A Mesh must exist first.</li>
+<li><a href="machine-access.html">MachineAccess</a> — creates a machine group and setup key that a MeshPolicy can use as the source.</li>
 <li><a href="mesh-router.html">MeshRouter</a> — advertises routes to the <code>&lt;claim name&gt;-routers</code> group that a MeshPolicy grants access to.</li>
 </ul>
 

@@ -11,7 +11,7 @@ For a three-node cluster that runs OpenShift, ODF storage and SCO together:
 | **Recommended** | 32 vCPU, 128 GB memory | 96 vCPU, 384 GB memory |
 | **Minimum** | 16 vCPU, 96 GB memory | 48 vCPU, 288 GB memory |
 
-Each node also needs a 120 GB OS disk and a 1 TB data disk for ODF. ODF keeps three copies of every volume, so each node's data disk holds all of SCO's volumes (see [Storage](#storage)).
+Each node also needs a 120 GB OS disk and a 1 TB data disk for ODF. ODF keeps three copies of every volume, so each node's data disk holds all the SCO volumes (see [Storage](#storage)).
 
 If your storage is provided elsewhere, 3 × 24 vCPU / 96 GB is enough.
 
@@ -19,7 +19,7 @@ Virtual machines and other workloads you run through SCO come on top of this. Ho
 
 ## SCO alone
 
-SCO's own share of the cluster above. This is not the size of the cluster.
+The share of the cluster above that SCO itself uses. This is not the size of the cluster.
 
 | | CPU (vCPU) | Memory (GB) |
 |---|---|---|

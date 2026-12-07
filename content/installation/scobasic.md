@@ -167,28 +167,36 @@ systems that need them, you do not need it.
 
 ### Capacity
 
-OpenShift and the storage layer are their requested resources, measured on a
-three-node OpenShift 4.21 cluster. SCO is its actual use in normal operation,
-from [Resource footprint](footprint.md); when it is busy, plan for up to 25 vCPU
-and 130 GB.
+Actual use on two running SCO platforms, each a three-node OpenShift 4.22
+cluster with ODF on the same nodes (`lean` profile), measured over four days.
+**Normal use** is the median. **Plan for** is every part at its busy level at
+the same time.
 
-| | CPU (vCPU) | Memory (GB) |
-|---|---|---|
-| OpenShift itself | 9 | 30 |
-| Storage layer (ODF, `lean` profile) | 18 | 43 |
-| SCO platform | 10 | 75 to 95 |
-| **Total** | **~37** | **~150 to 170** |
+| | Normal use: CPU (vCPU) | Normal use: Memory (GB) | Plan for: CPU (vCPU) | Plan for: Memory (GB) |
+|---|---|---|---|---|
+| OpenShift itself | 24 | 105 | 63 | 130 |
+| Storage layer (ODF) | 5 | 30 to 45 | 11 | 60 |
+| SCO platform | 10 | 75 to 95 | 25 | 130 |
+| **Total** | **~39** | **~210 to 245** | **~99** | **~320** |
+
+These are upper bounds. Both platforms are larger than a `scobasic` install,
+and the OpenShift API server's memory grows with the number of objects in the
+cluster, so a cluster that runs only `scobasic` uses less, mostly memory. The
+CPU peaks are short; the parts rarely peak together. SCO's figures are broken
+down in [Resource footprint](footprint.md).
 
 Practical sizing:
 
-- **If you run ODF on the same cluster**, 3 × 16 vCPU / 64 GB is the floor and
-    leaves very little headroom. 3 × 24 vCPU is comfortable. Set the ODF
-    `resourceProfile` to `lean` — the default profile requests substantially
-    more and will leave pods unscheduled on a three-node cluster.
-- **If your storage is provided elsewhere**, budget roughly 20 vCPU / 125 GB for
-    OpenShift plus SCO, and up to 34 vCPU / 160 GB when SCO is busy.
-- **Size memory from observed usage, not from requests.** SCO requests about
-    39 GB of memory but uses 75 to 95 GB.
+- **If you run ODF on the same cluster**, 3 × 32 vCPU / 128 GB is
+    recommended. 3 × 16 vCPU / 96 GB is the minimum and leaves little memory
+    headroom. Set the ODF `resourceProfile` to `lean`: the default profile
+    requests substantially more and will leave pods unscheduled on a
+    three-node cluster.
+- **If your storage is provided elsewhere**, OpenShift plus SCO uses about
+    34 vCPU / 200 GB, and up to 88 vCPU / 260 GB when busy. 3 × 24 vCPU /
+    96 GB is enough.
+- **Size from observed usage, not from requests.** Together these parts
+    request about 42 vCPU / 111 GB, far less memory than they use.
 
 ## Preparing the claim files
 

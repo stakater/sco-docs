@@ -17,7 +17,9 @@
   {
     "version": "sync-main-to-0.1-2026-12-08",
     "title": "sync-main-to-0.1-2026-12-08",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "renovate-0.1-stakater-vale-package-0.x",
@@ -42,9 +44,7 @@
   {
     "version": "renovate-main-stakater-.github-0.x",
     "title": "renovate-main-stakater-.github-0.x",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "renovate-main-node-26.x",

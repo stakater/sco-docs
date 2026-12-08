@@ -32,7 +32,9 @@
   {
     "version": "renovate-main-stakater-.github-0.x",
     "title": "renovate-main-stakater-.github-0.x",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "renovate-main-node-26.x",
@@ -157,9 +159,7 @@
   {
     "version": "docs-install-http-proxy",
     "title": "docs-install-http-proxy",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-hosting-environment-config",

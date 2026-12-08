@@ -22,9 +22,7 @@
   {
     "version": "renovate-0.1-dotenv-17.x-lockfile",
     "title": "renovate-0.1-dotenv-17.x-lockfile",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "renovate-main-node-26.x",
@@ -174,7 +172,9 @@
   {
     "version": "ci-pull-request-trigger",
     "title": "ci-pull-request-trigger",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "architecture",

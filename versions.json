@@ -172,6 +172,11 @@
     "aliases": []
   },
   {
+    "version": "ci-pull-request-trigger",
+    "title": "ci-pull-request-trigger",
+    "aliases": []
+  },
+  {
     "version": "architecture",
     "title": "architecture",
     "aliases": []

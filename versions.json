@@ -17,9 +17,7 @@
   {
     "version": "sync-main-to-0.1-2026-12-08",
     "title": "sync-main-to-0.1-2026-12-08",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "renovate-0.1-stakater-vale-package-0.x",
@@ -49,7 +47,9 @@
   {
     "version": "renovate-main-node-24.x-lockfile",
     "title": "renovate-main-node-24.x-lockfile",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "renovate-main-node-24.x",

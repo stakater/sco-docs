@@ -170,13 +170,6 @@
     "aliases": []
   },
   {
-    "version": "ci-pull-request-trigger",
-    "title": "ci-pull-request-trigger",
-    "aliases": [
-      "latest"
-    ]
-  },
-  {
     "version": "architecture",
     "title": "architecture",
     "aliases": []

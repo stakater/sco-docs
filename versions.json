@@ -2,9 +2,7 @@
   {
     "version": "sync-129-134-to-0.1",
     "title": "sync-129-134-to-0.1",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "sync-128-to-0.1",
@@ -39,7 +37,9 @@
   {
     "version": "renovate-main-stakater-.github-0.x",
     "title": "renovate-main-stakater-.github-0.x",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "renovate-main-node-26.x",

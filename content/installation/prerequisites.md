@@ -80,7 +80,9 @@ available from the customer distribution registry, so use a supported version:
 
 | `ksp` version | Customer install |
 |---|---|
-| **v2.9.5** (recommended), v2.9.0 – v2.9.4 | Supported for the brownfield (`scobasic`) variant. v2.9.0 or later is needed for a [private CA with certificate files](private-ca.md#option-2-certificate-files) |
+| **v2.13.0** (recommended) | Supported for the brownfield (`scobasic`) variant. Passes the OpenShift cluster-wide proxy to the platform |
+| v2.12.1 | Supported for the brownfield (`scobasic`) variant. Installs the same platform release as v2.13.0, but does not pass a cluster-wide proxy to the platform |
+| v2.9.0 – v2.12.0 | Supported for the brownfield (`scobasic`) variant, but not recommended for new installs: they install older platform releases. v2.9.0 or later is needed for a [private CA with certificate files](private-ca.md#option-2-certificate-files) |
 | v2.8.0 – v2.8.13, v2.7.1 | Supported for the brownfield (`scobasic`) variant, but not recommended for new installs. See [Older v2.8 releases](#older-v28-releases) |
 | v2.6.0, v2.7.0 | **Not supported** — the platform release they install is not in the distribution registry, and `ksp up` fails partway through |
 | v2.5.0 and earlier | Install an older platform release. Use the recommended version for new installs |
@@ -109,7 +111,7 @@ Set `KSP_VERSION` to the recommended version from the table, then download the a
 for your platform, verify it, and put `ksp` on your `PATH`:
 
 ```bash
-KSP_VERSION=<recommended version from the table>   # for example v2.9.5
+KSP_VERSION=<recommended version from the table>   # for example v2.13.0
 BASE=https://kubestackspluscli.blob.core.windows.net/releases/$KSP_VERSION
 curl -fLO "$BASE/kubestackplus-cli_${KSP_VERSION#v}_checksums.txt"
 

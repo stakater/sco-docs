@@ -3962,6 +3962,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="http-proxy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installing Behind an HTTP Proxy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="branded-urls.html" class="md-nav__link">
         
   
@@ -6654,8 +6682,16 @@ available from the customer distribution registry, so use a supported version:</
 </thead>
 <tbody>
 <tr>
-<td><strong>v2.9.5</strong> (recommended), v2.9.0 – v2.9.4</td>
-<td>Supported for the brownfield (<code>scobasic</code>) variant. v2.9.0 or later is needed for a <a href="private-ca.html#option-2-certificate-files">private CA with certificate files</a></td>
+<td><strong>v2.13.0</strong> (recommended)</td>
+<td>Supported for the brownfield (<code>scobasic</code>) variant. Passes the OpenShift cluster-wide proxy to the platform, see <a href="http-proxy.html">Installing Behind an HTTP Proxy</a></td>
+</tr>
+<tr>
+<td>v2.12.1</td>
+<td>Supported for the brownfield (<code>scobasic</code>) variant. Installs the same platform release as v2.13.0, but does not pass a cluster-wide proxy to the platform</td>
+</tr>
+<tr>
+<td>v2.9.0 – v2.12.0</td>
+<td>Supported for the brownfield (<code>scobasic</code>) variant, but not recommended for new installs: they install older platform releases. v2.9.0 or later is needed for a <a href="private-ca.html#option-2-certificate-files">private CA with certificate files</a></td>
 </tr>
 <tr>
 <td>v2.8.0 – v2.8.13, v2.7.1</td>
@@ -6690,7 +6726,7 @@ are fixed only in later versions:</p>
 <p>If an existing installation shows either symptom, contact Stakater.</p>
 <p>Set <code>KSP_VERSION</code> to the recommended version from the table, then download the archive
 for your platform, verify it, and put <code>ksp</code> on your <code>PATH</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">KSP_VERSION</span><span class="o">=</span>&lt;recommended<span class="w"> </span>version<span class="w"> </span>from<span class="w"> </span>the<span class="w"> </span>table&gt;<span class="w">   </span><span class="c1"># for example v2.9.5</span>
+<div class="highlight"><pre><span></span><code><span class="nv">KSP_VERSION</span><span class="o">=</span>&lt;recommended<span class="w"> </span>version<span class="w"> </span>from<span class="w"> </span>the<span class="w"> </span>table&gt;<span class="w">   </span><span class="c1"># for example v2.13.0</span>
 <span class="nv">BASE</span><span class="o">=</span>https://kubestackspluscli.blob.core.windows.net/releases/<span class="nv">$KSP_VERSION</span>
 curl<span class="w"> </span>-fLO<span class="w"> </span><span class="s2">"</span><span class="nv">$BASE</span><span class="s2">/kubestackplus-cli_</span><span class="si">${</span><span class="nv">KSP_VERSION</span><span class="p">#v</span><span class="si">}</span><span class="s2">_checksums.txt"</span>
 
@@ -6724,6 +6760,7 @@ oc<span class="w"> </span>whoami
 <li><strong>DNS</strong>: Wildcard DNS configured for cluster ingress (e.g., <code>*.apps.cluster.example.com</code>)</li>
 <li><strong>TLS</strong>: A way to issue certificates for your apps domain, including a wildcard: ACME with DNS-01 access to your DNS provider, or your own CA. You create a cert-manager <code>ClusterIssuer</code> from it after <code>ksp up</code> has run — see <a href="scobasic.html#certificates-and-dns">Certificates and DNS</a>. SCO installs cert-manager itself, so do not install it on the cluster yourself. With a private CA that only hands out certificates, you install one certificate as files instead — see <a href="private-ca.html">Private Certificate Authority</a></li>
 <li><strong>Connectivity</strong>: Outbound access to container registries (docker.io, Quay.io, ghcr.io)</li>
+<li><strong>HTTP proxy</strong>: If the cluster reaches the internet through a proxy, configure OpenShift's cluster-wide proxy before you run <code>ksp up</code>. See <a href="http-proxy.html">Installing Behind an HTTP Proxy</a> for what <code>ksp up</code> sets and the destinations the proxy must allow</li>
 </ul>
 <h2 id="registry-access">Registry Access<a class="headerlink" href="#registry-access" title="Permanent link">#</a></h2>
 <p>SCO platform components — packages, functions, Helm charts, and container images — are published to <strong>Stakater's customer distribution registry</strong> (<code>ghcr.io/stakater/registry</code>). It carries only released versions blessed for customer use. Installing SCO therefore <strong>requires Stakater registry credentials</strong>.</p>

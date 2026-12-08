@@ -7575,29 +7575,50 @@ it with <code>oc apply -f kubestack-config-claim.yaml</code>. You do not need to
 <code>ksp up</code> again, and you do not need AWS credentials.</p>
 </div>
 <h3 id="keeping-the-default-router-and-api-server-certificates">Keeping the default router and API server certificates<a class="headerlink" href="#keeping-the-default-router-and-api-server-certificates" title="Permanent link">#</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Needs <code>ksp-system</code> 0.0.60 or later</p>
+<p>The two fields below are available from 0.0.60 on. Upgrade first, see
+<a href="#upgrading-the-platform">Upgrading the platform</a>.</p>
+</div>
 <p>In this mode the platform also points the default router and the API server
-at the certificates it issues. To keep the certificates they serve today,
-create this override before you set <code>certificate.type: byo</code> (replace
-<code>&lt;cluster-name&gt;</code> with the cluster name in your claim):</p>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apiextensions.crossplane.io/v1beta1</span>
-<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnvironmentConfig</span>
-<span class="nt">metadata</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;cluster-name&gt;-ocp-cluster-certificates-scobasic-addon-env-override</span>
-<span class="w">  </span><span class="nt">labels</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">kubestack.stakater.com/config-scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">addon</span>
-<span class="w">    </span><span class="nt">kubestack.stakater.com/addon-name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ocp-cluster-certificates-scobasic</span>
-<span class="w">    </span><span class="nt">kubestack.stakater.com/name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;cluster-name&gt;</span>
-<span class="nt">data</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">SCOBASIC-OCP-VALUES</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
-<span class="w">    </span><span class="no">ingess-apiserver-patch:</span>
-<span class="w">      </span><span class="no">enabled: false</span>
+at the certificate it uses. To keep the certificates they serve today, add two
+fields to the <code>certificate</code> block when you set <code>certificate.type: byo</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">certificate</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">byo</span>
+<span class="w">  </span><span class="nt">clusterIssuer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;your-cluster-issuer&gt;</span>
+<span class="w">  </span><span class="nt">patchDefaultIngress</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">   </span><span class="c1"># leave the default router's certificate alone</span>
+<span class="w">  </span><span class="nt">patchApiServer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">        </span><span class="c1"># leave the API server's certificates alone</span>
 </code></pre></div>
-<p>The key is spelled <code>ingess</code> in the chart; keep it that way. The platform
-still issues its own certificates, including <code>cluster-certificate</code> in
-<code>openshift-ingress</code> for its second router, but leaves the default
-IngressController and the API server alone. If you already keep a
-certificate of your own in a Secret named <code>cluster-certificate</code> in
-<code>openshift-ingress</code>, rename it first: the platform writes to that Secret.</p>
+<ul>
+<li>Each field works on its own. Leave a field out, or set it to <code>true</code>, and the
+  platform configures that part as before.</li>
+<li>Both fields need <code>certificate.type: byo</code>.</li>
+<li>The router that serves the platform's addresses under <code>*.apps.&lt;base&gt;</code> must
+  then present a certificate that is valid for them.</li>
+<li>Set the fields when you first switch to <code>byo</code>. Setting a field to <code>false</code>
+  later does not undo what the platform already configured: the default router
+  and the API server keep the platform certificate until you change them
+  yourself.</li>
+</ul>
+<p>The platform still issues its own certificates, including
+<code>cluster-certificate</code> in <code>openshift-ingress</code> for its second router. If you
+already keep a certificate of your own in a Secret named <code>cluster-certificate</code>
+in <code>openshift-ingress</code>, rename it first: the platform writes to that Secret.</p>
+<div class="admonition warning">
+<p class="admonition-title">Used the override from an earlier version of this page?</p>
+<p>Earlier versions of this page turned the same behaviour off with an
+<code>EnvironmentConfig</code> named
+<code>&lt;cluster-name&gt;-ocp-cluster-certificates-scobasic-addon-env-override</code>.
+Once the two fields are in your claim, delete that object with
+<code>oc delete environmentconfig</code> and its name.
+Do not keep both. If you install your own certificate without a
+<code>clusterIssuer</code> and set both fields to <code>false</code>, the platform has nothing
+left to configure here and removes this part. A leftover override keeps it
+instead, in a broken state: the Argo CD application
+<code>ocp-cluster-certificates-scobasic</code> reports a <code>ComparisonError</code>, and what
+the platform set up for the default router and the API server stays.
+Delete the override and the platform removes this part.</p>
+</div>
 <h2 id="choosing-how-the-secret-store-unseals">Choosing how the secret store unseals<a class="headerlink" href="#choosing-how-the-secret-store-unseals" title="Permanent link">#</a></h2>
 <p>Decide this <strong>before</strong> the first installation — the choice is recorded permanently
 the first time the secret store initialises.</p>

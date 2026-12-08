@@ -13,10 +13,10 @@ You configure the proxy once, in OpenShift. `ksp up` reads it from the cluster a
 Check the proxy that OpenShift applies:
 
 ```bash
-oc get proxy cluster -o jsonpath='{.status}{"\n"}'
+oc get proxy cluster -o yaml
 ```
 
-The output must show `httpProxy` or `httpsProxy`. If it is empty, `ksp up` installs without a proxy.
+The `status` section must show `httpProxy` or `httpsProxy`. If it shows neither, `ksp up` installs without a proxy.
 
 !!! note "Hosted OpenShift clusters"
     On a hosted control plane, the proxy is set on the `HostedCluster` on the hosting cluster (`.spec.configuration.proxy`), not inside the cluster. Once it is set there, the hosted cluster's `proxy/cluster` status shows it.
@@ -77,11 +77,10 @@ clusterDefaults:
 
 ```bash
 # The proxy reached the platform's package manager
-oc get deploy crossplane -n crossplane-system \
-  -o jsonpath='{range .spec.template.spec.containers[0].env[*]}{.name}={.value}{"\n"}{end}' | grep -i proxy
+oc set env deployment/crossplane -n crossplane-system --list | grep -i proxy
 
 # The cluster defaults carry it
-oc get environmentconfig cluster-defaults -o jsonpath='{.data.clusterDefaults.proxy}{"\n"}'
+oc get environmentconfig cluster-defaults -o yaml | grep -i -A3 proxy:
 
 # The platform renders
 oc get kubestackconfig -A

@@ -178,7 +178,7 @@ workloads you provide through SCO:
 The minimum is what the SCO pods request; below it some SCO pods will not
 start. The recommended size covers every part at its peak at the same time.
 Both are measured on a cluster that runs `scobasic`; see
-[Resource footprint](footprint.md) for the breakdown and storage.
+[Resource footprint](footprint.md) for the breakdown, limits and storage.
 
 `scobasic` does not install OpenShift's storage or its control plane. Size
 OpenShift and your storage from Red Hat's documented requirements, then add the

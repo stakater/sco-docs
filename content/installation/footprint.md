@@ -29,7 +29,7 @@ This is SCO alone. The cluster also runs OpenShift itself, and the hosted cluste
 
 ### Storage
 
-SCO creates volumes totalling about 200 GiB, plus 75 GiB for each organisation, so your storage must offer that much. On thin-provisioned storage, such as Ceph, only the data written takes up disk space.
+SCO creates volumes totalling about 220 GiB, plus 75 GiB for each organisation, so your storage must offer that much. A fresh installation writes about 4 GiB of it (see [Volume use](#volume-use)). On thin-provisioned storage, such as Ceph, only the data written takes up disk space.
 
 ## What each part uses
 
@@ -37,28 +37,63 @@ Busy use (the 95th percentile over four days) next to what each part requests. S
 
 | Component | Busy CPU (vCPU) | Busy memory (GB) | Requested CPU (vCPU) | Requested memory (GB) | Storage (GiB) |
 |---|---|---|---|---|---|
-| Crossplane | 0.4 | 1.8 | – | – | – |
-| Crossplane KCL function (note 1) | 1.2 | 8.5 | – | – | – |
+| Crossplane | 0.4 | 1.8 | 0.3 | 1.3 | – |
+| Crossplane KCL function (note 1) | 1.2 | 8.5 | 1.5 | 3.2 | – |
 | Other Crossplane functions | 0.1 | 0.3 | – | – | – |
-| Crossplane providers | 0.9 | 1.2 | 1.9 | 4.5 | – |
+| Crossplane providers | 0.9 | 1.2 | – | – | – |
 | kcp | 0.4 | 5.0 | 2.4 | 3.4 | 48 |
 | Console and API gateway | < 0.1 | < 0.1 | 1.2 | 1.3 | – |
-| Multi Tenant Operator | 0.4 | 3.7 | 2.0 | 1.1 | 16 |
+| Multi Tenant Operator | 0.4 | 3.7 | 2.0 | 1.1 | 38 |
 | Keycloak, two instances (note 2) | 0.5 | 3.4 | 0.6 | 11.7 | 60 |
 | OpenBao | 0.1 | 0.3 | – | – | 75 |
 | STUN and TURN gateway | < 0.1 | 0.1 | 0.8 | 0.2 | – |
 | Argo CD | 0.8 | 5.6 | 3.5 | 9.7 | – |
 | Backup (OADP) | < 0.1 | 0.4 | 5.1 | 1.4 | – |
 | Other operators (note 3) | 0.3 | 4.2 | 1.6 | 3.0 | – |
-| **Total** | **5** | **35** | **19** | **36** | **199** |
+| **Total** | **5** | **35** | **19** | **36** | **221** |
 
 A dash in a requests column means the part sets no request. Busy figures are added per part, so the total is slightly higher than the busy use of the whole.
 
 Notes:
 
-1. **The KCL function** renders the platform's resources. Its CPU and memory rise when the platform re-renders many resources at once, for example during an upgrade: it peaked at 2 vCPU and 16 GB in the window. Its memory is capped at about 20 GB by its default size.
+1. **The KCL function** renders the platform's resources. Its CPU and memory rise when the platform re-renders many resources at once, for example during an upgrade: it peaked at 2 vCPU and 16 GB in the window. It runs three replicas, each limited to 8 vCPU and 8 GiB.
 1. **Keycloak:** `scobasic` runs two instances, one for the SCO console and one for public sign-in, each with a three-replica Postgres of 3 × 10 GiB.
 1. **Other operators:** cert-manager, cert-utils, External Secrets, logging and observability operators, CloudNativePG, Reloader, group sync, RBAC, vertical pod autoscaler, volume expander, health checks, the patch operator and the cost and metrics relays. Each uses under 2 GB.
+
+### Limits
+
+The most each part may use, as set in its pods. Parts marked * have some containers with no limit, which can use more; parts with no limit at all show "none". There is no total, because those parts are not capped.
+
+| Component | CPU limit (vCPU) | Memory limit (GB) |
+|---|---|---|
+| Crossplane | 2.1 | 7.0 |
+| Crossplane KCL function | 24 | 25.8 |
+| Other Crossplane functions | none | none |
+| Crossplane providers | none | none |
+| kcp | 20.9 * | 49.9 * |
+| Console and API gateway | 2.5 | 9.1 |
+| Multi Tenant Operator | 38.5 * | 42.8 * |
+| Keycloak, two instances | 1.4 * | 11.7 * |
+| OpenBao | none | none |
+| STUN and TURN gateway | 3.0 | 1.1 |
+| Argo CD | 5.1 * | 22.0 * |
+| Backup (OADP) | 1.2 * | 0.7 * |
+| Other operators | 3.6 * | 14.1 * |
+
+### Volume use
+
+How much of each volume a fresh installation has written, a few hours after installing. Use grows with the number of users, organisations and resources.
+
+| Component | Volumes (GiB) | Written (GiB) |
+|---|---|---|
+| kcp | 48 | not measured, see below |
+| Multi Tenant Operator | 38 | 0.2, see below |
+| Keycloak, two instances | 60 | 3.6 |
+| OpenBao | 75 | 0.1 |
+| Each organisation's OpenBao | 75 | under 0.1 |
+
+- **kcp** stores its data in etcd, whose container offers no way to read the volume's use without changing the cluster.
+- **Multi Tenant Operator:** its cost database grows by about 0.4 to 0.8 GiB a day on larger SCO platforms and keeps no history limit, which is why its volume is 30 GiB.
 
 ## Each extra organisation
 
@@ -90,4 +125,5 @@ What delivering the catalog services uses on the same cluster. It isn't SCO, so 
 
 - **Where:** a cluster that runs a default `scobasic` installation, with three organisations, the mesh and audit logs off, and its OpenShift control plane hosted elsewhere. Only the SCO parts are counted, not OpenShift's own pods.
 - **What:** CPU from `container_cpu_usage_seconds_total`, memory as working set (`container_memory_working_set_bytes`), requests from `kube_pod_container_resource_requests` for running pods, and storage as the size of each volume. Sampled every 10 minutes over 96 hours ending 7 December 2026.
+- **Limits, volume sizes and volume use:** read on 8 December 2026 from a fresh `scobasic` installation with the same settings, one release later: limits from the running pods' specifications, use with `df` inside each pod that mounts a volume. Its requests matched the first cluster's part for part. Its Multi Tenant Operator volume uses the newer 30 GiB default.
 - **Normal, busy and peak:** the median, the 95th percentile and the maximum over the window, per part, then added up.

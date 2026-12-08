@@ -80,7 +80,7 @@ available from the customer distribution registry, so use a supported version:
 
 | `ksp` version | Customer install |
 |---|---|
-| **v2.13.0** (recommended) | Supported for the brownfield (`scobasic`) variant. Passes the OpenShift cluster-wide proxy to the platform |
+| **v2.13.0** (recommended) | Supported for the brownfield (`scobasic`) variant. Passes the OpenShift cluster-wide proxy to the platform, see [Installing Behind an HTTP Proxy](http-proxy.md) |
 | v2.12.1 | Supported for the brownfield (`scobasic`) variant. Installs the same platform release as v2.13.0, but does not pass a cluster-wide proxy to the platform |
 | v2.9.0 – v2.12.0 | Supported for the brownfield (`scobasic`) variant, but not recommended for new installs: they install older platform releases. v2.9.0 or later is needed for a [private CA with certificate files](private-ca.md#option-2-certificate-files) |
 | v2.8.0 – v2.8.13, v2.7.1 | Supported for the brownfield (`scobasic`) variant, but not recommended for new installs. See [Older v2.8 releases](#older-v28-releases) |

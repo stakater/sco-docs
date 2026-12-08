@@ -117,7 +117,9 @@
   {
     "version": "docs-sa-9416-keep-default-certs-fields",
     "title": "docs-sa-9416-keep-default-certs-fields",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-sa-9358-admin-sign-in",
@@ -167,9 +169,7 @@
   {
     "version": "docs-install-http-proxy",
     "title": "docs-install-http-proxy",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-hosting-environment-config",

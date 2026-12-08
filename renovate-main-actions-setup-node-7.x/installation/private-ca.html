@@ -3314,6 +3314,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-guides/user/connect-machine-to-virtual-machine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Connect a Machine Outside the Mesh to a Virtual Machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3930,6 +3958,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     
   
     Branded URLs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="kcp-admin-sign-in.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KCP Administrator Sign-in
   
 
     
@@ -5723,6 +5779,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-reference/public-apis/machine-access.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MachineAccess
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -6472,7 +6556,7 @@ private CA they reach it in one of two ways:</p>
 </ul>
 <h2 id="option-1-a-clusterissuer">Option 1: a <code>ClusterIssuer</code><a class="headerlink" href="#option-1-a-clusterissuer" title="Permanent link">#</a></h2>
 <ol>
-<li>Create a cert-manager <code>ClusterIssuer</code> backed by your CA, before installing. Either:<ul>
+<li>Choose a cert-manager <code>ClusterIssuer</code> backed by your CA. Either:<ul>
 <li>a CA issuer that signs with a <strong>sub-CA</strong> your CA issued for your domain. Ask for one limited to your domain (name constraints), so it cannot sign anything else.</li>
 <li>an ACME issuer, if your CA offers ACME. The platform's certificates are wildcards, so the issuer must use a <strong>DNS-01</strong> solver. HTTP-01 does not work.</li>
 </ul>
@@ -6486,6 +6570,9 @@ private CA they reach it in one of two ways:</p>
 <span class="nt">dns</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">byo</span>
 </code></pre></div>
+</li>
+<li>
+<p>Create the <code>ClusterIssuer</code> once <code>ksp up</code> has run. The platform installs cert-manager itself, so on a new cluster you cannot create the issuer earlier, and you must not install cert-manager yourself. <code>ksp up</code> warns that the issuer was not found; on a new cluster that is expected. See <a href="scobasic.html#certificates-and-dns">Certificates and DNS</a> for the commands.</p>
 </li>
 </ol>
 <p>The platform then requests and renews all of its certificates through that issuer.</p>

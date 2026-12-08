@@ -2989,6 +2989,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
+  <a href="#in-the-console" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the Console
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#step-1-define-your-project-claim" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3406,14 +3417,14 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
-      <a href="create-vault.html" class="md-nav__link">
+      <a href="access-vault.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Create a Vault
+    How to Access Your Organisation's Vault
   
 
     
@@ -3470,6 +3481,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     
   
     How to Expose an Internal Service via the Mesh
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="connect-machine-to-virtual-machine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Connect a Machine Outside the Mesh to a Virtual Machine
   
 
     
@@ -3858,6 +3897,62 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     
   
     Private Certificate Authority
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/branded-urls.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Branded URLs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/kcp-admin-sign-in.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KCP Administrator Sign-in
   
 
     
@@ -5651,6 +5746,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-reference/public-apis/machine-access.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MachineAccess
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -6187,6 +6310,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
+  <a href="#in-the-console" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In the Console
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#step-1-define-your-project-claim" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6315,6 +6449,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <li><strong>Identity groups</strong> for read-only and admin access</li>
 <li><strong>Role-based access control</strong> within the project</li>
 </ul>
+<h2 id="in-the-console">In the Console<a class="headerlink" href="#in-the-console" title="Permanent link">#</a></h2>
+<p>Select <strong>Projects</strong> in the sidebar, then <strong>Create</strong>. The form asks for the same values as the claim below: a project name, the network with its CIDR range, and the access entries further down.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/generated/project-create-filled.png" data-desc-position="bottom"><img alt="The Create a new project form, with the project name and the network CIDR filled in" src="../../images/generated/project-create-filled.png"></a></p>
+<p>Choose a CIDR range that no other project in your organisation uses. The platform does not check ranges for overlap.</p>
 <h2 id="step-1-define-your-project-claim">Step 1: Define Your Project Claim<a class="headerlink" href="#step-1-define-your-project-claim" title="Permanent link">#</a></h2>
 <p>Create a file named <code>project.yaml</code> with the following minimal configuration:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tenant.cloud.stakater.com/v1</span>
@@ -6409,6 +6547,8 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <div class="highlight"><pre><span></span><code>NAME         READY   SYNCED   AGE
 my-project   True    True     2m
 </code></pre></div>
+<p>In the console, the project shows <strong>Ready</strong> next to its name. Its detail page lists the quota and the network, and the address, sign-in role and folder of the project in your organisation's Vault. To sign in and read the folder, see <a href="access-vault.html">Access the organisation Vault</a>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/generated/project-detail.png" data-desc-position="bottom"><img alt="The detail page of a Ready project, showing its quota, network and Vault folder" src="../../images/generated/project-detail.png"></a></p>
 <p>You can also describe the claim to inspect status conditions:</p>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>project<span class="w"> </span>my-project
 </code></pre></div>

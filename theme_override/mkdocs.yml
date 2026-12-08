@@ -75,6 +75,7 @@ nav:
           - installation/openshift.md
           - installation/scobasic.md
           - installation/private-ca.md
+          - installation/http-proxy.md
           - installation/branded-urls.md
           - installation/kcp-admin-sign-in.md
           - installation/openbao-unseal.md

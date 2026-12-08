@@ -6425,9 +6425,9 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <li>Your proxy allows the destinations in <a href="#destinations-the-proxy-must-allow">Destinations the proxy must allow</a>.</li>
 </ul>
 <p>Check the proxy that OpenShift applies:</p>
-<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>proxy<span class="w"> </span>cluster<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status}{"\n"}'</span>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>proxy<span class="w"> </span>cluster<span class="w"> </span>-o<span class="w"> </span>yaml
 </code></pre></div>
-<p>The output must show <code>httpProxy</code> or <code>httpsProxy</code>. If it is empty, <code>ksp up</code> installs without a proxy.</p>
+<p>The <code>status</code> section must show <code>httpProxy</code> or <code>httpsProxy</code>. If it shows neither, <code>ksp up</code> installs without a proxy.</p>
 <div class="admonition note">
 <p class="admonition-title">Hosted OpenShift clusters</p>
 <p>On a hosted control plane, the proxy is set on the <code>HostedCluster</code> on the hosting cluster (<code>.spec.configuration.proxy</code>), not inside the cluster. Once it is set there, the hosted cluster's <code>proxy/cluster</code> status shows it.</p>
@@ -6529,11 +6529,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </div>
 <h2 id="verify">Verify<a class="headerlink" href="#verify" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code><span class="c1"># The proxy reached the platform's package manager</span>
-oc<span class="w"> </span>get<span class="w"> </span>deploy<span class="w"> </span>crossplane<span class="w"> </span>-n<span class="w"> </span>crossplane-system<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .spec.template.spec.containers[0].env[*]}{.name}={.value}{"\n"}{end}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>proxy
+oc<span class="w"> </span><span class="nb">set</span><span class="w"> </span>env<span class="w"> </span>deployment/crossplane<span class="w"> </span>-n<span class="w"> </span>crossplane-system<span class="w"> </span>--list<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>proxy
 
 <span class="c1"># The cluster defaults carry it</span>
-oc<span class="w"> </span>get<span class="w"> </span>environmentconfig<span class="w"> </span>cluster-defaults<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.clusterDefaults.proxy}{"\n"}'</span>
+oc<span class="w"> </span>get<span class="w"> </span>environmentconfig<span class="w"> </span>cluster-defaults<span class="w"> </span>-o<span class="w"> </span>yaml<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>-A3<span class="w"> </span>proxy:
 
 <span class="c1"># The platform renders</span>
 oc<span class="w"> </span>get<span class="w"> </span>kubestackconfig<span class="w"> </span>-A

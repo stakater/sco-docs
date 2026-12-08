@@ -15,6 +15,11 @@
     "aliases": []
   },
   {
+    "version": "renovate-0.1-stakater-.github-0.x",
+    "title": "renovate-0.1-stakater-.github-0.x",
+    "aliases": []
+  },
+  {
     "version": "renovate-0.1-node-24.x-lockfile",
     "title": "renovate-0.1-node-24.x-lockfile",
     "aliases": []

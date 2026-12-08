@@ -117,9 +117,7 @@
   {
     "version": "docs-sa-9416-keep-default-certs-fields",
     "title": "docs-sa-9416-keep-default-certs-fields",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-sa-9358-admin-sign-in",
@@ -159,7 +157,9 @@
   {
     "version": "docs-ksp-supported-versions-2.13",
     "title": "docs-ksp-supported-versions-2.13",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-installation",

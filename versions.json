@@ -37,9 +37,7 @@
   {
     "version": "renovate-main-node-26.x",
     "title": "renovate-main-node-26.x",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "renovate-main-node-24.x-lockfile",
@@ -164,7 +162,9 @@
   {
     "version": "docs-install-http-proxy",
     "title": "docs-install-http-proxy",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-hosting-environment-config",

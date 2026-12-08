@@ -152,7 +152,9 @@
   {
     "version": "docs-ksp-supported-versions-2.13",
     "title": "docs-ksp-supported-versions-2.13",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-installation",
@@ -162,9 +164,7 @@
   {
     "version": "docs-install-http-proxy",
     "title": "docs-install-http-proxy",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-hosting-environment-config",

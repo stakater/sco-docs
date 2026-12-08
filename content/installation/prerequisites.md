@@ -151,6 +151,7 @@ oc whoami
 - **DNS**: Wildcard DNS configured for cluster ingress (e.g., `*.apps.cluster.example.com`)
 - **TLS**: A cert-manager `ClusterIssuer` that can issue certificates for your apps domain, including a wildcard (ACME DNS-01 or your own CA). With a private CA that only hands out certificates, you install one certificate as files instead — see [Private Certificate Authority](private-ca.md)
 - **Connectivity**: Outbound access to container registries (docker.io, Quay.io, ghcr.io)
+- **HTTP proxy**: If the cluster reaches the internet through a proxy, configure OpenShift's cluster-wide proxy before you run `ksp up`. See [Installing Behind an HTTP Proxy](http-proxy.md) for what `ksp up` sets and the destinations the proxy must allow
 
 ## Registry Access
 

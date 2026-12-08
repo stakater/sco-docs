@@ -417,8 +417,8 @@ certificate needs and the DNS records you create.
 
 ### Keeping the default router and API server certificates
 
-!!! note "Needs `ksp-system` 0.0.59 or later"
-    Earlier versions do not have the two fields below. Upgrade first, see
+!!! note "Needs `ksp-system` 0.0.60 or later"
+    The two fields below are available from 0.0.60 on. Upgrade first, see
     [Upgrading the platform](#upgrading-the-platform).
 
 In this mode the platform also points the default router and the API server
@@ -456,8 +456,11 @@ in `openshift-ingress`, rename it first: the platform writes to that Secret.
     `oc delete environmentconfig` and its name.
     Do not keep both. If you install your own certificate without a
     `clusterIssuer` and set both fields to `false`, the platform has nothing
-    left to configure here, and a leftover override would switch that part back
-    on with default settings.
+    left to configure here and removes this part. A leftover override keeps it
+    instead, in a broken state: the Argo CD application
+    `ocp-cluster-certificates-scobasic` reports a `ComparisonError`, and what
+    the platform set up for the default router and the API server stays.
+    Delete the override and the platform removes this part.
 
 ## Choosing how the secret store unseals
 

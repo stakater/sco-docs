@@ -17,9 +17,7 @@
   {
     "version": "renovate-0.1-stakater-.github-0.x",
     "title": "renovate-0.1-stakater-.github-0.x",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "renovate-0.1-node-24.x-lockfile",
@@ -119,7 +117,9 @@
   {
     "version": "docs-sa-9416-keep-default-certs-fields",
     "title": "docs-sa-9416-keep-default-certs-fields",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-sa-9358-admin-sign-in",

@@ -112,7 +112,9 @@
   {
     "version": "docs-sco-footprint",
     "title": "docs-sco-footprint",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-sa-9358-admin-sign-in",
@@ -157,9 +159,7 @@
   {
     "version": "docs-install-http-proxy",
     "title": "docs-install-http-proxy",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-hosting-environment-config",

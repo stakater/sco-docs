@@ -149,7 +149,7 @@ oc whoami
 ## Network Requirements
 
 - **DNS**: Wildcard DNS configured for cluster ingress (e.g., `*.apps.cluster.example.com`)
-- **TLS**: A cert-manager `ClusterIssuer` that can issue certificates for your apps domain, including a wildcard (ACME DNS-01 or your own CA). With a private CA that only hands out certificates, you install one certificate as files instead — see [Private Certificate Authority](private-ca.md)
+- **TLS**: A way to issue certificates for your apps domain, including a wildcard: ACME with DNS-01 access to your DNS provider, or your own CA. You create a cert-manager `ClusterIssuer` from it after `ksp up` has run — see [Certificates and DNS](scobasic.md#certificates-and-dns). SCO installs cert-manager itself, so do not install it on the cluster yourself. With a private CA that only hands out certificates, you install one certificate as files instead — see [Private Certificate Authority](private-ca.md)
 - **Connectivity**: Outbound access to container registries (docker.io, Quay.io, ghcr.io)
 - **HTTP proxy**: If the cluster reaches the internet through a proxy, configure OpenShift's cluster-wide proxy before you run `ksp up`. See [Installing Behind an HTTP Proxy](http-proxy.md) for what `ksp up` sets and the destinations the proxy must allow
 
@@ -189,7 +189,8 @@ See [OpenShift Installation](openshift.md) for example claim files.
 - [ ] `ksp` CLI installed and on PATH
 - [ ] `oc` authenticated to the cluster
 - [ ] Wildcard DNS configured
-- [ ] Certificate issuer (`ClusterIssuer`) ready for your apps domain, or, with a private CA, the [certificate installed as files](private-ca.md#option-2-certificate-files)
+- [ ] ACME DNS-01 credentials or a CA key pair ready for the certificate issuer (`ClusterIssuer`) you create after installing, or, with a private CA, the [certificate installed as files](private-ca.md#option-2-certificate-files)
+- [ ] No cert-manager installed on the cluster: SCO installs its own
 - [ ] Registry access granted to your GitHub account, and a `read:packages` token created
 - [ ] `KubeStackConfig` claim file prepared
 - [ ] `KubeStackPlus` claim file prepared

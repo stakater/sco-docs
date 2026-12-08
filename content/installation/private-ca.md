@@ -37,7 +37,7 @@ ksp up ... --trusted-ca root-ca.pem
 
 ## Option 1: a `ClusterIssuer`
 
-1. Create a cert-manager `ClusterIssuer` backed by your CA, before installing. Either:
+1. Choose a cert-manager `ClusterIssuer` backed by your CA. Either:
     - a CA issuer that signs with a **sub-CA** your CA issued for your domain. Ask for one limited to your domain (name constraints), so it cannot sign anything else.
     - an ACME issuer, if your CA offers ACME. The platform's certificates are wildcards, so the issuer must use a **DNS-01** solver. HTTP-01 does not work.
 1. Name it in the claim:
@@ -50,6 +50,8 @@ ksp up ... --trusted-ca root-ca.pem
     dns:
       type: byo
     ```
+
+1. Create the `ClusterIssuer` once `ksp up` has run. The platform installs cert-manager itself, so on a new cluster you cannot create the issuer earlier, and you must not install cert-manager yourself. `ksp up` warns that the issuer was not found; on a new cluster that is expected. See [Certificates and DNS](scobasic.md#certificates-and-dns) for the commands.
 
 The platform then requests and renews all of its certificates through that issuer.
 

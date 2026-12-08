@@ -2,7 +2,9 @@
   {
     "version": "sync-129-134-to-0.1",
     "title": "sync-129-134-to-0.1",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "sync-128-to-0.1",
@@ -42,9 +44,7 @@
   {
     "version": "renovate-main-node-26.x",
     "title": "renovate-main-node-26.x",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "renovate-main-node-24.x-lockfile",

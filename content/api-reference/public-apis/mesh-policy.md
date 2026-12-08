@@ -27,7 +27,7 @@ All parameters are nested under `spec.parameters`.
 | `rules` | `array` | One or more rules. At least one is required. |
 | `rules[].name` | `string` | Name of the rule. |
 | `rules[].sourceGroupNames` | `array` of `string` | Mesh groups whose peers may open connections. At least one. Your organisation's user groups (for example `org-admin`) are available as Mesh groups once a member has signed in to the Mesh. |
-| `rules[].destinationGroupNames` | `array` of `string` | Mesh groups the source peers may reach. At least one. For a MeshRouter, use `<router claim name>-routers`. |
+| `rules[].destinationGroupNames` | `array` of `string` | Mesh groups the source peers may reach. At least one. For a MeshRouter, use `<router claim name>-routers`. For one virtual machine, use `<organisation>-<project>-<name>-ports`, which exists once the virtual machine lists a port under `ports.mesh`. |
 
 ### Optional
 
@@ -112,4 +112,5 @@ The claim is Ready once the policy has an ID on the Mesh. The policy also appear
 ## Related
 
 - [Mesh](./mesh.md) — the Mesh this policy applies to. A Mesh must exist first.
+- [MachineAccess](./machine-access.md) — creates a machine group and setup key that a MeshPolicy can use as the source.
 - [MeshRouter](./mesh-router.md) — advertises routes to the `<claim name>-routers` group that a MeshPolicy grants access to.

@@ -4300,6 +4300,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="http-proxy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installing Behind an HTTP Proxy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="branded-urls.html" class="md-nav__link">
         
   
@@ -7316,14 +7344,9 @@ configure MetalLB, with an address pool, before you begin:</p>
 oc<span class="w"> </span>get<span class="w"> </span>ipaddresspools.metallb.io<span class="w"> </span>-A<span class="w">      </span><span class="c1"># if using MetalLB</span>
 </code></pre></div>
 <h3 id="address-budget">Address budget<a class="headerlink" href="#address-budget" title="Permanent link">#</a></h3>
-<p>A full installation needs roughly <strong>seven</strong> load balancer addresses. If the platform
-mesh is disabled it needs about <strong>three</strong>.</p>
-<p>If addresses are scarce, disable the mesh in the <code>KubeStackPlus</code> claim:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">parameters</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">meshPlatform</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-</code></pre></div>
+<p>A default <code>scobasic</code> installation needs about <strong>three</strong> load balancer addresses.
+The platform mesh is off by default on <code>scobasic</code>. With the mesh on, the total is
+about <strong>seven</strong>.</p>
 <p>The mesh provides connectivity to clusters that are not directly reachable. If
 your cluster's API and applications are already reachable by the people and
 systems that need them, you do not need it.</p>
@@ -7962,7 +7985,7 @@ section applies here too. These failure modes are specific to <code>scobasic</co
 </code></pre></div>
 <p><code>scobasic</code> does not install load balancing. On bare metal this means MetalLB is
 missing, has no address pool, or the pool is exhausted. Check the pool has free
-addresses — the platform needs about seven, or three with the mesh disabled.</p>
+addresses — the platform needs about three, or seven with the mesh on.</p>
 <h3 id="components-are-absent-rather-than-unhealthy">Components are absent rather than unhealthy<a class="headerlink" href="#components-are-absent-rather-than-unhealthy" title="Permanent link">#</a></h3>
 <p>If parts of the platform are missing entirely rather than showing as unhealthy,
 a dependency is being withheld. The usual cause is the secret store not having

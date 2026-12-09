@@ -6481,7 +6481,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </tbody>
 </table>
 <ul>
-<li><strong>Minimum</strong> is what the SCO pods request. The scheduler places pods by their requests, so below this some SCO pods will not start.</li>
+<li><strong>Minimum</strong> is what the SCO pods request. The scheduler places pods by their requests, so below this some SCO pods will not start. Part of it grows with the number of nodes: the figures come from an eight-node cluster, and on three nodes the minimum is about 17 vCPU (see note 4).</li>
 <li><strong>Recommended</strong> covers every part at its peak at the same time, for example during an upgrade, with headroom: the larger of the requested and peak figures below, plus 25%, rounded up to whole steps of 4 vCPU and 8 GB.</li>
 </ul>
 <p>Measured over four days on a cluster that runs <code>scobasic</code>:</p>
@@ -6623,7 +6623,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <td>–</td>
 </tr>
 <tr>
-<td>Backup (OADP)</td>
+<td>Backup (OADP) (note 4)</td>
 <td>&lt; 0.1</td>
 <td>0.4</td>
 <td>5.1</td>
@@ -6654,6 +6654,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <li><strong>The KCL function</strong> renders the platform's resources. Its CPU and memory rise when the platform re-renders many resources at once, for example during an upgrade: it peaked at 2 vCPU and 16 GB in the window. It runs three replicas, each limited to 8 vCPU and 8 GiB.</li>
 <li><strong>Keycloak:</strong> <code>scobasic</code> runs two instances, one for the SCO console and one for public sign-in, each with a three-replica Postgres of 3 × 10 GiB.</li>
 <li><strong>Other operators:</strong> cert-manager, cert-utils, External Secrets, logging and observability operators, CloudNativePG, Reloader, group sync, RBAC, vertical pod autoscaler, volume expander, health checks, the patch operator and the cost and metrics relays. Each uses under 2 GB.</li>
+<li><strong>Backup (OADP)</strong> runs a node agent on every node, which requests 0.5 vCPU and 128 MiB each and uses almost nothing while no backup runs. On the eight-node measurement cluster that is 4 of the 5.1 vCPU. On three nodes OADP requests about 2.6 vCPU.</li>
 </ol>
 <h3 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">#</a></h3>
 <p>The most each part may use, as set in its pods. Parts marked * have some containers with no limit, which can use more; parts with no limit at all show "none". There is no total, because those parts are not capped.</p>

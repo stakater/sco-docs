@@ -36,6 +36,8 @@ internal addresses today breaks.
 1. **Platform version.** Your kubestack-config release must have all the branding
    fields. Check with `oc explain kubestackconfig.spec.parameters.branding`: you need
    `portalHost`, `authHost`, `authHostIssuer`, `hostedClusterAuth` and `authHostMesh`.
+   The options `adminAllowedCIDRs`, `exposure` and `legacyIssuer` came later; check
+   for them too if you need them.
 1. **Two hostnames** in a DNS zone you control, for example `portal.example.com` and
    `auth.example.com`.
 1. **Public DNS records** for both, pointing at your public router's address. The
@@ -82,8 +84,28 @@ spec:
   internal ones.
 - The login service switches to taking its hostname from each request. It restarts,
   so plan a short login outage.
-- On the branded login hostname, the administration console is reachable only from
-  `100.64.0.0/10`, so administrators keep using the internal hostname.
+- The login service's administration console (`/admin`) answers only to the source
+  addresses in `adminAllowedCIDRs`, on both the branded and the internal login
+  hostname. Requests from anywhere else get no response. Unset, it allows
+  `100.64.0.0/10` only. To let your administrators in, list the addresses they
+  connect from. The list replaces the default, so keep `100.64.0.0/10` in it if
+  anyone reaches the console from that range:
+
+  ```yaml
+      branding:
+        adminAllowedCIDRs:
+          - 203.0.113.0/24
+  ```
+
+  With OpenShift GitOps, check that a change to this list really reached the cluster.
+  The list is applied as an annotation on the `/admin` Routes
+  (`haproxy.router.openshift.io/ip_allowlist`), and some GitOps setups ignore Route
+  annotation changes. If the annotation has not changed, sync the login service's
+  application by hand.
+
+If users reach the cluster through an entry point of your own instead of the public
+OpenShift router, for example a Gateway API gateway, read
+[Your own entry point](#your-own-entry-point) first.
 
 **Before you apply:** remove any override of your own that pins a fixed login-service
 `hostname`. Otherwise, it keeps that fixed hostname and step 2 fails.
@@ -131,6 +153,21 @@ restart, and hosted-cluster logins do not change.
 1. Log in to `https://portal.example.com`. The login page is on `auth.example.com`,
    and you land back on the portal with your projects loaded.
 1. Calls to the portal API without a token still return 401, not 5xx.
+
+**Clusters that never served the internal login hostname:** after the switch, the
+platform also keeps trusting the internal issuer, for tokens issued before it. If your
+users have only ever logged in on the branded hostname, for example because the
+internal one was never reachable for them, turn that off. Otherwise the platform keeps
+trying to reach the internal hostname, which only fills its logs with lookup errors:
+
+```yaml
+    branding:
+      authHostIssuer: true
+      legacyIssuer: false
+```
+
+Leave `legacyIssuer` at its default (`true`) if anyone may still hold a token from the
+internal hostname. Not tested yet.
 
 **Back out:** set `authHostIssuer: false`. Users log in once more. Not tested yet.
 
@@ -222,6 +259,39 @@ password prompt, and connects.
 
 **Back out:** set `authHostMesh: false`. Not tested yet. Single sign-on users run
 `netbird up` once more.
+
+## Your own entry point
+
+By default (`exposure: route`), the platform serves the branded hostnames through the
+cluster's public OpenShift router: it creates the routes, adds the hostnames to the
+router certificate and, where configured, creates the DNS records. If your users reach
+the cluster through an entry point of your own, such as a Gateway API gateway, turn
+that off:
+
+```yaml
+    branding:
+      portalHost: portal.example.com
+      authHost: auth.example.com
+      exposure: none
+```
+
+The platform then creates no routes, certificate names or DNS records for the branded
+hostnames. Logins still use them: the login issuers, the redirect addresses and the
+hosted-cluster and mesh login addresses all point at `portal.example.com` and
+`auth.example.com`, and steps 2 to 4 work as described. Your entry point must:
+
+- send `portal.example.com` to the same portal console and portal API services that
+  serve the portal on its internal hostname;
+- send `auth.example.com` to the login service, `rhbk-public-service` on port 8443
+  over HTTPS, **with the request's `Host` header unchanged** (the login service takes
+  its hostname, and so the token issuer, from it);
+- provide the TLS certificate for both hostnames;
+- restrict `/admin` on `auth.example.com` to your administrators' addresses
+  (`adminAllowedCIDRs` covers only the platform's own routes);
+- make `auth.example.com` resolve to an internal address for hosted clusters and mesh
+  components, as in step 3.
+
+Not tested yet end to end.
 
 ## Known pitfalls
 

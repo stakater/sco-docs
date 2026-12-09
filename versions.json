@@ -127,7 +127,9 @@
   {
     "version": "docs-release-notes-and-admin-config",
     "title": "docs-release-notes-and-admin-config",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-postgres-storage-sizes",
@@ -167,9 +169,7 @@
   {
     "version": "docs-footprint-headroom-rule",
     "title": "docs-footprint-headroom-rule",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-clusterissuer-after-install",

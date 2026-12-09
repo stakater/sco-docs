@@ -17,7 +17,9 @@
   {
     "version": "sync-main-to-0.1-2026-12-09",
     "title": "sync-main-to-0.1-2026-12-09",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "sync-main-to-0.1-2026-12-08",
@@ -112,9 +114,7 @@
   {
     "version": "docs-site-url-path",
     "title": "docs-site-url-path",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-screenshots-s07-login",

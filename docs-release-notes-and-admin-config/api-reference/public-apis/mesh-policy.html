@@ -5,20 +5,20 @@
       
       
       
-        <link rel="canonical" href="https://docs.stakater.com/cloud-orchestrator/docs-release-notes-and-admin-config/api-reference/public-apis/mesh-policy.html">
+        <link rel="canonical" href="https://docs.stakater.com/stakater-cloud-orchestrator/docs-release-notes-and-admin-config/api-reference/public-apis/mesh-policy.html">
       
       
         <link rel="prev" href="mesh-router.html">
       
       
-        <link rel="next" href="../private-apis/hypershift-hosted-cluster.html">
+        <link rel="next" href="machine-access.html">
       
       
         
       
       
       <link rel="icon" href="../../assets/images/favicon.svg">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
       
@@ -3097,6 +3097,62 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../../how-to-guides/user/connect-openshift-cluster-to-virtual-machine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Connect an OpenShift Cluster to a Virtual Machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to-guides/user/back-up-virtual-machine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Back Up and Snapshot a Virtual Machine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-to-guides/user/provision-windows-virtual-machine.html" class="md-nav__link">
         
   
@@ -3181,14 +3237,14 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
-      <a href="../../how-to-guides/user/create-vault.html" class="md-nav__link">
+      <a href="../../how-to-guides/user/access-vault.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Create a Vault
+    How to Access Your Organisation's Vault
   
 
     
@@ -3245,6 +3301,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     
   
     How to Expose an Internal Service via the Mesh
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to-guides/user/connect-machine-to-virtual-machine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Connect a Machine Outside the Mesh to a Virtual Machine
   
 
     
@@ -3569,6 +3653,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../../installation/footprint.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resource footprint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../installation/openshift.html" class="md-nav__link">
         
   
@@ -3633,6 +3745,90 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     
   
     Private Certificate Authority
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/http-proxy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installing Behind an HTTP Proxy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/branded-urls.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Branded URLs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/kcp-admin-sign-in.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KCP Administrator Sign-in
   
 
     
@@ -5890,6 +6086,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="machine-access.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MachineAccess
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -6622,7 +6846,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <tr>
 <td><code>rules[].destinationGroupNames</code></td>
 <td><code>array</code> of <code>string</code></td>
-<td>Mesh groups the source peers may reach. At least one. For a MeshRouter, use <code>&lt;router claim name&gt;-routers</code>.</td>
+<td>Mesh groups the source peers may reach. At least one. For a MeshRouter, use <code>&lt;router claim name&gt;-routers</code>. For one virtual machine, use <code>&lt;organisation&gt;-&lt;project&gt;-&lt;name&gt;-ports</code>, which exists once the virtual machine lists a port under <code>ports.mesh</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -6759,6 +6983,7 @@ kubectl<span class="w"> </span>get<span class="w"> </span>meshpolicy<span class=
 <h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>
 <ul>
 <li><a href="mesh.html">Mesh</a> — the Mesh this policy applies to. A Mesh must exist first.</li>
+<li><a href="machine-access.html">MachineAccess</a> — creates a machine group and setup key that a MeshPolicy can use as the source.</li>
 <li><a href="mesh-router.html">MeshRouter</a> — advertises routes to the <code>&lt;claim name&gt;-routers</code> group that a MeshPolicy grants access to.</li>
 </ul>
 

@@ -162,6 +162,11 @@
     "aliases": []
   },
   {
+    "version": "docs-footprint-headroom-rule",
+    "title": "docs-footprint-headroom-rule",
+    "aliases": []
+  },
+  {
     "version": "docs-clusterissuer-after-install",
     "title": "docs-clusterissuer-after-install",
     "aliases": []

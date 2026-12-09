@@ -12,7 +12,7 @@ What to keep free on the cluster for SCO:
 | **Recommended** | 24 | 64 |
 
 - **Minimum** is what the SCO pods request. The scheduler places pods by their requests, so below this some SCO pods will not start.
-- **Recommended** covers every part at its peak at the same time, for example during an upgrade, with headroom.
+- **Recommended** covers every part at its peak at the same time, for example during an upgrade, with headroom: the larger of the requested and peak figures below, plus 25%, rounded up to whole steps of 4 vCPU and 8 GB.
 
 Measured over four days on a cluster that runs `scobasic`:
 

@@ -149,17 +149,9 @@ oc get ipaddresspools.metallb.io -A      # if using MetalLB
 
 ### Address budget
 
-A full installation needs roughly **seven** load balancer addresses. If the platform
-mesh is disabled it needs about **three**.
-
-If addresses are scarce, disable the mesh in the `KubeStackPlus` claim:
-
-```yaml
-spec:
-  parameters:
-    meshPlatform:
-      enabled: false
-```
+A default `scobasic` installation needs about **three** load balancer addresses.
+The platform mesh is off by default on `scobasic`. With the mesh on, the total is
+about **seven**.
 
 The mesh provides connectivity to clusters that are not directly reachable. If
 your cluster's API and applications are already reachable by the people and
@@ -167,25 +159,27 @@ systems that need them, you do not need it.
 
 ### Capacity
 
-Measured on a three-node OpenShift 4.21 cluster, as requested resources:
+Keep this free on the cluster for SCO, on top of OpenShift itself and the
+workloads you provide through SCO:
 
-| | CPU | Memory |
+| | CPU (vCPU) | Memory (GB) |
 |---|---|---|
-| OpenShift itself | 9 | 30 GB |
-| Storage layer (ODF, `lean` profile) | 18 | 43 GB |
-| SCO platform | 15 | 39 GB |
-| **Total** | **~42** | **~111 GB** |
+| **Minimum** | 20 | 40 |
+| **Recommended** | 24 | 64 |
 
-Practical sizing:
+The minimum is what the SCO pods request; below it some SCO pods will not
+start. The recommended size covers every part at its peak at the same time.
+Both are measured on a cluster that runs `scobasic`; see
+[Resource footprint](footprint.md) for the breakdown, limits and storage.
 
-- **If you run ODF on the same cluster**, 3 × 16 vCPU / 64 GB is the floor and
-    leaves very little headroom. 3 × 24 vCPU is comfortable. Set the ODF
-    `resourceProfile` to `lean` — the default profile requests substantially
-    more and will leave pods unscheduled on a three-node cluster.
-- **If your storage is provided elsewhere**, budget roughly 24 vCPU / 68 GB for
-    OpenShift plus SCO.
-- **Size memory from observed usage, not from requests.** Actual consumption
-    runs well above the requested figure.
+`scobasic` does not install OpenShift's storage or its control plane. Size
+OpenShift and your storage from Red Hat's documented requirements, then add the
+SCO figures and room for the hosted clusters and virtual machines you plan to
+offer.
+
+If your storage is OpenShift Data Foundation on the same nodes, set its
+`resourceProfile` to `lean`: the default profile requests substantially more
+and will leave pods unscheduled on a three-node cluster.
 
 ## Preparing the claim files
 
@@ -728,7 +722,7 @@ oc get svc -A | grep -i pending
 
 `scobasic` does not install load balancing. On bare metal this means MetalLB is
 missing, has no address pool, or the pool is exhausted. Check the pool has free
-addresses — the platform needs about seven, or three with the mesh disabled.
+addresses — the platform needs about three, or seven with the mesh on.
 
 ### Components are absent rather than unhealthy
 

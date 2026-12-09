@@ -105,6 +105,11 @@
     "aliases": []
   },
   {
+    "version": "docs-technical-user",
+    "title": "docs-technical-user",
+    "aliases": []
+  },
+  {
     "version": "docs-site-url-path",
     "title": "docs-site-url-path",
     "aliases": []

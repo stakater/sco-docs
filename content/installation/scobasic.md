@@ -149,17 +149,9 @@ oc get ipaddresspools.metallb.io -A      # if using MetalLB
 
 ### Address budget
 
-A full installation needs roughly **seven** load balancer addresses. If the platform
-mesh is disabled it needs about **three**.
-
-If addresses are scarce, disable the mesh in the `KubeStackPlus` claim:
-
-```yaml
-spec:
-  parameters:
-    meshPlatform:
-      enabled: false
-```
+A default `scobasic` installation needs about **three** load balancer addresses.
+The platform mesh is off by default on `scobasic`. With the mesh on, the total is
+about **seven**.
 
 The mesh provides connectivity to clusters that are not directly reachable. If
 your cluster's API and applications are already reachable by the people and
@@ -730,7 +722,7 @@ oc get svc -A | grep -i pending
 
 `scobasic` does not install load balancing. On bare metal this means MetalLB is
 missing, has no address pool, or the pool is exhausted. Check the pool has free
-addresses — the platform needs about seven, or three with the mesh disabled.
+addresses — the platform needs about three, or seven with the mesh on.
 
 ### Components are absent rather than unhealthy
 

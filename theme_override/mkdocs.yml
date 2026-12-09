@@ -1,6 +1,6 @@
 site_name: Stakater Cloud Orchestrator
 docs_dir: content
-site_url: https://docs.stakater.com/cloud-orchestrator/
+site_url: https://docs.stakater.com/stakater-cloud-orchestrator/
 edit_uri: ''
 theme:
   favicon: assets/images/favicon.svg

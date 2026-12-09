@@ -107,7 +107,9 @@
   {
     "version": "docs-technical-user",
     "title": "docs-technical-user",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-site-url-path",

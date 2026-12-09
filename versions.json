@@ -107,7 +107,9 @@
   {
     "version": "docs-site-url-path",
     "title": "docs-site-url-path",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-screenshots-s07-login",
@@ -167,9 +169,7 @@
   {
     "version": "docs-footprint-headroom-rule",
     "title": "docs-footprint-headroom-rule",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-clusterissuer-after-install",

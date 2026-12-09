@@ -115,13 +115,6 @@
     "aliases": []
   },
   {
-    "version": "docs-sco-footprint",
-    "title": "docs-sco-footprint",
-    "aliases": [
-      "latest"
-    ]
-  },
-  {
     "version": "docs-sa-9358-admin-sign-in",
     "title": "docs-sa-9358-admin-sign-in",
     "aliases": []

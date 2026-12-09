@@ -2,6 +2,9 @@
   "ignorePatterns": [
     {
       "pattern": "^(?!http).+"
+    },
+    {
+      "pattern": "^https?://(localhost|127\\.0\\.0\\.1)(:\\d+)?(/|$)"
     }
   ]
 }

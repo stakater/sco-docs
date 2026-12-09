@@ -3657,6 +3657,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="footprint.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resource footprint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="openshift.html" class="md-nav__link">
         
   
@@ -7316,61 +7344,47 @@ configure MetalLB, with an address pool, before you begin:</p>
 oc<span class="w"> </span>get<span class="w"> </span>ipaddresspools.metallb.io<span class="w"> </span>-A<span class="w">      </span><span class="c1"># if using MetalLB</span>
 </code></pre></div>
 <h3 id="address-budget">Address budget<a class="headerlink" href="#address-budget" title="Permanent link">#</a></h3>
-<p>A full installation needs roughly <strong>seven</strong> load balancer addresses. If the platform
-mesh is disabled it needs about <strong>three</strong>.</p>
-<p>If addresses are scarce, disable the mesh in the <code>KubeStackPlus</code> claim:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">parameters</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">meshPlatform</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-</code></pre></div>
+<p>A default <code>scobasic</code> installation needs about <strong>three</strong> load balancer addresses.
+The platform mesh is off by default on <code>scobasic</code>. With the mesh on, the total is
+about <strong>seven</strong>.</p>
 <p>The mesh provides connectivity to clusters that are not directly reachable. If
 your cluster's API and applications are already reachable by the people and
 systems that need them, you do not need it.</p>
 <h3 id="capacity">Capacity<a class="headerlink" href="#capacity" title="Permanent link">#</a></h3>
-<p>Measured on a three-node OpenShift 4.21 cluster, as requested resources:</p>
+<p>Keep this free on the cluster for SCO, on top of OpenShift itself and the
+workloads you provide through SCO:</p>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>CPU</th>
-<th>Memory</th>
+<th>CPU (vCPU)</th>
+<th>Memory (GB)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>OpenShift itself</td>
-<td>9</td>
-<td>30 GB</td>
+<td><strong>Minimum</strong></td>
+<td>20</td>
+<td>40</td>
 </tr>
 <tr>
-<td>Storage layer (ODF, <code>lean</code> profile)</td>
-<td>18</td>
-<td>43 GB</td>
-</tr>
-<tr>
-<td>SCO platform</td>
-<td>15</td>
-<td>39 GB</td>
-</tr>
-<tr>
-<td><strong>Total</strong></td>
-<td><strong>~42</strong></td>
-<td><strong>~111 GB</strong></td>
+<td><strong>Recommended</strong></td>
+<td>24</td>
+<td>64</td>
 </tr>
 </tbody>
 </table>
-<p>Practical sizing:</p>
-<ul>
-<li><strong>If you run ODF on the same cluster</strong>, 3 × 16 vCPU / 64 GB is the floor and
-    leaves very little headroom. 3 × 24 vCPU is comfortable. Set the ODF
-    <code>resourceProfile</code> to <code>lean</code> — the default profile requests substantially
-    more and will leave pods unscheduled on a three-node cluster.</li>
-<li><strong>If your storage is provided elsewhere</strong>, budget roughly 24 vCPU / 68 GB for
-    OpenShift plus SCO.</li>
-<li><strong>Size memory from observed usage, not from requests.</strong> Actual consumption
-    runs well above the requested figure.</li>
-</ul>
+<p>The minimum is what the SCO pods request; below it some SCO pods will not
+start. The recommended size covers every part at its peak at the same time.
+Both are measured on a cluster that runs <code>scobasic</code>; see
+<a href="footprint.html">Resource footprint</a> for the breakdown, limits and storage.</p>
+<p><code>scobasic</code> does not install OpenShift's storage or its control plane. Size
+OpenShift and your storage from Red Hat's documented requirements, then add the
+SCO figures and room for the hosted clusters and virtual machines you plan to
+offer.</p>
+<p>If your storage is OpenShift Data Foundation on the same nodes, set its
+<code>resourceProfile</code> to <code>lean</code>: the default profile requests substantially more
+and will leave pods unscheduled on a three-node cluster.</p>
 <h2 id="preparing-the-claim-files">Preparing the claim files<a class="headerlink" href="#preparing-the-claim-files" title="Permanent link">#</a></h2>
 <p><code>ksp up</code> applies three files. The structure matches the
 <a href="openshift.html#step-2-prepare-claim-files">hosting installation</a>; the values
@@ -7971,7 +7985,7 @@ section applies here too. These failure modes are specific to <code>scobasic</co
 </code></pre></div>
 <p><code>scobasic</code> does not install load balancing. On bare metal this means MetalLB is
 missing, has no address pool, or the pool is exhausted. Check the pool has free
-addresses — the platform needs about seven, or three with the mesh disabled.</p>
+addresses — the platform needs about three, or seven with the mesh on.</p>
 <h3 id="components-are-absent-rather-than-unhealthy">Components are absent rather than unhealthy<a class="headerlink" href="#components-are-absent-rather-than-unhealthy" title="Permanent link">#</a></h3>
 <p>If parts of the platform are missing entirely rather than showing as unhealthy,
 a dependency is being withheld. The usual cause is the secret store not having

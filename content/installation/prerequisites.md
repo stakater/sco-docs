@@ -160,7 +160,7 @@ SCO installs and manages its own operators. Two of them must not already be on t
 - **cert-manager**, in any form, including Red Hat's cert-manager Operator
 - **External Secrets**, in any form, including Red Hat's External Secrets Operator for Red Hat OpenShift
 
-A second copy of either one fights SCO's copy over the same cluster-wide resources. The install then never finishes cleanly, and the platform's applications never become healthy. Leaving the component out of the platform doesn't work either, because other platform components depend on it.
+A second copy of either one fights the copy SCO installs over the same cluster-wide resources. The install then never finishes cleanly, and the platform's applications never become healthy. Leaving the component out of the platform doesn't work either, because other platform components depend on it.
 
 Check before you install. Each command should return nothing:
 

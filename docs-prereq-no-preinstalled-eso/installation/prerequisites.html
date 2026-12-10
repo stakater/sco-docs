@@ -6813,17 +6813,24 @@ oc<span class="w"> </span>whoami
 <li><strong>HTTP proxy</strong>: If the cluster reaches the internet through a proxy, configure OpenShift's cluster-wide proxy before you run <code>ksp up</code>. See <a href="http-proxy.html">Installing Behind an HTTP Proxy</a> for what <code>ksp up</code> sets and the destinations the proxy must allow</li>
 </ul>
 <h2 id="operators-sco-installs">Operators SCO Installs<a class="headerlink" href="#operators-sco-installs" title="Permanent link">#</a></h2>
-<p>SCO installs and manages its own operators. Two of them must not already be on the cluster when you run <code>ksp up</code>:</p>
+<p>SCO installs and manages its own operators, so none of them may already be on the cluster when you run <code>ksp up</code>:</p>
 <ul>
-<li><strong>cert-manager</strong>, in any form, including Red Hat's cert-manager Operator</li>
-<li><strong>External Secrets</strong>, in any form, including Red Hat's External Secrets Operator for Red Hat OpenShift</li>
+<li>cert-manager, including Red Hat's cert-manager Operator</li>
+<li>External Secrets, including the External Secrets Operator for Red Hat OpenShift</li>
+<li>Red Hat build of Keycloak</li>
+<li>CloudNativePG</li>
+<li>OpenShift Logging and the Cluster Observability Operator</li>
+<li>OpenShift Service Mesh</li>
+<li>OpenShift API for Data Protection (OADP)</li>
+<li>Multi Tenant Operator, cert-utils, and the patch, group sync, RBAC permissions and volume expander operators</li>
 </ul>
-<p>A second copy of either one fights SCO's copy over the same cluster-wide resources. The install then never finishes cleanly, and the platform's applications never become healthy. Leaving the component out of the platform doesn't work either, because other platform components depend on it.</p>
-<p>Check before you install. Each command should return nothing:</p>
-<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>csv<span class="w"> </span>-A<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-iE<span class="w"> </span><span class="s1">'cert-manager|external-secrets'</span>
-helm<span class="w"> </span>list<span class="w"> </span>-A<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-iE<span class="w"> </span><span class="s1">'cert-manager|external-secrets'</span>
+<p>The exception is OpenShift GitOps: <code>ksp up --brownfield</code> detects an existing installation and uses it.</p>
+<p>A second copy of any other operator fights the copy SCO installs over the same cluster-wide resources. The install then never finishes cleanly, and the platform's applications never become healthy. Leaving the component out of the platform doesn't work either, because other platform components depend on it.</p>
+<p>Check before you install. Look for any of the operators above:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>csv<span class="w"> </span>-A<span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span>NAME:.metadata.name<span class="w"> </span>--no-headers<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-u
+helm<span class="w"> </span>list<span class="w"> </span>-A
 </code></pre></div>
-<p>If either one is installed and nothing on the cluster uses it yet, remove it before you run <code>ksp up</code>. If something already uses it, contact Stakater before you install.</p>
+<p>If one is installed and nothing on the cluster uses it yet, remove it before you run <code>ksp up</code>. If something already uses it, contact Stakater before you install.</p>
 <h2 id="registry-access">Registry Access<a class="headerlink" href="#registry-access" title="Permanent link">#</a></h2>
 <p>SCO platform components — packages, functions, Helm charts, and container images — are published to <strong>Stakater's customer distribution registry</strong> (<code>ghcr.io/stakater/registry</code>). It carries only released versions blessed for customer use. Installing SCO therefore <strong>requires Stakater registry credentials</strong>.</p>
 <p>Access is tied to a GitHub account. You log in with your <strong>own</strong> GitHub username and a token you create yourself — Stakater does not issue a shared username or password.</p>
@@ -6855,7 +6862,7 @@ helm<span class="w"> </span>pull<span class="w"> </span>oci://ghcr.io/stakater/r
 <li>[ ] <code>oc</code> authenticated to the cluster</li>
 <li>[ ] Wildcard DNS configured</li>
 <li>[ ] ACME DNS-01 credentials or a CA key pair ready for the certificate issuer (<code>ClusterIssuer</code>) you create after installing, or, with a private CA, the <a href="private-ca.html#option-2-certificate-files">certificate installed as files</a></li>
-<li>[ ] No cert-manager or External Secrets installed on the cluster: SCO installs its own (see <a href="#operators-sco-installs">Operators SCO installs</a>)</li>
+<li>[ ] None of the <a href="#operators-sco-installs">operators SCO installs</a> already on the cluster, apart from OpenShift GitOps</li>
 <li>[ ] Registry access granted to your GitHub account, and a <code>read:packages</code> token created</li>
 <li>[ ] <code>KubeStackConfig</code> claim file prepared</li>
 <li>[ ] <code>KubeStackPlus</code> claim file prepared</li>

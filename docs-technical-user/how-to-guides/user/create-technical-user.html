@@ -5,7 +5,7 @@
       
       
       
-        <link rel="canonical" href="https://docs.stakater.com/cloud-orchestrator/docs-technical-user/how-to-guides/user/create-technical-user.html">
+        <link rel="canonical" href="https://docs.stakater.com/stakater-cloud-orchestrator/docs-technical-user/how-to-guides/user/create-technical-user.html">
       
       
         <link rel="prev" href="create-iam-group.html">
@@ -3152,6 +3152,23 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Step 5: Use the Technical User with kubectl">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#expiry-and-rotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expiry and Rotation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -6552,6 +6569,23 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Step 5: Use the Technical User with kubectl">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#expiry-and-rotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expiry and Rotation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -6651,6 +6685,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <li>Access to your organisation's project</li>
 <li>The <code>technicaluser.iam.cloud.stakater.com</code> API available</li>
 <li><code>kubectl</code> configured with your organisation project kubeconfig</li>
+<li>A Vault for your organisation. The platform writes the credentials there, so the Vault option (<code>bao.enabled</code>, on by default) must be on in the organisation's settings. Without a Vault the technical user never becomes ready. If your organisation has none, ask your organisation administrator to enable it</li>
 <li>For a project-scoped technical user: the <a href="create-project.html">project</a> already exists</li>
 </ul>
 <h2 id="what-gets-created">What Gets Created<a class="headerlink" href="#what-gets-created" title="Permanent link">#</a></h2>
@@ -6840,7 +6875,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </table>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The Vault roles you sign in with, described in <a href="access-vault.html">Access Your Organisation's Vault</a>, give access to your project folders and, for organisation administrators, to the <code>org</code> folder. They do not include the <code>technical-users</code> folder. The platform delivers the bundle to automation through your organisation's secret store integration, so ask your platform administrator to sync the keys your automation needs.</p>
+<p>Organisation administrators can read the <code>technical-users</code> folder: sign in to the Vault with the <code>org-admins</code> role, as described in <a href="access-vault.html">Access Your Organisation's Vault</a>. The project roles give access to your project folders only, not to this folder. Automation receives the bundle through your organisation's secret store integration, so ask your platform administrator to sync the keys your automation needs.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -6851,9 +6886,16 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <p>The kubeconfig does not contain the client secret. Each time it is used, it requests a short-lived access token from the token endpoint, and it reads the client secret from the <code>TU_CLIENT_SECRET</code> environment variable. The kubeconfig does not authenticate until you set it:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">TU_CLIENT_SECRET</span><span class="o">=</span><span class="s1">'&lt;value of oidc_client_secret&gt;'</span>
 
-kubectl<span class="w"> </span>--kubeconfig<span class="w"> </span>tu.kubeconfig<span class="w"> </span>get<span class="w"> </span>namespaces
+kubectl<span class="w"> </span>--kubeconfig<span class="w"> </span>tu.kubeconfig<span class="w"> </span>auth<span class="w"> </span>whoami
 </code></pre></div>
+<p>The command prints the technical user's identity. Use <code>auth whoami</code> to check the credentials, because it works at every access level. What other commands return depends on the access level: for example, only <code>admin</code> can view namespaces.</p>
 <p>The machine that runs the automation needs <code>curl</code> and <code>jq</code> on its <code>PATH</code>. If your platform uses a private certificate authority, the kubeconfig already carries what the token request needs, so the machine does not have to trust that authority itself. A failed token request, for example a wrong secret, prints the error from <code>curl</code> and the command fails.</p>
+<h3 id="expiry-and-rotation">Expiry and Rotation<a class="headerlink" href="#expiry-and-rotation" title="Permanent link">#</a></h3>
+<ul>
+<li>The client secret does not expire and is not rotated. The <code>key.expiresIn</code> parameter has no effect.</li>
+<li>To rotate the secret, delete the claim and create it again. The new technical user gets a new secret, and anything that used the old one stops working.</li>
+<li>Access tokens last 5 minutes and are not refreshed. This is why the kubeconfig requests a new token on every call instead of storing one.</li>
+</ul>
 <h2 id="full-examples">Full Examples<a class="headerlink" href="#full-examples" title="Permanent link">#</a></h2>
 <h3 id="project-deploy-access">Project: Deploy Access<a class="headerlink" href="#project-deploy-access" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">iam.cloud.stakater.com/v1</span>

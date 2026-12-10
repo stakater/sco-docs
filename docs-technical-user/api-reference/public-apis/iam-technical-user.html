@@ -5,7 +5,7 @@
       
       
       
-        <link rel="canonical" href="https://docs.stakater.com/cloud-orchestrator/docs-technical-user/api-reference/public-apis/iam-technical-user.html">
+        <link rel="canonical" href="https://docs.stakater.com/stakater-cloud-orchestrator/docs-technical-user/api-reference/public-apis/iam-technical-user.html">
       
       
         <link rel="prev" href="iam-group.html">
@@ -6756,6 +6756,9 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </tr>
 </tbody>
 </table>
+<p>The client secret does not expire and is not rotated, and <code>key.expiresIn</code> has no effect. To rotate it, delete the technical user and create it again. Access tokens last 5 minutes and are not refreshed, so the kubeconfig requests a new one on every call.</p>
+<p>The Vault option (<code>bao.enabled</code>) must be on for the organisation. Without a Vault the technical user never becomes ready.</p>
+<p>Organisation administrators can read <code>technical-users/&lt;name&gt;</code> by signing in to the Vault with the <code>org-admins</code> role.</p>
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">#</a></h2>
 <h3 id="project-deploy-access">Project: Deploy Access<a class="headerlink" href="#project-deploy-access" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">iam.cloud.stakater.com/v1</span>

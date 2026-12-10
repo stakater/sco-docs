@@ -153,6 +153,24 @@ oc whoami
 - **Connectivity**: Outbound access to container registries (docker.io, Quay.io, ghcr.io)
 - **HTTP proxy**: If the cluster reaches the internet through a proxy, configure OpenShift's cluster-wide proxy before you run `ksp up`. See [Installing Behind an HTTP Proxy](http-proxy.md) for what `ksp up` sets and the destinations the proxy must allow
 
+## Operators SCO Installs
+
+SCO installs and manages its own operators. Two of them must not already be on the cluster when you run `ksp up`:
+
+- **cert-manager**, in any form, including Red Hat's cert-manager Operator
+- **External Secrets**, in any form, including Red Hat's External Secrets Operator for Red Hat OpenShift
+
+A second copy of either one fights SCO's copy over the same cluster-wide resources. The install then never finishes cleanly, and the platform's applications never become healthy. Leaving the component out of the platform doesn't work either, because other platform components depend on it.
+
+Check before you install. Each command should return nothing:
+
+```bash
+oc get csv -A | grep -iE 'cert-manager|external-secrets'
+helm list -A | grep -iE 'cert-manager|external-secrets'
+```
+
+If either one is installed and nothing on the cluster uses it yet, remove it before you run `ksp up`. If something already uses it, contact Stakater before you install.
+
 ## Registry Access
 
 SCO platform components — packages, functions, Helm charts, and container images — are published to **Stakater's customer distribution registry** (`ghcr.io/stakater/registry`). It carries only released versions blessed for customer use. Installing SCO therefore **requires Stakater registry credentials**.
@@ -190,7 +208,7 @@ See [OpenShift Installation](openshift.md) for example claim files.
 - [ ] `oc` authenticated to the cluster
 - [ ] Wildcard DNS configured
 - [ ] ACME DNS-01 credentials or a CA key pair ready for the certificate issuer (`ClusterIssuer`) you create after installing, or, with a private CA, the [certificate installed as files](private-ca.md#option-2-certificate-files)
-- [ ] No cert-manager installed on the cluster: SCO installs its own
+- [ ] No cert-manager or External Secrets installed on the cluster: SCO installs its own (see [Operators SCO installs](#operators-sco-installs))
 - [ ] Registry access granted to your GitHub account, and a `read:packages` token created
 - [ ] `KubeStackConfig` claim file prepared
 - [ ] `KubeStackPlus` claim file prepared

@@ -155,21 +155,29 @@ oc whoami
 
 ## Operators SCO Installs
 
-SCO installs and manages its own operators. Two of them must not already be on the cluster when you run `ksp up`:
+SCO installs and manages its own operators, so none of them may already be on the cluster when you run `ksp up`:
 
-- **cert-manager**, in any form, including Red Hat's cert-manager Operator
-- **External Secrets**, in any form, including Red Hat's External Secrets Operator for Red Hat OpenShift
+- cert-manager, including Red Hat's cert-manager Operator
+- External Secrets, including the External Secrets Operator for Red Hat OpenShift
+- Red Hat build of Keycloak
+- CloudNativePG
+- OpenShift Logging and the Cluster Observability Operator
+- OpenShift Service Mesh
+- OpenShift API for Data Protection (OADP)
+- Multi Tenant Operator, cert-utils, and the patch, group sync, RBAC permissions and volume expander operators
 
-A second copy of either one fights the copy SCO installs over the same cluster-wide resources. The install then never finishes cleanly, and the platform's applications never become healthy. Leaving the component out of the platform doesn't work either, because other platform components depend on it.
+The exception is OpenShift GitOps: `ksp up --brownfield` detects an existing installation and uses it.
 
-Check before you install. Each command should return nothing:
+A second copy of any other operator fights the copy SCO installs over the same cluster-wide resources. The install then never finishes cleanly, and the platform's applications never become healthy. Leaving the component out of the platform doesn't work either, because other platform components depend on it.
+
+Check before you install. Look for any of the operators above:
 
 ```bash
-oc get csv -A | grep -iE 'cert-manager|external-secrets'
-helm list -A | grep -iE 'cert-manager|external-secrets'
+oc get csv -A -o custom-columns=NAME:.metadata.name --no-headers | sort -u
+helm list -A
 ```
 
-If either one is installed and nothing on the cluster uses it yet, remove it before you run `ksp up`. If something already uses it, contact Stakater before you install.
+If one is installed and nothing on the cluster uses it yet, remove it before you run `ksp up`. If something already uses it, contact Stakater before you install.
 
 ## Registry Access
 
@@ -208,7 +216,7 @@ See [OpenShift Installation](openshift.md) for example claim files.
 - [ ] `oc` authenticated to the cluster
 - [ ] Wildcard DNS configured
 - [ ] ACME DNS-01 credentials or a CA key pair ready for the certificate issuer (`ClusterIssuer`) you create after installing, or, with a private CA, the [certificate installed as files](private-ca.md#option-2-certificate-files)
-- [ ] No cert-manager or External Secrets installed on the cluster: SCO installs its own (see [Operators SCO installs](#operators-sco-installs))
+- [ ] None of the [operators SCO installs](#operators-sco-installs) already on the cluster, apart from OpenShift GitOps
 - [ ] Registry access granted to your GitHub account, and a `read:packages` token created
 - [ ] `KubeStackConfig` claim file prepared
 - [ ] `KubeStackPlus` claim file prepared

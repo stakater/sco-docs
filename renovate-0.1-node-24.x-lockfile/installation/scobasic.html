@@ -5,7 +5,7 @@
       
       
       
-        <link rel="canonical" href="https://docs.stakater.com/cloud-orchestrator/renovate-0.1-node-24.x-lockfile/installation/scobasic.html">
+        <link rel="canonical" href="https://docs.stakater.com/stakater-cloud-orchestrator/renovate-0.1-node-24.x-lockfile/installation/scobasic.html">
       
       
         <link rel="prev" href="openshift.html">
@@ -3657,6 +3657,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="footprint.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resource footprint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="openshift.html" class="md-nav__link">
         
   
@@ -4272,6 +4300,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="http-proxy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installing Behind an HTTP Proxy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="branded-urls.html" class="md-nav__link">
         
   
@@ -4280,6 +4336,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     
   
     Branded URLs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="kcp-admin-sign-in.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KCP Administrator Sign-in
   
 
     
@@ -7260,61 +7344,47 @@ configure MetalLB, with an address pool, before you begin:</p>
 oc<span class="w"> </span>get<span class="w"> </span>ipaddresspools.metallb.io<span class="w"> </span>-A<span class="w">      </span><span class="c1"># if using MetalLB</span>
 </code></pre></div>
 <h3 id="address-budget">Address budget<a class="headerlink" href="#address-budget" title="Permanent link">#</a></h3>
-<p>A full installation needs roughly <strong>seven</strong> load balancer addresses. If the platform
-mesh is disabled it needs about <strong>three</strong>.</p>
-<p>If addresses are scarce, disable the mesh in the <code>KubeStackPlus</code> claim:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">parameters</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">meshPlatform</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-</code></pre></div>
+<p>A default <code>scobasic</code> installation needs about <strong>three</strong> load balancer addresses.
+The platform mesh is off by default on <code>scobasic</code>. With the mesh on, the total is
+about <strong>seven</strong>.</p>
 <p>The mesh provides connectivity to clusters that are not directly reachable. If
 your cluster's API and applications are already reachable by the people and
 systems that need them, you do not need it.</p>
 <h3 id="capacity">Capacity<a class="headerlink" href="#capacity" title="Permanent link">#</a></h3>
-<p>Measured on a three-node OpenShift 4.21 cluster, as requested resources:</p>
+<p>Keep this free on the cluster for SCO, on top of OpenShift itself and the
+workloads you provide through SCO:</p>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>CPU</th>
-<th>Memory</th>
+<th>CPU (vCPU)</th>
+<th>Memory (GB)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>OpenShift itself</td>
-<td>9</td>
-<td>30 GB</td>
+<td><strong>Minimum</strong></td>
+<td>20</td>
+<td>40</td>
 </tr>
 <tr>
-<td>Storage layer (ODF, <code>lean</code> profile)</td>
-<td>18</td>
-<td>43 GB</td>
-</tr>
-<tr>
-<td>SCO platform</td>
-<td>15</td>
-<td>39 GB</td>
-</tr>
-<tr>
-<td><strong>Total</strong></td>
-<td><strong>~42</strong></td>
-<td><strong>~111 GB</strong></td>
+<td><strong>Recommended</strong></td>
+<td>24</td>
+<td>64</td>
 </tr>
 </tbody>
 </table>
-<p>Practical sizing:</p>
-<ul>
-<li><strong>If you run ODF on the same cluster</strong>, 3 × 16 vCPU / 64 GB is the floor and
-    leaves very little headroom. 3 × 24 vCPU is comfortable. Set the ODF
-    <code>resourceProfile</code> to <code>lean</code> — the default profile requests substantially
-    more and will leave pods unscheduled on a three-node cluster.</li>
-<li><strong>If your storage is provided elsewhere</strong>, budget roughly 24 vCPU / 68 GB for
-    OpenShift plus SCO.</li>
-<li><strong>Size memory from observed usage, not from requests.</strong> Actual consumption
-    runs well above the requested figure.</li>
-</ul>
+<p>The minimum is what the SCO pods request; below it some SCO pods will not
+start. The recommended size covers every part at its peak at the same time.
+Both are measured on a cluster that runs <code>scobasic</code>; see
+<a href="footprint.html">Resource footprint</a> for the breakdown, limits and storage.</p>
+<p><code>scobasic</code> does not install OpenShift's storage or its control plane. Size
+OpenShift and your storage from Red Hat's documented requirements, then add the
+SCO figures and room for the hosted clusters and virtual machines you plan to
+offer.</p>
+<p>If your storage is OpenShift Data Foundation on the same nodes, set its
+<code>resourceProfile</code> to <code>lean</code>: the default profile requests substantially more
+and will leave pods unscheduled on a three-node cluster.</p>
 <h2 id="preparing-the-claim-files">Preparing the claim files<a class="headerlink" href="#preparing-the-claim-files" title="Permanent link">#</a></h2>
 <p><code>ksp up</code> applies three files. The structure matches the
 <a href="openshift.html#step-2-prepare-claim-files">hosting installation</a>; the values
@@ -7484,12 +7554,19 @@ reports an error.</p>
 <h2 id="certificates-and-dns">Certificates and DNS<a class="headerlink" href="#certificates-and-dns" title="Permanent link">#</a></h2>
 <p>The platform does not bring a certificate authority or DNS provider for your
 domain. It uses one certificate issuer that you provide.</p>
+<div class="admonition warning">
+<p class="admonition-title">Do not install cert-manager yourself</p>
+<p>The platform installs and manages cert-manager. A second cert-manager on the
+cluster, for example the cert-manager Operator for Red Hat OpenShift,
+conflicts with it. If the cluster already runs cert-manager, contact us
+before installing.</p>
+</div>
 <ol>
-<li>Before installing, create a cert-manager <code>ClusterIssuer</code> that can issue
-   certificates for <code>&lt;apps-domain&gt;</code>. Use either ACME with a DNS-01 solver for
-   your DNS provider, or a CA issuer backed by your own certificate authority.
-   The platform's router certificate is a wildcard, so ACME HTTP-01 does not
-   work.</li>
+<li>Choose the cert-manager <code>ClusterIssuer</code> that will issue certificates for
+   <code>&lt;apps-domain&gt;</code>. Use either ACME with a DNS-01 solver for your DNS provider,
+   or a CA issuer backed by your own certificate authority. The platform's
+   router certificate is a wildcard, so ACME HTTP-01 does not work. You create
+   the issuer in the last step, after <code>ksp up</code> has run.</li>
 <li>Set its name in the claim as <code>certificate.clusterIssuer</code>, with
    <code>certificate.type: byo</code>. The platform then requests and renews all of its
    certificates through that issuer.</li>
@@ -7508,6 +7585,21 @@ load. <code>*.public</code> does not mean the router faces the internet; see
 <a href="private-ca.html">Private Certificate Authority</a> for the full list of names
 and records.</p>
 </li>
+<li>
+<p>Once <code>ksp up</code> has run, create the <code>ClusterIssuer</code>. The platform installs
+   cert-manager during the installation, so on a new cluster you cannot create
+   the issuer earlier. Wait until cert-manager is running, then apply your
+   issuer and check that it becomes ready:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>cert-manager
+oc<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>cluster-issuer.yaml
+oc<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>clusterissuer/&lt;cluster-issuer&gt;<span class="w"> </span>--for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Ready<span class="w"> </span>--timeout<span class="o">=</span>120s
+</code></pre></div>
+<p>A <code>ClusterIssuer</code> reads its Secrets, such as a CA key pair or DNS provider
+credentials, from the <code>cert-manager</code> namespace. Until the issuer is ready,
+the platform's certificates stay pending, and the SCO console and the
+sign-in pages do not load. Once it is ready the certificates are issued; you
+do not need to run <code>ksp up</code> again.</p>
+</li>
 </ol>
 <p>If your issuer is backed by a private CA that clients do not trust by default,
 also set <code>certificate.privateCA: true</code> and pass the root CA to <code>ksp up</code> with
@@ -7525,29 +7617,50 @@ it with <code>oc apply -f kubestack-config-claim.yaml</code>. You do not need to
 <code>ksp up</code> again, and you do not need AWS credentials.</p>
 </div>
 <h3 id="keeping-the-default-router-and-api-server-certificates">Keeping the default router and API server certificates<a class="headerlink" href="#keeping-the-default-router-and-api-server-certificates" title="Permanent link">#</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Needs <code>ksp-system</code> 0.0.60 or later</p>
+<p>The two fields below are available from 0.0.60 on. Upgrade first, see
+<a href="#upgrading-the-platform">Upgrading the platform</a>.</p>
+</div>
 <p>In this mode the platform also points the default router and the API server
-at the certificates it issues. To keep the certificates they serve today,
-create this override before you set <code>certificate.type: byo</code> (replace
-<code>&lt;cluster-name&gt;</code> with the cluster name in your claim):</p>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apiextensions.crossplane.io/v1beta1</span>
-<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnvironmentConfig</span>
-<span class="nt">metadata</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;cluster-name&gt;-ocp-cluster-certificates-scobasic-addon-env-override</span>
-<span class="w">  </span><span class="nt">labels</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">kubestack.stakater.com/config-scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">addon</span>
-<span class="w">    </span><span class="nt">kubestack.stakater.com/addon-name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ocp-cluster-certificates-scobasic</span>
-<span class="w">    </span><span class="nt">kubestack.stakater.com/name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;cluster-name&gt;</span>
-<span class="nt">data</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">SCOBASIC-OCP-VALUES</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
-<span class="w">    </span><span class="no">ingess-apiserver-patch:</span>
-<span class="w">      </span><span class="no">enabled: false</span>
+at the certificate it uses. To keep the certificates they serve today, add two
+fields to the <code>certificate</code> block when you set <code>certificate.type: byo</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">certificate</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">byo</span>
+<span class="w">  </span><span class="nt">clusterIssuer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;your-cluster-issuer&gt;</span>
+<span class="w">  </span><span class="nt">patchDefaultIngress</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">   </span><span class="c1"># leave the default router's certificate alone</span>
+<span class="w">  </span><span class="nt">patchApiServer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">        </span><span class="c1"># leave the API server's certificates alone</span>
 </code></pre></div>
-<p>The key is spelled <code>ingess</code> in the chart; keep it that way. The platform
-still issues its own certificates, including <code>cluster-certificate</code> in
-<code>openshift-ingress</code> for its second router, but leaves the default
-IngressController and the API server alone. If you already keep a
-certificate of your own in a Secret named <code>cluster-certificate</code> in
-<code>openshift-ingress</code>, rename it first: the platform writes to that Secret.</p>
+<ul>
+<li>Each field works on its own. Leave a field out, or set it to <code>true</code>, and the
+  platform configures that part as before.</li>
+<li>Both fields need <code>certificate.type: byo</code>.</li>
+<li>The router that serves the platform's addresses under <code>*.apps.&lt;base&gt;</code> must
+  then present a certificate that is valid for them.</li>
+<li>Set the fields when you first switch to <code>byo</code>. Setting a field to <code>false</code>
+  later does not undo what the platform already configured: the default router
+  and the API server keep the platform certificate until you change them
+  yourself.</li>
+</ul>
+<p>The platform still issues its own certificates, including
+<code>cluster-certificate</code> in <code>openshift-ingress</code> for its second router. If you
+already keep a certificate of your own in a Secret named <code>cluster-certificate</code>
+in <code>openshift-ingress</code>, rename it first: the platform writes to that Secret.</p>
+<div class="admonition warning">
+<p class="admonition-title">Used the override from an earlier version of this page?</p>
+<p>Earlier versions of this page turned the same behaviour off with an
+<code>EnvironmentConfig</code> named
+<code>&lt;cluster-name&gt;-ocp-cluster-certificates-scobasic-addon-env-override</code>.
+Once the two fields are in your claim, delete that object with
+<code>oc delete environmentconfig</code> and its name.
+Do not keep both. If you install your own certificate without a
+<code>clusterIssuer</code> and set both fields to <code>false</code>, the platform has nothing
+left to configure here and removes this part. A leftover override keeps it
+instead, in a broken state: the Argo CD application
+<code>ocp-cluster-certificates-scobasic</code> reports a <code>ComparisonError</code>, and what
+the platform set up for the default router and the API server stays.
+Delete the override and the platform removes this part.</p>
+</div>
 <h2 id="choosing-how-the-secret-store-unseals">Choosing how the secret store unseals<a class="headerlink" href="#choosing-how-the-secret-store-unseals" title="Permanent link">#</a></h2>
 <p>Decide this <strong>before</strong> the first installation — the choice is recorded permanently
 the first time the secret store initialises.</p>
@@ -7872,7 +7985,7 @@ section applies here too. These failure modes are specific to <code>scobasic</co
 </code></pre></div>
 <p><code>scobasic</code> does not install load balancing. On bare metal this means MetalLB is
 missing, has no address pool, or the pool is exhausted. Check the pool has free
-addresses — the platform needs about seven, or three with the mesh disabled.</p>
+addresses — the platform needs about three, or seven with the mesh on.</p>
 <h3 id="components-are-absent-rather-than-unhealthy">Components are absent rather than unhealthy<a class="headerlink" href="#components-are-absent-rather-than-unhealthy" title="Permanent link">#</a></h3>
 <p>If parts of the platform are missing entirely rather than showing as unhealthy,
 a dependency is being withheld. The usual cause is the secret store not having

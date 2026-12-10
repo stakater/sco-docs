@@ -9,6 +9,7 @@ Dana, a platform engineer at ACME Corp, needs her deployment pipeline to apply c
 - Access to your organisation's project
 - The `technicaluser.iam.cloud.stakater.com` API available
 - `kubectl` configured with your organisation project kubeconfig
+- A Vault for your organisation. The platform writes the credentials there, so the Vault option (`bao.enabled`, on by default) must be on in the organisation's settings. Without a Vault the technical user never becomes ready. If your organisation has none, ask your organisation administrator to enable it
 - For a project-scoped technical user: the [project](create-project.md) already exists
 
 ## What Gets Created
@@ -118,7 +119,7 @@ The platform writes the credential bundle to your organisation's Vault, in the `
 | `identity` | The technical user's identity |
 
 !!! note
-    The Vault roles you sign in with, described in [Access Your Organisation's Vault](access-vault.md), give access to your project folders and, for organisation administrators, to the `org` folder. They do not include the `technical-users` folder. The platform delivers the bundle to automation through your organisation's secret store integration, so ask your platform administrator to sync the keys your automation needs.
+    Organisation administrators can read the `technical-users` folder: sign in to the Vault with the `org-admins` role, as described in [Access Your Organisation's Vault](access-vault.md). The project roles give access to your project folders only, not to this folder. Automation receives the bundle through your organisation's secret store integration, so ask your platform administrator to sync the keys your automation needs.
 
 !!! tip
     Keep `oidc_client_secret` in the secret store of the automation that uses it. Anyone who can read the secret can act as the technical user.
@@ -132,10 +133,18 @@ The kubeconfig does not contain the client secret. Each time it is used, it requ
 ```bash
 export TU_CLIENT_SECRET='<value of oidc_client_secret>'
 
-kubectl --kubeconfig tu.kubeconfig get namespaces
+kubectl --kubeconfig tu.kubeconfig auth whoami
 ```
 
+The command prints the technical user's identity. Use `auth whoami` to check the credentials, because it works at every access level. What other commands return depends on the access level: for example, only `admin` can view namespaces.
+
 The machine that runs the automation needs `curl` and `jq` on its `PATH`. If your platform uses a private certificate authority, the kubeconfig already carries what the token request needs, so the machine does not have to trust that authority itself. A failed token request, for example a wrong secret, prints the error from `curl` and the command fails.
+
+### Expiry and Rotation
+
+- The client secret does not expire and is not rotated. The `key.expiresIn` parameter has no effect.
+- To rotate the secret, delete the claim and create it again. The new technical user gets a new secret, and anything that used the old one stops working.
+- Access tokens last 5 minutes and are not refreshed. This is why the kubeconfig requests a new token on every call instead of storing one.
 
 ## Full Examples
 

@@ -74,6 +74,12 @@ The bundle is a `kv-v2` entry in the `stakater` secrets engine, at `technical-us
 | `oidc_token_url` | Token endpoint for the client credentials grant |
 | `identity` | The identity of the technical user |
 
+The client secret does not expire and is not rotated, and `key.expiresIn` has no effect. To rotate it, delete the technical user and create it again. Access tokens last 5 minutes and are not refreshed, so the kubeconfig requests a new one on every call.
+
+The Vault option (`bao.enabled`) must be on for the organisation. Without a Vault the technical user never becomes ready.
+
+Organisation administrators can read `technical-users/<name>` by signing in to the Vault with the `org-admins` role.
+
 ## Examples
 
 ### Project: Deploy Access

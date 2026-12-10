@@ -107,7 +107,9 @@
   {
     "version": "docs-technical-user",
     "title": "docs-technical-user",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-screenshots-s07-login",
@@ -142,9 +144,7 @@
   {
     "version": "docs-platform-backups",
     "title": "docs-platform-backups",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-org-access-platform-api-over-mesh",

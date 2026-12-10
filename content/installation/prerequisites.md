@@ -168,7 +168,7 @@ SCO installs and manages its own operators, so none of them may already be on th
 
 The exception is OpenShift GitOps: `ksp up --brownfield` detects an existing installation and uses it.
 
-A second copy of any other operator fights the copy SCO installs over the same cluster-wide resources. The install then never finishes cleanly, and the platform's applications never become healthy. Leaving the component out of the platform doesn't work either, because other platform components depend on it.
+A second copy of any other operator fights the copy SCO installs over the same cluster-wide resources. The installation then never finishes cleanly, and the platform's applications never become healthy. Leaving the component out of the platform doesn't work either, because other platform components depend on it.
 
 Check before you install. Look for any of the operators above:
 
@@ -178,6 +178,8 @@ helm list -A
 ```
 
 If one is installed and nothing on the cluster uses it yet, remove it before you run `ksp up`. If something already uses it, contact Stakater before you install.
+
+Support for using an operator you already run, instead of SCO installing its own, is planned.
 
 ## Registry Access
 

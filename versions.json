@@ -192,6 +192,11 @@
     "aliases": []
   },
   {
+    "version": "docs-argocd-technical-user",
+    "title": "docs-argocd-technical-user",
+    "aliases": []
+  },
+  {
     "version": "architecture",
     "title": "architecture",
     "aliases": []

@@ -60,7 +60,7 @@ kubectl get technicaluser argocd-frontend -o jsonpath='{.status}'
 After about a minute the status shows:
 
 - `vaultPath`: `stakater/technical-users/argocd-frontend`, where the credentials are stored;
-- `clientId`: `tu-argocd-frontend`, its client in your organisation's IDP;
+- `clientId`: `tu-argocd-frontend`, its client in your organisation's IdP;
 - `identity`: `tu-argocd-frontend@<org>.technicaluser.stakater`, the user name that role-based access and audit logs show.
 
 ## 3. Get the Credentials
@@ -97,7 +97,7 @@ kubectl auth can-i create virtualmachines.compute.cloud.stakater.com
 
 ### 4a. Add `curl` and `jq` to ArgoCD
 
-The login command in the kubeconfig runs `curl` and `jq`. The standard ArgoCD image has neither. Add them to the **argocd-application-controller** and **argocd-server** containers, either with your own ArgoCD image or with an init container, following the [ArgoCD custom tooling pattern](https://argo-cd.readthedocs.io/en/stable/operator-manual/custom_tools/):
+The login command in the kubeconfig runs `curl` and `jq`. The standard ArgoCD image has neither. Add them to the `argocd-application-controller` and `argocd-server` containers, either with your own ArgoCD image or with an init container, following the [ArgoCD custom tooling pattern](https://argo-cd.readthedocs.io/en/stable/operator-manual/custom_tools/):
 
 ```yaml
 spec:
@@ -270,7 +270,7 @@ kubectl get virtualmachines.compute.cloud.stakater.com
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| TechnicalUser stays `Ready=False`, "Unready resources: vault-secret" | The organisation has no Vault | Ask your platform team to enable Vault for the organisation |
+| TechnicalUser stays `Ready=False`, `Unready resources: vault-secret` | The organisation has no Vault | Ask your platform team to enable Vault for the organisation |
 | Connecting to the project fails with `curl` or `jq` "not found" | The ArgoCD image has no `curl`/`jq` | Step 4a |
 | `... is forbidden ... apis.kcp.io` when ArgoCD connects | ArgoCD lists APIs the TechnicalUser can't see | Step 4c |
 | `401 Unauthorized` after a few minutes | A copied token was used instead of the login command | Use `execProviderConfig` as in step 4b |

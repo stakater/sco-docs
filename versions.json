@@ -132,9 +132,7 @@
   {
     "version": "docs-prereq-no-preinstalled-eso",
     "title": "docs-prereq-no-preinstalled-eso",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-postgres-storage-sizes",
@@ -184,7 +182,9 @@
   {
     "version": "docs-eula-product-name",
     "title": "docs-eula-product-name",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-clusterissuer-after-install",

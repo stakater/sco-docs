@@ -180,13 +180,6 @@
     "aliases": []
   },
   {
-    "version": "docs-eula-product-name",
-    "title": "docs-eula-product-name",
-    "aliases": [
-      "latest"
-    ]
-  },
-  {
     "version": "docs-clusterissuer-after-install",
     "title": "docs-clusterissuer-after-install",
     "aliases": []

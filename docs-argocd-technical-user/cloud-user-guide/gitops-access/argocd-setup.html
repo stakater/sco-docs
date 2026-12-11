@@ -6603,7 +6603,7 @@ kubectl<span class="w"> </span>get<span class="w"> </span>technicaluser<span cla
 <p>After about a minute the status shows:</p>
 <ul>
 <li><code>vaultPath</code>: <code>stakater/technical-users/argocd-frontend</code>, where the credentials are stored;</li>
-<li><code>clientId</code>: <code>tu-argocd-frontend</code>, its client in your organisation's IDP;</li>
+<li><code>clientId</code>: <code>tu-argocd-frontend</code>, its client in your organisation's IdP;</li>
 <li><code>identity</code>: <code>tu-argocd-frontend@&lt;org&gt;.technicaluser.stakater</code>, the user name that role-based access and audit logs show.</li>
 </ul>
 <h2 id="3-get-the-credentials">3. Get the Credentials<a class="headerlink" href="#3-get-the-credentials" title="Permanent link">#</a></h2>
@@ -6655,7 +6655,7 @@ kubectl<span class="w"> </span>auth<span class="w"> </span>can-i<span class="w">
 <hr>
 <h2 id="4-register-the-project-in-argocd">4. Register the Project in ArgoCD<a class="headerlink" href="#4-register-the-project-in-argocd" title="Permanent link">#</a></h2>
 <h3 id="4a-add-curl-and-jq-to-argocd">4a. Add <code>curl</code> and <code>jq</code> to ArgoCD<a class="headerlink" href="#4a-add-curl-and-jq-to-argocd" title="Permanent link">#</a></h3>
-<p>The login command in the kubeconfig runs <code>curl</code> and <code>jq</code>. The standard ArgoCD image has neither. Add them to the <strong>argocd-application-controller</strong> and <strong>argocd-server</strong> containers, either with your own ArgoCD image or with an init container, following the <a href="https://argo-cd.readthedocs.io/en/stable/operator-manual/custom_tools/">ArgoCD custom tooling pattern</a>:</p>
+<p>The login command in the kubeconfig runs <code>curl</code> and <code>jq</code>. The standard ArgoCD image has neither. Add them to the <code>argocd-application-controller</code> and <code>argocd-server</code> containers, either with your own ArgoCD image or with an init container, following the <a href="https://argo-cd.readthedocs.io/en/stable/operator-manual/custom_tools/">ArgoCD custom tooling pattern</a>:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">template</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">spec</span><span class="p">:</span>
@@ -6802,7 +6802,7 @@ argocd<span class="w"> </span>cluster<span class="w"> </span>get<span class="w">
 </thead>
 <tbody>
 <tr>
-<td>TechnicalUser stays <code>Ready=False</code>, "Unready resources: vault-secret"</td>
+<td>TechnicalUser stays <code>Ready=False</code>, <code>Unready resources: vault-secret</code></td>
 <td>The organisation has no Vault</td>
 <td>Ask your platform team to enable Vault for the organisation</td>
 </tr>

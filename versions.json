@@ -130,13 +130,6 @@
     "aliases": []
   },
   {
-    "version": "docs-release-notes-and-admin-config",
-    "title": "docs-release-notes-and-admin-config",
-    "aliases": [
-      "latest"
-    ]
-  },
-  {
     "version": "docs-prereq-no-preinstalled-eso",
     "title": "docs-prereq-no-preinstalled-eso",
     "aliases": []

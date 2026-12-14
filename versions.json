@@ -122,9 +122,7 @@
   {
     "version": "docs-sa9672-registry-profile-default",
     "title": "docs-sa9672-registry-profile-default",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-sa-9358-admin-sign-in",
@@ -134,7 +132,9 @@
   {
     "version": "docs-release-notes-and-admin-config",
     "title": "docs-release-notes-and-admin-config",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-prereq-no-preinstalled-eso",

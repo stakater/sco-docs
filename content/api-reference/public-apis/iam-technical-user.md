@@ -78,7 +78,7 @@ The client secret does not expire and is not rotated, and `key.expiresIn` has no
 
 The Vault option (`bao.enabled`) must be on for the organisation. Without a Vault the technical user never becomes ready.
 
-Organisation administrators can read `technical-users/<name>` by signing in to the Vault with the `org-admins` role.
+Organisation administrators can read `technical-users/<name>` by signing in to the Vault with the `org-admins` role (method **OIDC**, web UI). Project roles cannot open it. See the [Vault reference](./vault.md#organisation-folder) for signing in from the command line.
 
 ## Examples
 

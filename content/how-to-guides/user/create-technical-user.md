@@ -119,7 +119,7 @@ The platform writes the credential bundle to your organisation's Vault, in the `
 | `identity` | The technical user's identity |
 
 !!! note
-    Organisation administrators can read the `technical-users` folder: sign in to the Vault with the `org-admins` role, as described in [Access Your Organisation's Vault](access-vault.md). The project roles give access to your project folders only, not to this folder. Automation receives the bundle through your organisation's secret store integration, so ask your platform administrator to sync the keys your automation needs.
+    Organisation administrators can read the `technical-users` folder. Open your Vault in a browser, choose method **OIDC**, type `org-admins` in **Role**, and sign in. The project roles give access to your project folders only, not to this folder. `bao login -method=oidc` does not work for `org-admins`; see [Organisation folder](../../api-reference/public-apis/vault.md#organisation-folder) for how to use the CLI with a token copied from the web UI. Automation receives the bundle through your organisation's secret store integration, so ask your platform administrator to sync the keys your automation needs.
 
 !!! tip
     Keep `oidc_client_secret` in the secret store of the automation that uses it. Anyone who can read the secret can act as the technical user.

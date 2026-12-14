@@ -175,6 +175,11 @@
     "aliases": []
   },
   {
+    "version": "docs-footprint-per-org-control-plane",
+    "title": "docs-footprint-per-org-control-plane",
+    "aliases": []
+  },
+  {
     "version": "docs-footprint-headroom-rule",
     "title": "docs-footprint-headroom-rule",
     "aliases": []

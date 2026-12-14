@@ -118,6 +118,35 @@
           },
           "summary": {
             "type": "string"
+          },
+          "variantVersions": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "hosting": {
+                "type": "string",
+                "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
+              },
+              "scobasic": {
+                "type": "string",
+                "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
+              },
+              "dev": {
+                "type": "string",
+                "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
+              }
+            }
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "hosting",
+                "scobasic",
+                "dev"
+              ]
+            }
           }
         }
       }

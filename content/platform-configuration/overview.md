@@ -2,8 +2,8 @@
 
 Tune the platform with typed, validated resources that you commit to your GitOps repository.
 
-!!! note "New in the next release"
-    The platform configuration APIs ship with the [next release](../release-notes/next-release.md), which is not released yet.
+!!! note "New in release 1.3.0"
+    The platform configuration APIs ship with [release 1.3.0](../release-notes/1.3.0.md).
 
 ## What They Are
 

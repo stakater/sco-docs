@@ -48,7 +48,9 @@ A release keeps its file name once it has a version. The draft `next-release.jso
 | `components[]` | list | Components this release adds, changes or removes |
 | `components[].name` | string | Component name, as it appears on the cluster or in the registry |
 | `components[].type` | string | `crossplane-package`, `helm-chart`, `container-image` or `cli` |
-| `components[].version` | string or null | Version in this release |
+| `components[].version` | string or null | Version in this release, on the `scobasic` variant: the base footprint of the platform |
+| `components[].variantVersions` | object | Only where the version differs on a platform variant: the version per variant (`hosting`, `scobasic`, `dev`). A variant not listed has `version` |
+| `components[].variants` | list of string | Only where the component is not part of every variant: the variants that have it. Absent means all |
 | `components[].change` | string | `added`, `changed`, `deprecated` or `removed` |
 | `components[].summary` | string | What changes |
 | `breakingChanges[]` | list | Changes that need action; see [What Counts as Breaking](versioning.md#what-counts-as-breaking) |

@@ -112,7 +112,9 @@
   {
     "version": "docs-screenshots-s07-login",
     "title": "docs-screenshots-s07-login",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-screenshots-s02-s3-bucket",
@@ -177,9 +179,7 @@
   {
     "version": "docs-footprint-per-org-control-plane",
     "title": "docs-footprint-per-org-control-plane",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-footprint-headroom-rule",

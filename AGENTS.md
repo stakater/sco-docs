@@ -137,7 +137,7 @@ SCO compositions are split across two API group namespaces with distinct purpose
 
 ## Source of Truth for YAML Examples
 
-YAML examples in how-to guides are derived from test cases in the compositions repository at `/home/callum/code/stakater/compositions/`. The canonical location for each package's example claims is:
+YAML examples in how-to guides are derived from test cases in the compositions repository at `github.com/stakater-ab/compositions/`. The canonical location for each package's example claims is:
 
 ```
 compositions/<package-name>/<kind>/test/cases/<case-name>/claim.yaml

@@ -6543,7 +6543,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <h3 id="storage">Storage<a class="headerlink" href="#storage" title="Permanent link">#</a></h3>
 <p>SCO creates volumes totalling about 220 GiB, plus 75 GiB for each organisation, so your storage must offer that much. A fresh installation writes about 4 GiB of it (see <a href="#volume-use">Volume use</a>). On thin-provisioned storage, such as Ceph, only the data written takes up disk space.</p>
 <h3 id="control-plane-nodes">Control-plane nodes<a class="headerlink" href="#control-plane-nodes" title="Permanent link">#</a></h3>
-<p>SCO also adds load to the cluster's API server, which runs on the control-plane nodes, not on the workers where SCO's pods run. Installing SCO raised the memory of each API server instance from about 1.5 GB to about 9 GB, and it stayed there.</p>
+<p>SCO also adds load to the cluster's API server, which runs on the control-plane nodes, not on the workers where the SCO pods run. Installing SCO raised the memory of each API server instance from about 1.5 GB to about 9 GB, and it stayed there.</p>
 <p>Red Hat's minimum control-plane node of 4 vCPU and 16 GB leaves too little room for that next to etcd and the other control-plane services. Give each control-plane node at least 8 vCPU and 32 GB.</p>
 <p>On a compact three-node cluster, where the control-plane nodes also run SCO, add this to the figures in the summary.</p>
 <h2 id="what-each-part-uses">What each part uses<a class="headerlink" href="#what-each-part-uses" title="Permanent link">#</a></h2>

@@ -177,7 +177,9 @@
   {
     "version": "docs-footprint-per-org-control-plane",
     "title": "docs-footprint-per-org-control-plane",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-footprint-headroom-rule",
@@ -197,9 +199,7 @@
   {
     "version": "docs-argocd-technical-user",
     "title": "docs-argocd-technical-user",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "architecture",

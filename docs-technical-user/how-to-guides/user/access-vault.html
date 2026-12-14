@@ -3397,6 +3397,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
+  <a href="#organisation-folder-administrators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organisation Folder (Administrators)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6694,6 +6705,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
+  <a href="#organisation-folder-administrators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organisation Folder (Administrators)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6801,6 +6823,14 @@ bao<span class="w"> </span>login<span class="w"> </span>-method<span class="o">=
 </tr>
 </tbody>
 </table>
+<h2 id="organisation-folder-administrators">Organisation Folder (Administrators)<a class="headerlink" href="#organisation-folder-administrators" title="Permanent link">#</a></h2>
+<p>The folder <code>stakater/org/</code> holds what belongs to the whole organisation, such as the credentials of your company identity provider, and the <code>technical-users</code> folder holds the credential bundles of <a href="create-technical-user.html">Technical Users</a>. Only organisation administrators can open them. Project roles cannot.</p>
+<p>To sign in, follow Step 2 with the role <code>org-admins</code> in <strong>Role</strong>, in the web UI.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>bao login -method=oidc</code> does not work for the <code>org-admins</code> role. To use the CLI, copy the token from the web UI (<strong>user menu &gt; Copy token</strong>), run <code>export BAO_ADDR=&lt;address&gt;</code>, run <code>bao login</code>, and paste the token when it asks. Do not put the token on the command line, where your shell history would keep it.</p>
+</div>
+<p>See <a href="../../api-reference/public-apis/vault.html#organisation-folder">Organisation folder</a> in the reference for what each path holds.</p>
 <h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>
 <ul>
 <li><a href="../../api-reference/public-apis/vault.html">Vault reference</a> - Roles, project folders and the organisation folder</li>

@@ -29,7 +29,7 @@ All parameters are nested under `spec.parameters`.
 | `storageSize` | `string` | `medium` | Root disk size. Allowed: `small` (10 Gi), `medium` (30 Gi), `large` (50 Gi), `xlarge` (100 Gi) |
 | `connection` | `string` | `private` | Network access type. `private` = no external address (reach it over the Mesh with `meshRoute`); `public` = LoadBalancer Service created |
 | `meshRoute.enabled` | `boolean` | `false` | Advertise the VM on your organisation's Mesh, so enrolled devices can reach it on SSH (`22`), RDP (`3389`) and ICMP |
-| `ports.mesh[].port` | `integer` | — | Extra TCP port that enrolled devices may reach over the Mesh, for example a database (1–65535, up to 16). Needs `meshRoute.enabled: true`. The SSH port is always available and need not be listed |
+| `ports.mesh[].port` | `integer` | — | Extra TCP port that enrolled devices may reach over the Mesh, for example a database (1–65535, up to 16). Needs `meshRoute.enabled: true`. The SSH port is always available and need not be listed. The platform also creates a Mesh group `<organisation>-<project>-<name>-ports` for the virtual machine, which a [MeshPolicy](./mesh-policy.md) can name as a destination to allow one source group onto this virtual machine only. See [Connect a Machine Outside the Mesh to a Virtual Machine](../../how-to-guides/user/connect-machine-to-virtual-machine.md) |
 | `sshPublicKey.data` | `string` | — | Base64-encoded (or raw) SSH public key for VM access |
 | `cloudInit.userData` | `string` | — | Cloud-init `userData` script injected on first boot |
 | `peers` | `array` | — | Workloads in this project allowed to reach the VM, each on its own ports. Needs a project with `network.mode: native`. See [Peers](#peers) |
@@ -63,6 +63,7 @@ Each peer reports its state in `status.peering.peers`:
 | `status.vm.created` | `boolean` | Whether the VM has been created in the cluster |
 | `status.vm.cpuCores` | `integer` | Number of CPU cores |
 | `status.vm.memory` | `string` | Memory size (e.g., `4Gi`) |
+| `status.vm.internalIP` | `string` | Address of the virtual machine inside the platform, the one Mesh peers use to reach it. Shown once it is assigned |
 | `status.vm.serviceIP` | `string` | LoadBalancer IP address (if `connection: public`) |
 | `status.vm.serviceHostname` | `string` | LoadBalancer hostname (if `connection: public`) |
 | `status.vm.servicePort` | `integer` | SSH port the LoadBalancer listens on (if `connection: public`) |

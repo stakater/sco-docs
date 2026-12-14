@@ -22,6 +22,7 @@ User-facing APIs designed for cloud users — developers, team leads, and organi
 | [Vault](public-apis/vault.md) | `secrets.cloud.stakater.com/v1` | `Vault` | The organisation's Vault, provided by the platform. Read-only: sign in with OIDC to read service credentials |
 | [Mesh](public-apis/mesh.md) | `network.cloud.stakater.com/v1` | `Mesh` | Per-tenant private mesh network (management + signal + dashboard) |
 | [MeshRouter](public-apis/mesh-router.md) | `mesh.cloud.stakater.com/v1` | `MeshRouter` | Router that advertises in-cluster CIDRs to peers on a Mesh |
+| [MachineAccess](public-apis/machine-access.md) | `mesh.cloud.stakater.com/v1` | `MachineAccess` | Setup key and machine group for servers that join a Mesh without a browser sign-in |
 | [MeshPolicy](public-apis/mesh-policy.md) | `mesh.cloud.stakater.com/v1` | `MeshPolicy` | Access rule allowing traffic between groups on a Mesh |
 
 ### Private APIs (`infrastructure.stakater.com`)

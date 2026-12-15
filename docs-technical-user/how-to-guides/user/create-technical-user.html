@@ -4903,6 +4903,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../../service-provider-guide/organizations/technical-users.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serving the Technical User API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../service-provider-guide/projects/project-architecture.html" class="md-nav__link">
         
   
@@ -6963,7 +6991,6 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <li>Access to your organisation's project</li>
 <li>The <code>technicaluser.iam.cloud.stakater.com</code> API available</li>
 <li><code>kubectl</code> configured with your organisation project kubeconfig</li>
-<li>A Vault for your organisation. The platform writes the credentials there, so the Vault option (<code>bao.enabled</code>, on by default) must be on in the organisation's settings. Without a Vault the technical user never becomes ready. If your organisation has none, ask your organisation administrator to enable it</li>
 <li>For a project-scoped technical user: the <a href="create-project.html">project</a> already exists</li>
 </ul>
 <h2 id="what-gets-created">What Gets Created<a class="headerlink" href="#what-gets-created" title="Permanent link">#</a></h2>
@@ -7119,6 +7146,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </tr>
 </tbody>
 </table>
+<p>If <code>ready</code> stays <code>false</code>, ask your platform administrator to check the technical user's status conditions.</p>
 <h2 id="step-4-find-the-credentials">Step 4: Find the Credentials<a class="headerlink" href="#step-4-find-the-credentials" title="Permanent link">#</a></h2>
 <p>The platform writes the credential bundle to your organisation's Vault, in the <code>stakater</code> secrets engine, at <code>technical-users/&lt;name&gt;</code>. This is the <code>vaultPath</code> from the previous step. The bundle holds these keys:</p>
 <table>

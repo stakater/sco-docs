@@ -157,14 +157,17 @@ oc whoami
 
 SCO installs and manages its own operators, so none of them may already be on the cluster when you run `ksp up`:
 
+- Crossplane
 - cert-manager, including Red Hat's cert-manager Operator
 - External Secrets, including the External Secrets Operator for Red Hat OpenShift
 - Red Hat build of Keycloak
 - CloudNativePG
 - OpenShift Logging and the Cluster Observability Operator
-- OpenShift Service Mesh
+- Vertical Pod Autoscaler
+- kcp operator and etcd-druid
+- STUNner
 - OpenShift API for Data Protection (OADP)
-- Multi Tenant Operator, cert-utils, and the patch, group sync, RBAC permissions and volume expander operators
+- Multi Tenant Operator, Template Operator, cert-utils, and the patch, group sync, RBAC permissions and volume expander operators
 
 The exception is OpenShift GitOps: `ksp up --brownfield` detects an existing installation and uses it.
 

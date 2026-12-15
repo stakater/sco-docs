@@ -25,18 +25,14 @@ Your own project kubeconfig is not suitable either: it logs in as you, through a
 
 ## 1. Choose an Access Level
 
-| `access` | What it can do in the project | Enough for ArgoCD? |
-| --- | --- | --- |
-| `read` | View all project resources, **including Secrets** | No: it can't create or delete claims |
-| `deploy` | Create, change and delete project service claims (for example virtual machines), and read Secrets | **Yes. Use this one.** |
-| `admin` | `deploy`, plus ConfigMaps | Only if your apps also manage ConfigMaps |
+Use `access: deploy`. It can create, change and delete the project's services, which is what ArgoCD needs. `read` can't create claims, and `admin` is only needed if your apps also manage `ConfigMap` objects.
 
 !!! warning
     Every level, including `read`, can read all Secrets in the project.
 
 ## 2. Create the TechnicalUser
 
-With `kubectl` configured with your organisation kubeconfig, apply:
+Save this as `technicaluser.yaml`, with your own project name:
 
 ```yaml
 apiVersion: iam.cloud.stakater.com/v1
@@ -52,36 +48,33 @@ spec:
       project: frontend
 ```
 
+Apply it with your organisation kubeconfig, then read its status:
+
 ```bash
 kubectl apply -f technicaluser.yaml
 kubectl get technicaluser argocd-frontend -o jsonpath='{.status}'
 ```
 
-After about a minute the status shows:
+Continue when the status shows `"ready":true`. Its `vaultPath` is where the credentials are: `stakater/technical-users/argocd-frontend`.
 
-- `vaultPath`: `stakater/technical-users/argocd-frontend`, where the credentials are stored;
-- `clientId`: `tu-argocd-frontend`, its client in your organisation's IdP;
-- `identity`: `tu-argocd-frontend@<org>.technicaluser.stakater`, the user name that role-based access and audit logs show.
+<!-- TODO: once #141 is merged, link to how-to-guides/user/create-technical-user.md here for all parameters, access levels and status fields. -->
 
 ## 3. Get the Credentials
 
-Read the credential bundle from your organisation's Vault at the `vaultPath` above. It holds:
+As an organisation administrator:
 
-| Key | Use |
-| --- | --- |
-| `kubeconfig` | A kubeconfig for the project, with the server URL, the CA and a login command |
-| `oidc_client_id` | The client ID |
-| `oidc_client_secret` | The client secret. **Treat it like a password.** |
-| `oidc_token_url` | The token endpoint |
-| `identity` | The identity shown above |
+1. Open your organisation's Vault in a browser. Choose method **OIDC**, type `org-admins` in **Role**, and sign in.
+1. Open the `stakater` secrets engine, then `technical-users/argocd-frontend`.
+1. Save the value of `kubeconfig` to a file named `argocd-frontend.kubeconfig`.
+1. Copy the value of `oidc_client_secret`. **Treat it like a password.**
 
-<!-- TODO: exact command / console path for reading the bundle from Vault, and who can read it. -->
+To use the command line instead, see [Organisation folder](../../api-reference/public-apis/vault.md#organisation-folder) for how to sign in.
 
-Check it works from your machine. The kubeconfig fetches a new token on every call, so it needs `sh`, `curl` and `jq`, and the client secret in `TU_CLIENT_SECRET`:
+Check that the credentials work. Your machine needs `curl` and `jq`:
 
 ```bash
 export KUBECONFIG=./argocd-frontend.kubeconfig
-export TU_CLIENT_SECRET='<oidc_client_secret>'
+read -rs TU_CLIENT_SECRET && export TU_CLIENT_SECRET    # paste oidc_client_secret, then press Enter
 kubectl auth whoami
 # oidc:tu-argocd-frontend@<org>.technicaluser.stakater
 kubectl auth can-i create virtualmachines.compute.cloud.stakater.com

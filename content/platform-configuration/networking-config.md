@@ -4,8 +4,8 @@ Turn on network isolation and egress rules for platform namespaces, and verify o
 
 Sam, a platform administrator, has to show that platform components accept traffic only from where they need it. She turns on isolation for one component first, checks that it still works, and then widens it.
 
-!!! note "New in the next release"
-    `NetworkingConfig` ships with the [next release](../release-notes/next-release.md), which is not released yet.
+!!! note "New in release 1.3.0"
+    `NetworkingConfig` ships with [release 1.3.0](../release-notes/1.3.0.md).
 
 ## API Details
 
@@ -84,7 +84,7 @@ Egress rules apply to traffic that leaves the cluster. They do not restrict traf
 
 ## Prerequisites
 
-- The platform at the [next release](../release-notes/next-release.md) or later
+- The platform at [release 1.3.0](../release-notes/1.3.0.md) or later
 - `kubectl` access to the cluster that runs the platform, as cluster administrator or with `platform-config-networking-admin`
 - Your platform's GitOps repository, where you commit the object
 

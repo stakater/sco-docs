@@ -2,6 +2,11 @@
 
 Install Stakater Cloud Orchestrator on OpenShift using the `ksp up` command.
 
+!!! important "Installing on your own cluster? Follow the `scobasic` guide"
+    A customer install uses the **`scobasic`** variant: start from [`scobasic` Installation](scobasic.md). It has its own claim files and links back here for the registry credentials (Step 3) and for troubleshooting.
+
+The claim files in Step 2 are for the **`hosting`** variant, which Stakater installs on Stakater-managed hubs. The distribution registry does not carry `hosting`, so those claims cannot be installed with your registry credentials. From `ksp` v3.0.0, `ksp up` stops before it changes anything when it sees that combination.
+
 ## Prerequisites
 
 Ensure you have completed the [prerequisites](prerequisites.md) checklist before starting.
@@ -20,7 +25,9 @@ oc get nodes
 
 ## Step 2: Prepare Claim Files
 
-This guide targets **`variant: hosting`** — the full greenfield deployment that installs the entire platform foundation plus the SCO layer on a base OpenShift cluster. You author two claim files and adjust every `<...>` placeholder for your environment.
+This step shows the claim files for **`variant: hosting`** — the full greenfield deployment that installs the entire platform foundation plus the SCO layer on a base OpenShift cluster. Stakater uses it on Stakater-managed hubs. For your own cluster, take the claim files from [`scobasic` Installation](scobasic.md#preparing-the-claim-files) instead and continue with Step 3.
+
+For `hosting` there are two claim files, and every `<...>` placeholder is adjusted for the environment.
 
 ### KubeStackConfig Claim (`kubestack-config-claim.yaml`)
 
@@ -174,7 +181,7 @@ registry:
 
 With `ksp` v3.0.0 or later the distribution registry is also the default: a file without the line is installed from it, and `ksp up` prints the registry profile it uses before it asks you to confirm the cluster. With earlier versions the line is required. Without it the installer assumes Stakater's internal environment and every pull will be denied.
 
-From v3.0.0, `ksp up` also checks your files against the distribution registry before it changes anything on the cluster. It stops when the claim's `variant` is one the registry does not carry, or when a registry address in your files points somewhere else. The error names what to change.
+From v3.0.0, `ksp up` also checks your files against the distribution registry before it changes anything on the cluster. It stops when the claim's `variant` is one the registry does not carry (it carries `scobasic`), or when a registry address in your files points somewhere else. The error names what to change.
 
 `ksp up` uses this file to log in to the registry and to create the in-cluster pull secrets the platform needs. It is **not** referenced from the claim files — it is passed on the command line via `--registry-secret` (Step 4).
 

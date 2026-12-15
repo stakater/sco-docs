@@ -112,7 +112,9 @@
   {
     "version": "docs-sa10326-customer-install-is-scobasic",
     "title": "docs-sa10326-customer-install-is-scobasic",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-sa-9358-admin-sign-in",
@@ -167,9 +169,7 @@
   {
     "version": "docs-footprint-per-org-control-plane",
     "title": "docs-footprint-per-org-control-plane",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-footprint-headroom-rule",

@@ -107,9 +107,7 @@
   {
     "version": "docs-technical-user",
     "title": "docs-technical-user",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-screenshots-s07-login",
@@ -124,7 +122,9 @@
   {
     "version": "docs-sa9672-registry-profile-default",
     "title": "docs-sa9672-registry-profile-default",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-sa-9358-admin-sign-in",

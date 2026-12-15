@@ -13,39 +13,42 @@ Provisions an S3-compatible object storage bucket.
 
 ## Spec Parameters
 
-`spec.parameters` is currently empty — sizing and backend configuration are handled by the platform. The claim itself carries no user-tunable fields.
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `access` | `string` | `private` | `private`: reachable only over your organisation's [Mesh](./mesh.md), by members of groups in the `Organization`'s `access` list with role `storage-user`, `admin` or `cluster-admin`. `public`: reachable from the internet. Cannot be changed after the bucket is created. |
 
 ## Status Fields
 
-`status.bucket` carries non-sensitive bucket metadata plus a pointer to the credentials. Access credentials are **not** placed here — they are stored in your organisation's Vault (see [Credentials](#credentials)).
+`status.bucket` carries non-sensitive bucket metadata plus where to find the access keys. The keys themselves are **not** placed here; they are stored in your organisation's Vault (see [Credentials](#credentials)).
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `status.bucket.name` | `string` | Provisioned bucket name |
 | `status.bucket.endpoint` | `string` | S3 endpoint hostname to target with an S3 client |
-| `status.bucket.credentialsRef.vault` | `string` | URL of the Vault holding the credentials, reachable over your organisation's [Mesh](./mesh.md) |
-| `status.bucket.credentialsRef.mount` | `string` | Secret engine the credentials are under (`services`) |
-| `status.bucket.credentialsRef.path` | `string` | Path of the credentials within the mount (`<project>/s3bucket/<claim-name>`) |
+| `status.bucket.access` | `string` | `private` or `public` |
+| `status.bucket.credentials.delivered` | `boolean` | `true` once the keys are stored in your organisation's Vault |
+| `status.bucket.credentials.secretStore` | `string` | Your organisation's Vault secret store holding them |
+| `status.bucket.credentials.secretPath` | `string` | Vault path of the keys, `stakater/projects/<organisation>-<project>/buckets/<claim-name>` |
+| `status.bucket.credentials.message` | `string` | Delivery state; says why when `delivered` is `false` |
 
 ## Credentials
 
-When the bucket is ready, the platform writes the credentials into your organisation's [Vault](./vault.md) at the location given by `status.bucket.credentialsRef`. Read them in the Vault web UI, or with the CLI from a device enrolled on your organisation's Mesh:
+When the bucket is ready, the platform writes its access keys into your organisation's [Vault](./vault.md), in your project's folder, at `status.bucket.credentials.secretPath`. Sign in with OIDC and one of your project's roles (see [Project access](./vault.md#project-access)), from a device enrolled on your organisation's Mesh. The Mesh routes the Vault only to members of groups in the `Organization`'s `access` list with role `secrets-user`, `admin` or `cluster-admin`; see [Reaching kcp over the Mesh](../../cloud-user-guide/authentication/organisation-identity.md#reaching-kcp-over-the-mesh) for how the `access` list works:
 
 ```bash
-export BAO_ADDR=$(kubectl get s3bucket my-bucket -o jsonpath='{.status.bucket.credentialsRef.vault}')
-bao login -method=oidc
-bao kv get -mount=services $(kubectl get s3bucket my-bucket -o jsonpath='{.status.bucket.credentialsRef.path}')
+export BAO_ADDR=$(kubectl get project my-project -o jsonpath='{.status.openbao.address}')
+bao login -method=oidc role=acme-my-project-rw
+bao kv get -mount=stakater projects/acme-my-project/buckets/my-bucket
 ```
 
-The keys match the AWS SDK / CLI convention:
+The entry holds two keys, named after the AWS SDK and CLI environment variables:
 
 | Key | Description |
 |-----|-------------|
 | `AWS_ACCESS_KEY_ID` | Access key for the bucket |
 | `AWS_SECRET_ACCESS_KEY` | Secret key for the bucket |
-| `BUCKET_NAME` | Same value as `status.bucket.name`, provided for convenience |
-| `BUCKET_HOST` | Same value as `status.bucket.endpoint` |
-| `BUCKET_PORT` | S3 endpoint port |
+
+The bucket name and endpoint are not in the entry; take them from `status.bucket.name` and `status.bucket.endpoint`.
 
 ## Examples
 
@@ -57,17 +60,21 @@ kind: S3Bucket
 metadata:
   name: my-bucket
 spec:
-  parameters: {}
+  parameters:
+    access: private
 ```
 
 ### Consuming the credentials from a workload
 
-Fetch the credentials from the Vault and create a Secret next to your workload, then mount it as environment variables:
+Fetch the keys from the Vault and the name and endpoint from the bucket's status, create a Secret next to your workload, then mount it as environment variables:
 
 ```bash
-bao kv get -mount=services -format=json <project>/s3bucket/my-bucket \
+bao kv get -mount=stakater -format=json projects/acme-my-project/buckets/my-bucket \
   | jq -r '.data.data' > creds.json
-kubectl create secret generic my-bucket --from-env-file=<(jq -r 'to_entries[] | "\(.key)=\(.value)"' creds.json)
+kubectl create secret generic my-bucket \
+  --from-env-file=<(jq -r 'to_entries[] | "\(.key)=\(.value)"' creds.json) \
+  --from-literal=BUCKET_NAME=$(kubectl get s3bucket my-bucket -o jsonpath='{.status.bucket.name}') \
+  --from-literal=BUCKET_HOST=$(kubectl get s3bucket my-bucket -o jsonpath='{.status.bucket.endpoint}')
 rm creds.json
 ```
 

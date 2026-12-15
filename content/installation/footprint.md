@@ -105,7 +105,7 @@ How much of each volume a fresh installation has written, a few hours after inst
 
 ## Each extra organisation
 
-Measured with three organisations, each with two projects, three users and one group, while a user was added and removed every five minutes:
+Measured with three organisations, each with two projects, three users and one group, while a user was added every ten minutes and removed five minutes later:
 
 | Each organisation adds | CPU (vCPU) | Memory (GB) |
 |---|---|---|

@@ -122,9 +122,7 @@
   {
     "version": "docs-prereq-no-preinstalled-eso",
     "title": "docs-prereq-no-preinstalled-eso",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-postgres-storage-sizes",
@@ -139,7 +137,9 @@
   {
     "version": "docs-platform-backups",
     "title": "docs-platform-backups",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-org-access-platform-api-over-mesh",

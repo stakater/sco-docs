@@ -165,7 +165,7 @@ SCO installs and manages its own operators, so none of them may already be on th
 - OpenShift Logging and the Cluster Observability Operator
 - Vertical Pod Autoscaler
 - kcp operator and etcd-druid
-- STUNner
+- `stunner`, the mesh TURN gateway
 - OpenShift API for Data Protection (OADP)
 - Multi Tenant Operator, Template Operator, cert-utils, and the patch, group sync, RBAC permissions and volume expander operators
 

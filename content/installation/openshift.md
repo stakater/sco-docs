@@ -166,12 +166,15 @@ registry:
   profile: distribution
 ```
 
-!!! important "profile: distribution is required for customer installs"
+!!! important "Keep the profile: distribution line"
     Your credentials open Stakater's **customer distribution registry**, which
     carries the released versions of every platform component. The
     `profile: distribution` line points the whole installation — charts,
-    packages, and images — at that registry. Without it the installer
-    assumes Stakater's internal environment and every pull will be denied.
+    packages, and images — at that registry. It works with every `ksp` version.
+
+With `ksp` v3.0.0 or later the distribution registry is also the default: a file without the line is installed from it, and `ksp up` prints the registry profile it uses before it asks you to confirm the cluster. With earlier versions the line is required. Without it the installer assumes Stakater's internal environment and every pull will be denied.
+
+From v3.0.0, `ksp up` also checks your files against the distribution registry before it changes anything on the cluster. It stops when the claim's `variant` is one the registry does not carry, or when a registry address in your files points somewhere else. The error names what to change.
 
 `ksp up` uses this file to log in to the registry and to create the in-cluster pull secrets the platform needs. It is **not** referenced from the claim files — it is passed on the command line via `--registry-secret` (Step 4).
 

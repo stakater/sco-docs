@@ -166,7 +166,7 @@ SCO installs and manages its own operators, so none of them may already be on th
 - Vertical Pod Autoscaler
 - kcp operator and etcd-druid
 - `stunner`, the mesh TURN gateway
-- OpenShift API for Data Protection (OADP)
+- OpenShift API for Data Protection (OADP), which includes Velero
 - Multi Tenant Operator, Template Operator, cert-utils, and the patch, group sync, RBAC permissions and volume expander operators
 
 The exception is OpenShift GitOps: `ksp up --brownfield` detects an existing installation and uses it.

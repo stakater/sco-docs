@@ -35,7 +35,16 @@ SCO creates volumes totalling about 220 GiB, plus 75 GiB for each organisation, 
 
 SCO also adds load to the cluster's API server, which runs on the control-plane nodes, not on the workers where the SCO pods run. Installing SCO raised the memory of each API server instance from about 1.5 GB to about 9 GB, and it stayed there.
 
-Red Hat's minimum control-plane node of 4 vCPU and 16 GB leaves too little room for that next to etcd and the other control-plane services. Give each control-plane node at least 8 vCPU and 32 GB.
+Red Hat's minimum control-plane node of 4 vCPU and 16 GB leaves too little room for that next to etcd and the other control-plane services. Size each of the three control-plane nodes like this:
+
+| | CPU (vCPU) | Memory (GB) |
+|---|---|---|
+| **Minimum** | 8 | 32 |
+| **Recommended** | 8 | 48 |
+
+With 32 GB the control plane runs, but with little memory to spare. If one control-plane node fails or restarts, the other two take over its work and need free memory for it. The recommended size leaves room for that.
+
+etcd also needs fast storage. Slow or stalled disk writes on the control-plane nodes make the API slow or briefly unavailable, whatever their CPU and memory. Use low-latency SSD or NVMe storage for them.
 
 On a compact three-node cluster, where the control-plane nodes also run SCO, add this to the figures in the summary.
 

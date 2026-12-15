@@ -7311,13 +7311,14 @@ oc<span class="w"> </span>get<span class="w"> </span>nodes
 <span class="w">  </span><span class="nt">profile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">distribution</span>
 </code></pre></div>
 <div class="admonition important">
-<p class="admonition-title">profile: distribution is required for customer installs</p>
+<p class="admonition-title">Keep the profile: distribution line</p>
 <p>Your credentials open Stakater's <strong>customer distribution registry</strong>, which
 carries the released versions of every platform component. The
 <code>profile: distribution</code> line points the whole installation — charts,
-packages, and images — at that registry. Without it the installer
-assumes Stakater's internal environment and every pull will be denied.</p>
+packages, and images — at that registry. It works with every <code>ksp</code> version.</p>
 </div>
+<p>With <code>ksp</code> v3.0.0 or later the distribution registry is also the default: a file without the line is installed from it, and <code>ksp up</code> prints the registry profile it uses before it asks you to confirm the cluster. With earlier versions the line is required. Without it the installer assumes Stakater's internal environment and every pull will be denied.</p>
+<p>From v3.0.0, <code>ksp up</code> also checks your files against the distribution registry before it changes anything on the cluster. It stops when the claim's <code>variant</code> is one the registry does not carry, or when a registry address in your files points somewhere else. The error names what to change.</p>
 <p><code>ksp up</code> uses this file to log in to the registry and to create the in-cluster pull secrets the platform needs. It is <strong>not</strong> referenced from the claim files — it is passed on the command line via <code>--registry-secret</code> (Step 4).</p>
 <div class="admonition warning">
 <p class="admonition-title"><code>gitopsChartsUrl</code> is the registry, not the chart path</p>

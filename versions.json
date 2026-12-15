@@ -107,7 +107,9 @@
   {
     "version": "docs-technical-user",
     "title": "docs-technical-user",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-sa-9358-admin-sign-in",
@@ -182,9 +184,7 @@
   {
     "version": "docs-argocd-technical-user",
     "title": "docs-argocd-technical-user",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "architecture",

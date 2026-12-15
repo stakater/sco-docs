@@ -1,0 +1,1114 @@
+{
+  "schemaVersion": 1,
+  "id": "1.3.0",
+  "version": "1.3.0",
+  "status": "released",
+  "date": "2026-11-30",
+  "notes": "1.3.0.html",
+  "upgradePaths": [
+    {
+      "from": null,
+      "supported": true,
+      "notes": "From the previous platform release: kubestack-config 0.7.23 and kubestack-plus 0.0.71. Do the actions in breakingChanges[].before first."
+    }
+  ],
+  "components": [
+    {
+      "name": "kubestack-config",
+      "type": "crossplane-package",
+      "version": "0.8.28",
+      "change": "changed",
+      "summary": "Release defaults for every component in this release. Adds the parameters audit, kcpBackup, externalSecrets, supportIntegration and branding.exposure, branding.adminAllowedCIDRs, branding.legacyIssuer."
+    },
+    {
+      "name": "kubestack-plus",
+      "type": "crossplane-package",
+      "version": "0.1.2",
+      "change": "changed",
+      "summary": "Installs sco-package-platform-config. Adds the optional gitopsProject parameter."
+    },
+    {
+      "name": "networking-config",
+      "type": "crossplane-package",
+      "version": "0.0.1",
+      "change": "added",
+      "summary": "NetworkingConfig API (config.platform.stakater.com/v1alpha1)."
+    },
+    {
+      "name": "sco-package-platform-config",
+      "type": "helm-chart",
+      "version": "0.0.1",
+      "change": "added",
+      "summary": "Installs the platform configuration APIs, their ClusterRoles and the singleton name policy."
+    },
+    {
+      "name": "network-policy-base",
+      "type": "helm-chart",
+      "version": "0.0.1",
+      "change": "added",
+      "summary": "Library chart for network isolation and egress rules of platform namespaces."
+    },
+    {
+      "name": "forecastle",
+      "type": "helm-chart",
+      "version": "1.0.33",
+      "change": "changed",
+      "summary": "Supports network isolation and egress rules; off by default.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "audit-vector",
+      "type": "helm-chart",
+      "version": "0.0.1",
+      "change": "added",
+      "summary": "SCO audit logs. Installed only when audit.enabled is true."
+    },
+    {
+      "name": "sco-audit-platform",
+      "type": "helm-chart",
+      "version": "0.0.1",
+      "change": "added",
+      "summary": "SCO audit logs. Installed only when audit.enabled is true."
+    },
+    {
+      "name": "support-translation",
+      "type": "helm-chart",
+      "version": "0.0.3",
+      "change": "added",
+      "summary": "Used only when supportIntegration is enabled.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "kcp-operator-config",
+      "type": "helm-chart",
+      "version": "0.2.0",
+      "change": "changed",
+      "summary": "Control plane datastore backup target; audit webhook when audit.enabled is true."
+    },
+    {
+      "name": "project",
+      "type": "crossplane-package",
+      "version": "0.6.4",
+      "change": "changed",
+      "summary": "Project API validates access[].users and access[].groups."
+    },
+    {
+      "name": "crossplane-package-kcp",
+      "type": "helm-chart",
+      "version": "0.1.20",
+      "change": "changed",
+      "summary": "Project catalogue on: console select lists for Project access[].role and network.mode. Adds the KcpWorkspaceGrant API. Installs organization 0.3.2."
+    },
+    {
+      "name": "sco-package-iam",
+      "type": "helm-chart",
+      "version": "0.0.18",
+      "change": "changed",
+      "summary": "Installs iam-user 0.1.8, iam-group 0.0.18 and organization-administrator 0.0.1."
+    },
+    {
+      "name": "iam-user",
+      "type": "crossplane-package",
+      "version": "0.1.8",
+      "change": "changed",
+      "summary": "User status.user.initialPassword marked as a secret for the console."
+    },
+    {
+      "name": "iam-group",
+      "type": "crossplane-package",
+      "version": "0.0.18",
+      "change": "changed",
+      "summary": "Group attributes hidden in the console; members described as usernames."
+    },
+    {
+      "name": "organization-administrator",
+      "type": "crossplane-package",
+      "version": "0.0.1",
+      "change": "added",
+      "summary": "OrganizationAdministrator API (iam.cloud.stakater.com), available to organisations."
+    },
+    {
+      "name": "organization",
+      "type": "crossplane-package",
+      "version": "0.3.2",
+      "change": "changed",
+      "summary": "Organization status.admin.passwordBase64 marked as a secret for the console. Per-organisation components are pulled from the cluster's registries. Organisation users get read-only access to the platform Mesh and Vault."
+    },
+    {
+      "name": "org-onboarding",
+      "type": "crossplane-package",
+      "version": "0.2.2",
+      "change": "changed",
+      "summary": "OrgOnboarding status.admin.passwordBase64 marked as a secret for the console."
+    },
+    {
+      "name": "openbao",
+      "type": "helm-chart",
+      "version": "0.0.75",
+      "change": "changed",
+      "summary": "Platform Vault. Deleting a seed ExternalSecret no longer deletes the Secret it reads. With externalSecrets.operator redhat the version is 0.0.77.",
+      "variants": [
+        "scobasic",
+        "hosting"
+      ]
+    },
+    {
+      "name": "sco-package-secrets",
+      "type": "helm-chart",
+      "version": "0.0.18",
+      "change": "changed",
+      "summary": "Installs openbao package 0.5.9."
+    },
+    {
+      "name": "openbao",
+      "type": "crossplane-package",
+      "version": "0.5.9",
+      "change": "changed",
+      "summary": "Organisation Vault. Installs the organisation Vault chart 0.0.74: setup job no longer fails on upgrade when OIDC is already configured; setup image pulled from the cluster's registries."
+    },
+    {
+      "name": "cloud-orchestrator-portal",
+      "type": "helm-chart",
+      "version": "0.0.45",
+      "change": "changed",
+      "summary": "Ships console 0.70.0."
+    },
+    {
+      "name": "console",
+      "type": "container-image",
+      "version": "0.70.0",
+      "change": "changed",
+      "summary": "Masked secret values with reveal and copy; select lists limited to the values the platform offers; month-end spend projection; Tech Preview badges."
+    },
+    {
+      "name": "tenant-operator",
+      "type": "container-image",
+      "version": "1.11.1",
+      "change": "changed",
+      "summary": "Multi Tenant Operator, upgraded from 1.10.2. Namespace webhook v2 on: only namespaces with a tenant label are managed."
+    },
+    {
+      "name": "multi-tenant-operator",
+      "type": "helm-chart",
+      "version": "1.0.28",
+      "change": "changed",
+      "summary": "Installs Multi Tenant Operator 1.11.1."
+    },
+    {
+      "name": "multi-tenant-operator-config",
+      "type": "helm-chart",
+      "version": "1.0.30",
+      "change": "changed",
+      "summary": "No longer creates the default team Tenants alpha and constellation. Database volume defaults to 30Gi. Version 1.0.31, on the hosting variant, adds the PrometheusRule finops-critical-alerts.",
+      "variantVersions": {
+        "hosting": "1.0.31"
+      }
+    },
+    {
+      "name": "openshift-gitops-operator",
+      "type": "container-image",
+      "version": "1.22.0",
+      "change": "changed",
+      "summary": "OpenShift GitOps operator, upgraded from 1.21.4."
+    },
+    {
+      "name": "openshift-hosted-cluster",
+      "type": "crossplane-package",
+      "version": "0.0.66",
+      "change": "changed",
+      "summary": "Size small removed. Clearer status while a cluster starts."
+    },
+    {
+      "name": "openshift-hosted-cluster-public",
+      "type": "crossplane-package",
+      "version": "0.0.55",
+      "change": "changed",
+      "summary": "Size small removed. Clearer status while a cluster starts."
+    },
+    {
+      "name": "openshift-nodepool-public",
+      "type": "crossplane-package",
+      "version": "0.0.15",
+      "change": "changed",
+      "summary": "Size small removed."
+    },
+    {
+      "name": "mesh-platform",
+      "type": "helm-chart",
+      "version": "0.1.1",
+      "change": "changed",
+      "summary": "Works with both External Secrets Operators. Not installed on the scobasic variant unless meshPlatform is enabled.",
+      "variants": [
+        "hosting",
+        "dev"
+      ]
+    },
+    {
+      "name": "sco-package-database",
+      "type": "helm-chart",
+      "version": "0.0.12",
+      "change": "changed",
+      "summary": "Installs postgres-database 0.0.21. Adds the Postgres compute sizes o1.small, o1.medium and o1.large."
+    },
+    {
+      "name": "sco-package-vm",
+      "type": "helm-chart",
+      "version": "0.0.34",
+      "change": "changed",
+      "summary": "Works with both External Secrets Operators."
+    },
+    {
+      "name": "sco-package-storage",
+      "type": "helm-chart",
+      "version": "0.0.9",
+      "change": "changed",
+      "summary": "Works with both External Secrets Operators."
+    },
+    {
+      "name": "cert-manager-config",
+      "type": "helm-chart",
+      "version": "2.0.8",
+      "change": "changed",
+      "summary": "Version 2.0.6 to 2.0.8. No action required."
+    },
+    {
+      "name": "crossplane-environment-config",
+      "type": "helm-chart",
+      "version": "0.2.2",
+      "change": "changed",
+      "summary": "Version 0.1.1 to 0.2.2. No action required."
+    },
+    {
+      "name": "crossplane-family-providers",
+      "type": "helm-chart",
+      "version": "1.1.0",
+      "change": "changed",
+      "summary": "Version 1.0.31 to 1.1.0. No action required.",
+      "variants": [
+        "scobasic",
+        "hosting"
+      ]
+    },
+    {
+      "name": "crossplane-function-auto-ready",
+      "type": "helm-chart",
+      "version": "0.1.0",
+      "change": "changed",
+      "summary": "Version 0.0.16 to 0.1.0. No action required."
+    },
+    {
+      "name": "crossplane-function-environment-config",
+      "type": "helm-chart",
+      "version": "0.1.0",
+      "change": "changed",
+      "summary": "Version 0.0.13 to 0.1.0. No action required."
+    },
+    {
+      "name": "crossplane-function-extra-resources",
+      "type": "helm-chart",
+      "version": "0.1.0",
+      "change": "changed",
+      "summary": "Version 0.0.5 to 0.1.0. No action required."
+    },
+    {
+      "name": "crossplane-function-go-templating",
+      "type": "helm-chart",
+      "version": "0.1.0",
+      "change": "changed",
+      "summary": "Version 0.0.20 to 0.1.0. No action required."
+    },
+    {
+      "name": "crossplane-function-kcl",
+      "type": "helm-chart",
+      "version": "0.2.1",
+      "change": "changed",
+      "summary": "Version 0.0.19 to 0.2.1. No action required."
+    },
+    {
+      "name": "crossplane-function-patch-and-transform",
+      "type": "helm-chart",
+      "version": "1.1.0",
+      "change": "changed",
+      "summary": "Version 1.0.4 to 1.1.0. No action required."
+    },
+    {
+      "name": "crossplane-package-catalog-item",
+      "type": "helm-chart",
+      "version": "0.0.4",
+      "change": "changed",
+      "summary": "Version 0.0.3 to 0.0.4. No action required."
+    },
+    {
+      "name": "crossplane-package-openbsd-unbound",
+      "type": "helm-chart",
+      "version": "0.0.9",
+      "change": "changed",
+      "summary": "Version 0.0.8 to 0.0.9. No action required.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "crossplane-package-openshift-nodepool-public",
+      "type": "helm-chart",
+      "version": "0.0.5",
+      "change": "changed",
+      "summary": "Version 0.0.3 to 0.0.5. No action required."
+    },
+    {
+      "name": "crossplane-provider-ansible-config",
+      "type": "helm-chart",
+      "version": "1.0.5",
+      "change": "changed",
+      "summary": "Version 1.0.4 to 1.0.5. No action required.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "crossplane-provider-aws",
+      "type": "helm-chart",
+      "version": "2.1.0",
+      "change": "changed",
+      "summary": "Version 2.0.17 to 2.1.0. No action required.",
+      "variants": [
+        "scobasic",
+        "hosting"
+      ]
+    },
+    {
+      "name": "crossplane-provider-aws-config",
+      "type": "helm-chart",
+      "version": "1.0.8",
+      "change": "changed",
+      "summary": "Version 1.0.6 to 1.0.8. No action required.",
+      "variants": [
+        "scobasic",
+        "hosting"
+      ]
+    },
+    {
+      "name": "crossplane-provider-azuread-config",
+      "type": "helm-chart",
+      "version": "1.0.6",
+      "change": "changed",
+      "summary": "Version 1.0.4 to 1.0.6. No action required.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "crossplane-provider-github-config",
+      "type": "helm-chart",
+      "version": "0.0.4",
+      "change": "changed",
+      "summary": "Version 0.0.2 to 0.0.4. No action required.",
+      "variants": [
+        "dev"
+      ]
+    },
+    {
+      "name": "crossplane-provider-grafana-oncall-config",
+      "type": "helm-chart",
+      "version": "0.0.13",
+      "change": "changed",
+      "summary": "Version 0.0.11 to 0.0.13. No action required.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "crossplane-provider-helm",
+      "type": "helm-chart",
+      "version": "0.1.1",
+      "change": "changed",
+      "summary": "Version 0.0.19 to 0.1.1. No action required."
+    },
+    {
+      "name": "crossplane-provider-k8s",
+      "type": "helm-chart",
+      "version": "1.1.0",
+      "change": "changed",
+      "summary": "Version 1.0.21 to 1.1.0. No action required."
+    },
+    {
+      "name": "crossplane-provider-keycloak",
+      "type": "helm-chart",
+      "version": "0.1.0",
+      "change": "changed",
+      "summary": "Version 0.0.30 to 0.1.0. No action required."
+    },
+    {
+      "name": "crossplane-provider-keycloak-config",
+      "type": "helm-chart",
+      "version": "0.0.12",
+      "change": "changed",
+      "summary": "Version 0.0.11 to 0.0.12. No action required."
+    },
+    {
+      "name": "crossplane-provider-netbird",
+      "type": "helm-chart",
+      "version": "0.1.0",
+      "change": "changed",
+      "summary": "Version 0.0.6 to 0.1.0. No action required."
+    },
+    {
+      "name": "crossplane-provider-netbird-config",
+      "type": "helm-chart",
+      "version": "0.0.2",
+      "change": "changed",
+      "summary": "Version 0.0.1 to 0.0.2. No action required."
+    },
+    {
+      "name": "crossplane-provider-vault",
+      "type": "helm-chart",
+      "version": "1.1.0",
+      "change": "changed",
+      "summary": "Version 1.0.14 to 1.1.0. No action required.",
+      "variants": [
+        "scobasic",
+        "hosting"
+      ]
+    },
+    {
+      "name": "grafana-cloud-ansible-operator",
+      "type": "helm-chart",
+      "version": "1.0.39",
+      "change": "changed",
+      "summary": "Version 1.0.38 to 1.0.39. No action required.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "grafana-cloud-ansible-operator-config",
+      "type": "helm-chart",
+      "version": "1.0.13",
+      "change": "changed",
+      "summary": "Version 1.0.11 to 1.0.13. No action required.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "grafana-provider-config",
+      "type": "crossplane-package",
+      "version": "0.0.4",
+      "change": "changed",
+      "summary": "Version 0.0.1 to 0.0.4. No action required."
+    },
+    {
+      "name": "hosting-cluster-etcd-backup",
+      "type": "helm-chart",
+      "version": "0.2.1",
+      "change": "changed",
+      "summary": "Version 0.2.0 to 0.2.1. No action required.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "ingress-monitor-controller",
+      "type": "helm-chart",
+      "version": "1.0.33",
+      "change": "changed",
+      "summary": "Version 1.0.32 to 1.0.33. No action required.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "openshift-monitoring",
+      "type": "helm-chart",
+      "version": "1.0.28",
+      "change": "changed",
+      "summary": "Version 1.0.25 to 1.0.28. No action required.",
+      "variants": [
+        "scobasic",
+        "hosting"
+      ]
+    },
+    {
+      "name": "postgres-backup",
+      "type": "crossplane-package",
+      "version": "0.0.6",
+      "change": "changed",
+      "summary": "Version 0.0.4 to 0.0.6. No action required.",
+      "variants": [
+        "scobasic",
+        "hosting"
+      ]
+    },
+    {
+      "name": "rh-group-sync-operator-config",
+      "type": "helm-chart",
+      "version": "1.0.6",
+      "change": "changed",
+      "summary": "Version 1.0.4 to 1.0.6. No action required.",
+      "variants": [
+        "scobasic",
+        "hosting"
+      ]
+    },
+    {
+      "name": "rh-loki-operator-instance",
+      "type": "helm-chart",
+      "version": "1.0.10",
+      "change": "changed",
+      "summary": "Version 1.0.9 to 1.0.10. No action required.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "rh-openshift-gitops-instance",
+      "type": "helm-chart",
+      "version": "1.0.62",
+      "change": "changed",
+      "summary": "Version 1.0.61 to 1.0.62. No action required."
+    },
+    {
+      "name": "rh-openshift-oauth-instance",
+      "type": "helm-chart",
+      "version": "1.0.9",
+      "change": "changed",
+      "summary": "Version 1.0.8 to 1.0.9. No action required.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "rhacs-config",
+      "type": "helm-chart",
+      "version": "1.0.10",
+      "change": "changed",
+      "summary": "Version 1.0.9 to 1.0.10. No action required.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "rhacs-instance",
+      "type": "helm-chart",
+      "version": "1.0.14",
+      "change": "changed",
+      "summary": "Version 1.0.13 to 1.0.14. No action required.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "rhbk-config",
+      "type": "helm-chart",
+      "version": "0.0.19",
+      "change": "changed",
+      "summary": "Version 0.0.15 to 0.0.19. No action required. With externalSecrets.operator redhat the version is 0.0.18.",
+      "variants": [
+        "scobasic",
+        "hosting"
+      ]
+    },
+    {
+      "name": "rhbk-instance",
+      "type": "helm-chart",
+      "version": "2.0.6",
+      "change": "changed",
+      "summary": "Version 2.0.5 to 2.0.6. No action required.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "rhbk-public-instance",
+      "type": "helm-chart",
+      "version": "2.0.6",
+      "change": "changed",
+      "summary": "Version 2.0.5 to 2.0.6. No action required."
+    },
+    {
+      "name": "rhbk-sco-instance",
+      "type": "helm-chart",
+      "version": "2.0.6",
+      "change": "changed",
+      "summary": "Version 2.0.5 to 2.0.6. No action required.",
+      "variants": [
+        "scobasic"
+      ]
+    },
+    {
+      "name": "stunner",
+      "type": "helm-chart",
+      "version": "0.0.2",
+      "change": "changed",
+      "summary": "Version 0.0.1 to 0.0.2. No action required.",
+      "variants": [
+        "scobasic",
+        "hosting"
+      ]
+    },
+    {
+      "name": "vault-oidc-config",
+      "type": "helm-chart",
+      "version": "0.0.7",
+      "change": "changed",
+      "summary": "Version 0.0.5 to 0.0.7. No action required.",
+      "variants": [
+        "scobasic",
+        "hosting"
+      ]
+    },
+    {
+      "name": "github-runner-ci",
+      "type": "helm-chart",
+      "version": null,
+      "change": "removed",
+      "summary": "No longer part of the platform. A github-runner-ci entry in excludedAddons can stay."
+    },
+    {
+      "name": "crossplane-function-random-string",
+      "type": "helm-chart",
+      "version": null,
+      "change": "removed",
+      "summary": "No platform composition uses it."
+    }
+  ],
+  "breakingChanges": [
+    {
+      "id": "project-access-validation",
+      "title": "Project access accepts only email addresses and group names",
+      "affects": "Projects whose access[].users hold a value that is not an email address, or whose access[].groups hold a value that is not a group name (capitals, spaces, commas, display names). Also more than 50 access entries, or more than 100 users or groups in one entry.",
+      "impact": "Such a Project can be rejected when it is next changed. The invalid values never granted access.",
+      "before": [
+        "In each organisation, list the affected values with the check in the release notes (kubectl get projects -A -o json | jq ...).",
+        "Replace each users value with the email address the person signs in with.",
+        "Replace each groups value with the group's metadata.name."
+      ],
+      "after": [
+        "kubectl get projects -A shows READY True for every project.",
+        "Saving a project in the console succeeds without a validation error."
+      ],
+      "docs": "1.3.0.html#project-access-accepts-only-email-addresses-and-group-names"
+    },
+    {
+      "id": "openshift-size-small-removed",
+      "title": "OpenShift cluster size small is removed",
+      "affects": "OpenShift cluster and node pool claims that use the size small.",
+      "impact": "Such a claim is built at the 4 vCPU fallback size, which changes its nodes and its price.",
+      "before": [
+        "In each organisation, change every OpenShift cluster and node pool claim that uses small to medium."
+      ],
+      "after": [
+        "No claim uses small, and every OpenShift cluster claim is ready."
+      ],
+      "docs": "1.3.0.html#openshift-cluster-size-small-is-removed"
+    },
+    {
+      "id": "mto-namespace-webhook-v2",
+      "title": "Multi Tenant Operator manages only namespaces with a tenant label",
+      "affects": "Clusters that rely on Multi Tenant Operator to deny changes to namespaces without the label stakater.com/tenant, and tenant members who work in such namespaces.",
+      "impact": "Tenant members cannot create or change a namespace without the tenant label. Anyone else with the role-based access to do so can, without being on the operator's privileged lists.",
+      "before": [
+        "kubectl get namespaces -L stakater.com/tenant, and check who needs access to the namespaces without the label.",
+        "To keep the previous behaviour, set EXPERIMENTAL_NAMESPACE_WEBHOOK_V2 to \"false\" in the operator Subscription's config.env, through an override EnvironmentConfig for the multi-tenant-operator component."
+      ],
+      "after": [
+        "kubectl get csv -A shows tenant-operator.v1.11.1 with phase Succeeded."
+      ],
+      "docs": "1.3.0.html#multi-tenant-operator-manages-only-namespaces-with-a-tenant-label"
+    },
+    {
+      "id": "default-team-tenants-removed",
+      "title": "Default team Tenants are no longer created",
+      "affects": "Clusters where the default team Tenants alpha and constellation hold namespaces or grant access that is still in use.",
+      "impact": "The Tenants and their Extensions are deleted on upgrade.",
+      "before": [
+        "kubectl get tenants, and check whether alpha or constellation is in use.",
+        "Define a Tenant you use in your own GitOps repository, so it is no longer owned by the chart."
+      ],
+      "after": [
+        "kubectl get tenants shows only the Tenants you defined."
+      ],
+      "docs": "1.3.0.html#default-team-tenants-are-no-longer-created"
+    }
+  ],
+  "interfaceChanges": [
+    {
+      "interface": "config.platform.stakater.com/v1alpha1 NetworkingConfig",
+      "type": "api",
+      "change": "added",
+      "breaking": false,
+      "summary": "Cluster-scoped, single object named cluster. Network isolation and egress rules for platform namespaces.",
+      "docs": "../platform-configuration/networking-config.html"
+    },
+    {
+      "interface": "ClusterRole platform-config-networking-admin, platform-config-networking-view",
+      "type": "rbac",
+      "change": "added",
+      "breaking": false,
+      "summary": "Manage or read NetworkingConfig. Not bound, not aggregated."
+    },
+    {
+      "interface": "ValidatingAdmissionPolicy platform-config-singleton-name",
+      "type": "admission",
+      "change": "added",
+      "breaking": false,
+      "summary": "Rejects config.platform.stakater.com objects not named cluster."
+    },
+    {
+      "interface": "forecastle networkPolicy.*",
+      "type": "configuration",
+      "change": "added",
+      "breaking": false,
+      "summary": "Network isolation and egress rule values. Set through NetworkingConfig."
+    },
+    {
+      "interface": "crossplane-package-kcp serviceCatalogs.project.enabled, projectCatalog.accessRoles, projectCatalog.networkModes",
+      "type": "configuration",
+      "change": "added",
+      "breaking": false,
+      "summary": "Console select lists for Project role and network mode. This release turns serviceCatalogs.project.enabled on; the chart default stays off."
+    },
+    {
+      "interface": "KubeStackConfig spec.parameters.supportIntegration",
+      "type": "configuration",
+      "change": "added",
+      "breaking": false,
+      "summary": "Optional support desk integration. Off by default; no change unless enabled."
+    },
+    {
+      "interface": "KubeStackPlus spec.parameters.gitopsProject",
+      "type": "configuration",
+      "change": "added",
+      "breaking": false,
+      "summary": "Argo CD project for the platform's Applications. Defaults to default, as before."
+    },
+    {
+      "interface": "tenant.cloud.stakater.com/v1 Project spec.parameters.access[].users",
+      "type": "api",
+      "change": "changed",
+      "breaking": true,
+      "summary": "Email addresses only (optional oidc: prefix). At most 100 items, 254 characters each."
+    },
+    {
+      "interface": "tenant.cloud.stakater.com/v1 Project spec.parameters.access[].groups",
+      "type": "api",
+      "change": "changed",
+      "breaking": true,
+      "summary": "Group names only: ^(oidc:)?[a-z0-9]([-a-z0-9.]*[a-z0-9])?$. At most 100 items, 253 characters each."
+    },
+    {
+      "interface": "tenant.cloud.stakater.com/v1 Project spec.parameters.access",
+      "type": "api",
+      "change": "changed",
+      "breaking": true,
+      "summary": "At most 50 entries."
+    },
+    {
+      "interface": "tenant.cloud.stakater.com/v1 Project spec.parameters.access[].role",
+      "type": "console",
+      "change": "changed",
+      "breaking": false,
+      "summary": "Select of project roles with descriptions. The API still accepts any role name."
+    },
+    {
+      "interface": "tenant.cloud.stakater.com/v1 Project spec.parameters.network.mode",
+      "type": "console",
+      "change": "changed",
+      "breaking": false,
+      "summary": "Select offers Isolated network (udn, virtual machines only) and Standard network (native); external only where the platform adds it. The API still accepts all three."
+    },
+    {
+      "interface": "iam.cloud.stakater.com/v1 User status.user.initialPassword",
+      "type": "console",
+      "change": "changed",
+      "breaking": false,
+      "summary": "Shown masked, with reveal and copy of the decoded value."
+    },
+    {
+      "interface": "infrastructure.stakater.com/v1alpha1 Organization, OrgOnboarding status.admin.passwordBase64",
+      "type": "console",
+      "change": "changed",
+      "breaking": false,
+      "summary": "Shown masked, with reveal and copy of the decoded value."
+    },
+    {
+      "interface": "iam.cloud.stakater.com/v1 Group spec.parameters.attributes",
+      "type": "console",
+      "change": "changed",
+      "breaking": false,
+      "summary": "No longer offered in the console. Stays in the API; no effect on access."
+    },
+    {
+      "interface": "KubeStackConfig spec.parameters.audit.enabled",
+      "type": "configuration",
+      "change": "added",
+      "breaking": false,
+      "summary": "SCO audit logs. Default false. Needs OpenShift Data Foundation. Turning it on restarts the control plane once. Not supported on the dev variant.",
+      "docs": "1.3.0.html#sco-audit-logs"
+    },
+    {
+      "interface": "KubeStackConfig spec.parameters.kcpBackup.type",
+      "type": "configuration",
+      "change": "added",
+      "breaking": false,
+      "summary": "Control plane datastore backup target: managed (Amazon S3 bucket <name>-kcp-etcd-backup, needs aws.enabled), byo or disabled. Unset means managed when aws.enabled is true, as before, otherwise disabled. managed is not available on the scobasic variant.",
+      "docs": "1.3.0.html#control-plane-datastore-backups"
+    },
+    {
+      "interface": "KubeStackConfig spec.parameters.kcpBackup.s3, kcpBackup.credentials.secretRef",
+      "type": "configuration",
+      "change": "added",
+      "breaking": false,
+      "summary": "For type byo: bucket, optional endpointURL, region, endpointCA and path; a Secret with the keys ACCESS_KEY_ID and ACCESS_SECRET_KEY, plus ca.crt when s3.endpointCA is true.",
+      "docs": "1.3.0.html#control-plane-datastore-backups"
+    },
+    {
+      "interface": "KubeStackConfig spec.parameters.externalSecrets.operator",
+      "type": "configuration",
+      "change": "added",
+      "breaking": false,
+      "summary": "community or redhat. Unset means community, as before. Set redhat at installation; changing it on a running cluster does not migrate the operator.",
+      "docs": "1.3.0.html#red-hat-external-secrets-operator"
+    },
+    {
+      "interface": "KubeStackConfig spec.parameters.branding.exposure",
+      "type": "configuration",
+      "change": "added",
+      "breaking": false,
+      "summary": "route (default, as before) or none. none creates no routes, certificate names or DNS records for the branded hostnames.",
+      "docs": "../installation/branded-urls.html"
+    },
+    {
+      "interface": "KubeStackConfig spec.parameters.branding.adminAllowedCIDRs",
+      "type": "configuration",
+      "change": "added",
+      "breaking": false,
+      "summary": "Source addresses allowed to reach the identity provider's admin console. Unset means 100.64.0.0/10, as before. Takes effect only when authHost is set.",
+      "docs": "../installation/branded-urls.html"
+    },
+    {
+      "interface": "KubeStackConfig spec.parameters.branding.legacyIssuer",
+      "type": "configuration",
+      "change": "added",
+      "breaking": false,
+      "summary": "Default true, as before. false makes the control plane stop trusting the internal issuer once authHostIssuer is true.",
+      "docs": "../installation/branded-urls.html"
+    },
+    {
+      "interface": "Cluster defaults clusterDefaults.entra.enabled",
+      "type": "configuration",
+      "change": "added",
+      "breaking": false,
+      "summary": "false leaves out the Microsoft Entra sign-in for the cluster's identity provider. Unset or true changes nothing."
+    },
+    {
+      "interface": "iam.cloud.stakater.com OrganizationAdministrator",
+      "type": "api",
+      "change": "added",
+      "breaking": false,
+      "summary": "Available to organisations."
+    },
+    {
+      "interface": "KcpWorkspaceGrant",
+      "type": "api",
+      "change": "added",
+      "breaking": false,
+      "summary": "Grants an operator access in a workspace. With no grants, every workspace is unchanged."
+    },
+    {
+      "interface": "Namespace kcp-sco-orgs",
+      "type": "configuration",
+      "change": "added",
+      "breaking": false,
+      "summary": "Created by the platform. Holds the Organization claims. An existing namespace is kept as it is."
+    },
+    {
+      "interface": "PrometheusRule finops-critical-alerts (namespace openshift-monitoring)",
+      "type": "configuration",
+      "change": "added",
+      "breaking": false,
+      "summary": "Critical alerts for the cost components. On the hosting variant only."
+    },
+    {
+      "interface": "OpenShift cluster and node pool size",
+      "type": "api",
+      "change": "changed",
+      "breaking": true,
+      "summary": "small (2 vCPU) is removed. medium, large, large-compact and xlarge are unchanged.",
+      "docs": "1.3.0.html#openshift-cluster-size-small-is-removed"
+    },
+    {
+      "interface": "Multi Tenant Operator namespace handling",
+      "type": "admission",
+      "change": "changed",
+      "breaking": true,
+      "summary": "Namespace webhook v2 on: only namespaces with the label stakater.com/tenant are managed.",
+      "docs": "1.3.0.html#multi-tenant-operator-manages-only-namespaces-with-a-tenant-label"
+    },
+    {
+      "interface": "KubeStackConfig spec.parameters.aws.enabled",
+      "type": "configuration",
+      "change": "changed",
+      "breaking": false,
+      "summary": "false now also leaves out the Crossplane packages that only work with AWS. The backup bucket package stays, for postgresBackup type byo."
+    },
+    {
+      "interface": "Organisation users",
+      "type": "rbac",
+      "change": "changed",
+      "breaking": false,
+      "summary": "Read-only access to the platform Mesh and Vault of their organisation."
+    },
+    {
+      "interface": "OpenShift cluster status",
+      "type": "api",
+      "change": "changed",
+      "breaking": false,
+      "summary": "A new cluster reports only progress while it starts. WaitingForCertificate replaces ConfigInvalid while its certificate is missing. Available and Degraded are reported after the first installation completes."
+    },
+    {
+      "interface": "Multi Tenant Operator database volume",
+      "type": "configuration",
+      "change": "changed",
+      "breaking": false,
+      "summary": "The default volume size is 30Gi."
+    },
+    {
+      "interface": "ExternalSecret objects of the platform",
+      "type": "api",
+      "change": "changed",
+      "breaking": false,
+      "summary": "Created with the API version the cluster serves: external-secrets.io/v1beta1, or v1 where the cluster serves it."
+    },
+    {
+      "interface": "Tenants alpha and constellation",
+      "type": "configuration",
+      "change": "removed",
+      "breaking": true,
+      "summary": "No longer created by multi-tenant-operator-config; deleted on upgrade.",
+      "docs": "1.3.0.html#default-team-tenants-are-no-longer-created"
+    },
+    {
+      "interface": "Components github-runner-ci, crossplane-function-random-string",
+      "type": "configuration",
+      "change": "removed",
+      "breaking": false,
+      "summary": "No longer part of the platform."
+    }
+  ],
+  "features": [
+    {
+      "title": "Platform configuration APIs",
+      "summary": "Typed, validated resources in config.platform.stakater.com/v1alpha1 for tuning the platform; the first is NetworkingConfig. Only values you set are applied. First supported component: Forecastle (namespace stakater-forecastle). Forecastle is part of the hosting variant only: on scobasic and dev a NetworkingConfig is accepted but changes nothing in this release.",
+      "docs": "../platform-configuration/overview.html"
+    },
+    {
+      "title": "Project form in the console",
+      "summary": "Role and network mode are select lists with descriptions; users and groups explain and validate what to enter.",
+      "docs": "1.3.0.html#project-form-in-the-console"
+    },
+    {
+      "title": "Masked initial passwords",
+      "summary": "Initial passwords of users and of the organisation administrator are masked in the console, with reveal and copy. Users change the password at first sign-in.",
+      "docs": "1.3.0.html#masked-initial-passwords"
+    },
+    {
+      "title": "SCO audit logs",
+      "summary": "KubeStackConfig audit.enabled: true records what happens in the control plane, per organisation. Off by default. Needs OpenShift Data Foundation; an organisation opts out with audit.enabled: false on its Organization.",
+      "docs": "1.3.0.html#sco-audit-logs"
+    },
+    {
+      "title": "Control plane datastore backups",
+      "summary": "KubeStackConfig kcpBackup selects the backup target: a managed Amazon S3 bucket, your own S3-compatible bucket, or none. A full snapshot every 10 minutes, with continuous changes between snapshots. The managed bucket is not available on the scobasic variant.",
+      "docs": "1.3.0.html#control-plane-datastore-backups"
+    },
+    {
+      "title": "Red Hat External Secrets Operator",
+      "summary": "A new installation can use External Secrets Operator for Red Hat OpenShift: externalSecrets.operator: redhat. Existing clusters keep the community operator. With redhat, the charts external-secrets-operator 1.0.13, external-secrets-instance 1.0.4, openbao 0.0.77 and rhbk-config 0.0.18 are installed instead of the versions in components.",
+      "docs": "1.3.0.html#red-hat-external-secrets-operator"
+    },
+    {
+      "title": "Branded URLs through your own entry point",
+      "summary": "branding.exposure: none serves the branded hostnames through your own entry point; branding.adminAllowedCIDRs sets who may reach the identity provider's admin console; branding.legacyIssuer: false for clusters that never served the internal hostname.",
+      "docs": "1.3.0.html#branded-urls-through-your-own-entry-point"
+    },
+    {
+      "title": "Cluster-wide proxy for Crossplane",
+      "summary": "On a cluster with a cluster-wide HTTP(S) proxy, Crossplane and its providers and functions use it. Nothing to configure.",
+      "docs": "../installation/http-proxy.html"
+    },
+    {
+      "title": "Console",
+      "summary": "Billing projects the month-end spend from the recent daily rate. Sidebar entries can carry a badge, such as Tech Preview.",
+      "docs": "1.3.0.html#console"
+    }
+  ],
+  "fixes": [
+    {
+      "component": "openbao",
+      "summary": "On upgrade, the organisation Vault setup job no longer fails and retries when OIDC is already configured. No action required."
+    },
+    {
+      "component": "iam-group",
+      "summary": "members is described as usernames (a user's email address on this platform)."
+    },
+    {
+      "component": "openbao",
+      "summary": "Organisation Vault and organisation access components pull their charts and images from the cluster's registries. On upgrade each organisation's access component is upgraded in place; its pods do not restart."
+    },
+    {
+      "component": "openbao",
+      "summary": "Platform Vault and 13 other platform charts: deleting an ExternalSecret that reads a seed Secret no longer deletes that Secret."
+    },
+    {
+      "component": "kubestack-config",
+      "summary": "On a new installation, the first organisation no longer fails with: namespace kcp-sco-orgs doesn't exist."
+    },
+    {
+      "component": "kubestack-config",
+      "summary": "scobasic variant: the observability components no longer fail to sync because of a dashboard resource the variant does not install."
+    },
+    {
+      "component": "kubestack-config",
+      "summary": "scobasic variant: the Microsoft Entra sign-in pieces, which could never become ready, are no longer created. Local admin sign-in to Argo CD stays."
+    },
+    {
+      "component": "openshift-monitoring",
+      "summary": "Volume usage alerts skip block-mode volumes, which raised false critical alerts. Two alerts about the database primary and hosted cluster networking are lowered to info."
+    },
+    {
+      "component": "hosting-cluster-etcd-backup",
+      "summary": "The expiry rules of the backup bucket follow the bucket when it is renamed. On upgrade each cluster recreates that one resource once."
+    },
+    {
+      "component": "kubestack-config",
+      "summary": "aws.enabled: false no longer installs seven Crossplane packages that only work with AWS."
+    }
+  ],
+  "knownIssues": [
+    {
+      "summary": "A NetworkingConfig not named cluster is rejected on create; where the name policy is not installed it is accepted but never applied.",
+      "workaround": "Name it cluster."
+    },
+    {
+      "summary": "NetworkingConfig entries for namespaces no component supports in this release change nothing.",
+      "workaround": "Check status.isolation.unmatched.namespaces and status.egress.unmatched.namespaces."
+    },
+    {
+      "summary": "An override EnvironmentConfig for a component takes precedence over NetworkingConfig.",
+      "workaround": "Remove the network policy values from the override, or set them there."
+    },
+    {
+      "summary": "Editing a Project in the console whose network mode the platform no longer offers shows an empty select.",
+      "workaround": "Change the Project with kubectl."
+    },
+    {
+      "summary": "externalSecrets.operator cannot be changed on a running cluster.",
+      "workaround": "Choose the operator when you install the cluster."
+    }
+  ]
+}

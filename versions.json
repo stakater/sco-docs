@@ -112,7 +112,9 @@
   {
     "version": "docs-screenshots-s07-login",
     "title": "docs-screenshots-s07-login",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-screenshots-s02-s3-bucket",
@@ -122,9 +124,7 @@
   {
     "version": "docs-sa9672-registry-profile-default",
     "title": "docs-sa9672-registry-profile-default",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-sa-9358-admin-sign-in",

@@ -3991,14 +3991,14 @@ This documentation is either for an old version, or for the unreleased 'main' ve
   
   
     <li class="md-nav__item">
-      <a href="next-release.html" class="md-nav__link">
+      <a href="1.3.0.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Next Release (unreleased)
+    Release 1.3.0
   
 
     
@@ -6764,7 +6764,17 @@ This documentation is either for an old version, or for the unreleased 'main' ve
 <tr>
 <td><code>components[].version</code></td>
 <td>string or null</td>
-<td>Version in this release</td>
+<td>Version in this release, on the <code>scobasic</code> variant: the base footprint of the platform</td>
+</tr>
+<tr>
+<td><code>components[].variantVersions</code></td>
+<td>object</td>
+<td>Only where the version differs on a platform variant: the version per variant (<code>hosting</code>, <code>scobasic</code>, <code>dev</code>). A variant not listed has <code>version</code></td>
+</tr>
+<tr>
+<td><code>components[].variants</code></td>
+<td>list of string</td>
+<td>Only where the component is not part of every variant: the variants that have it. Absent means all</td>
 </tr>
 <tr>
 <td><code>components[].change</code></td>

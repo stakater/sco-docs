@@ -3,12 +3,12 @@
   "product": "Stakater Cloud Orchestrator",
   "releases": [
     {
-      "id": "next-release",
-      "version": null,
-      "status": "draft",
-      "date": null,
-      "notes": "next-release.html",
-      "data": "next-release.json"
+      "id": "1.3.0",
+      "version": "1.3.0",
+      "status": "released",
+      "date": "2026-11-30",
+      "notes": "1.3.0.html",
+      "data": "1.3.0.json"
     }
   ]
 }

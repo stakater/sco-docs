@@ -110,6 +110,7 @@ nav:
       - Organisations and Projects:
           - service-provider-guide/organizations/creating-organizations.md
           - service-provider-guide/organizations/keycloak-realms.md
+          - service-provider-guide/organizations/technical-users.md
           - service-provider-guide/projects/project-architecture.md
           - service-provider-guide/projects/workspace-mapping.md
       - API Publishing:

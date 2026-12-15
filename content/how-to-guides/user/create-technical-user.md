@@ -9,7 +9,6 @@ Dana, a platform engineer at ACME Corp, needs her deployment pipeline to apply c
 - Access to your organisation's project
 - The `technicaluser.iam.cloud.stakater.com` API available
 - `kubectl` configured with your organisation project kubeconfig
-- A Vault for your organisation. The platform writes the credentials there, so the Vault option (`bao.enabled`, on by default) must be on in the organisation's settings. Without a Vault the technical user never becomes ready. If your organisation has none, ask your organisation administrator to enable it
 - For a project-scoped technical user: the [project](create-project.md) already exists
 
 ## What Gets Created
@@ -105,6 +104,8 @@ Once ready, the status looks like this:
 | `clientId` | The client id of the technical user (`tu-<name>`) |
 | `identity` | The technical user's identity. Projects and your organisation see it as the user `oidc:<identity>` |
 | `ready` | `true` once the credentials exist, the access is in place and the bundle is in your Vault |
+
+If `ready` stays `false`, ask your platform administrator to check the technical user's status conditions.
 
 ## Step 4: Find the Credentials
 

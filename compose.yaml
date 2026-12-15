@@ -1,0 +1,10 @@
+# Local docs preview with live reload: docker compose up, then http://localhost:8000
+services:
+  docs:
+    image: python:3.13-slim
+    working_dir: /docs
+    volumes:
+      - .:/docs
+    ports:
+      - "8000:8000"
+    command: sh -c "sh ./prepare_theme.sh && mkdocs serve -a 0.0.0.0:8000"

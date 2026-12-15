@@ -115,13 +115,6 @@
     "aliases": []
   },
   {
-    "version": "docs-release-1.3.0",
-    "title": "docs-release-1.3.0",
-    "aliases": [
-      "latest"
-    ]
-  },
-  {
     "version": "docs-prereq-no-preinstalled-eso",
     "title": "docs-prereq-no-preinstalled-eso",
     "aliases": []

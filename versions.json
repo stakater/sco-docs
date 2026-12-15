@@ -115,13 +115,6 @@
     "aliases": []
   },
   {
-    "version": "docs-screenshots-s02-s3-bucket",
-    "title": "docs-screenshots-s02-s3-bucket",
-    "aliases": [
-      "latest"
-    ]
-  },
-  {
     "version": "docs-sa-9358-admin-sign-in",
     "title": "docs-sa-9358-admin-sign-in",
     "aliases": []

@@ -88,8 +88,8 @@ Each service guide names the exact path in the status of its claim:
 | Service | What the platform stores | Where to find the path |
 |---|---|---|
 | [Windows virtual machine](provision-windows-virtual-machine.md#step-6-get-the-administrator-password) | The generated Administrator password | `status.adminCredentials.secretPath` |
-| [S3 bucket](create-s3-bucket.md#step-4-read-the-credentials) | Access key, secret key and endpoint | `status.bucket.credentialsRef` |
-| [Postgres database](create-postgres.md#step-4-read-the-credentials) | Username, password and connection URIs | `status.connection.credentialsRef` |
+| [S3 bucket](create-s3-bucket.md#step-4-read-the-credentials) | Access key and secret key | `status.bucket.credentials.secretPath` |
+| [Postgres database](create-postgres.md#step-4-read-the-credentials) | Username, password and connection URI | `status.credentials.secretPath` |
 
 ## Related
 

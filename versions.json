@@ -135,13 +135,6 @@
     "aliases": []
   },
   {
-    "version": "docs-platform-backups",
-    "title": "docs-platform-backups",
-    "aliases": [
-      "latest"
-    ]
-  },
-  {
     "version": "docs-org-access-platform-api-over-mesh",
     "title": "docs-org-access-platform-api-over-mesh",
     "aliases": []

@@ -117,9 +117,7 @@
   {
     "version": "docs-prereq-no-preinstalled-eso",
     "title": "docs-prereq-no-preinstalled-eso",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-postgres-storage-sizes",
@@ -164,7 +162,9 @@
   {
     "version": "docs-footprint-per-org-control-plane",
     "title": "docs-footprint-per-org-control-plane",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-footprint-headroom-rule",

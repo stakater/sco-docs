@@ -129,14 +129,14 @@
       "type": "crossplane-package",
       "version": "0.0.1",
       "change": "added",
-      "summary": "OrganizationAdministrator API (iam.cloud.stakater.com), available to organisations."
+      "summary": "OrganizationAdministrator API (iam.cloud.stakater.com), available to organizations."
     },
     {
       "name": "organization",
       "type": "crossplane-package",
       "version": "0.3.2",
       "change": "changed",
-      "summary": "Organization status.admin.passwordBase64 marked as a secret for the console. Per-organisation components are pulled from the cluster's registries. Organisation users get read-only access to the platform Mesh and Vault."
+      "summary": "Organization status.admin.passwordBase64 marked as a secret for the console. Per-organization components are pulled from the cluster's registries. Organization users get read-only access to the platform Mesh and Vault."
     },
     {
       "name": "org-onboarding",
@@ -168,7 +168,7 @@
       "type": "crossplane-package",
       "version": "0.5.9",
       "change": "changed",
-      "summary": "Organisation Vault. Installs the organisation Vault chart 0.0.74: setup job no longer fails on upgrade when OIDC is already configured; setup image pulled from the cluster's registries."
+      "summary": "Organization Vault. Installs the organization Vault chart 0.0.74: setup job no longer fails on upgrade when OIDC is already configured; setup image pulled from the cluster's registries."
     },
     {
       "name": "cloud-orchestrator-portal",
@@ -683,7 +683,7 @@
       "affects": "Projects whose access[].users hold a value that is not an email address, or whose access[].groups hold a value that is not a group name (capitals, spaces, commas, display names). Also more than 50 access entries, or more than 100 users or groups in one entry.",
       "impact": "Such a Project can be rejected when it is next changed. The invalid values never granted access.",
       "before": [
-        "In each organisation, list the affected values with the check in the release notes (kubectl get projects -A -o json | jq ...).",
+        "In each organization, list the affected values with the check in the release notes (kubectl get projects -A -o json | jq ...).",
         "Replace each users value with the email address the person signs in with.",
         "Replace each groups value with the group's metadata.name."
       ],
@@ -699,7 +699,7 @@
       "affects": "OpenShift cluster and node pool claims that use the size small.",
       "impact": "Such a claim is built at the 4 vCPU fallback size, which changes its nodes and its price.",
       "before": [
-        "In each organisation, change every OpenShift cluster and node pool claim that uses small to medium."
+        "In each organization, change every OpenShift cluster and node pool claim that uses small to medium."
       ],
       "after": [
         "No claim uses small, and every OpenShift cluster claim is ready."
@@ -910,7 +910,7 @@
       "type": "api",
       "change": "added",
       "breaking": false,
-      "summary": "Available to organisations."
+      "summary": "Available to organizations."
     },
     {
       "interface": "KcpWorkspaceGrant",
@@ -957,11 +957,11 @@
       "summary": "false now also leaves out the Crossplane packages that only work with AWS. The backup bucket package stays, for postgresBackup type byo."
     },
     {
-      "interface": "Organisation users",
+      "interface": "Organization users",
       "type": "rbac",
       "change": "changed",
       "breaking": false,
-      "summary": "Read-only access to the platform Mesh and Vault of their organisation."
+      "summary": "Read-only access to the platform Mesh and Vault of their organization."
     },
     {
       "interface": "OpenShift cluster status",
@@ -1013,12 +1013,12 @@
     },
     {
       "title": "Masked initial passwords",
-      "summary": "Initial passwords of users and of the organisation administrator are masked in the console, with reveal and copy. Users change the password at first sign-in.",
+      "summary": "Initial passwords of users and of the organization administrator are masked in the console, with reveal and copy. Users change the password at first sign-in.",
       "docs": "1.3.0.html#masked-initial-passwords"
     },
     {
       "title": "SCO audit logs",
-      "summary": "KubeStackConfig audit.enabled: true records what happens in the control plane, per organisation. Off by default. Needs OpenShift Data Foundation; an organisation opts out with audit.enabled: false on its Organization.",
+      "summary": "KubeStackConfig audit.enabled: true records what happens in the control plane, per organization. Off by default. Needs OpenShift Data Foundation; an organization opts out with audit.enabled: false on its Organization.",
       "docs": "1.3.0.html#sco-audit-logs"
     },
     {
@@ -1050,7 +1050,7 @@
   "fixes": [
     {
       "component": "openbao",
-      "summary": "On upgrade, the organisation Vault setup job no longer fails and retries when OIDC is already configured. No action required."
+      "summary": "On upgrade, the organization Vault setup job no longer fails and retries when OIDC is already configured. No action required."
     },
     {
       "component": "iam-group",
@@ -1058,7 +1058,7 @@
     },
     {
       "component": "openbao",
-      "summary": "Organisation Vault and organisation access components pull their charts and images from the cluster's registries. On upgrade each organisation's access component is upgraded in place; its pods do not restart."
+      "summary": "Organization Vault and organization access components pull their charts and images from the cluster's registries. On upgrade each organization's access component is upgraded in place; its pods do not restart."
     },
     {
       "component": "openbao",
@@ -1066,7 +1066,7 @@
     },
     {
       "component": "kubestack-config",
-      "summary": "On a new installation, the first organisation no longer fails with: namespace kcp-sco-orgs doesn't exist."
+      "summary": "On a new installation, the first organization no longer fails with: namespace kcp-sco-orgs doesn't exist."
     },
     {
       "component": "kubestack-config",

@@ -34,6 +34,16 @@ Details that pages must keep consistent:
 
 Where the role model is documented: `cloud-user-guide/organization-administration.md` (overview), `service-provider-guide/organizations/organization-settings.md` (provider), `how-to-guides/user/add-organization-administrator.md` and `api-reference/public-apis/iam-organization-administrator.md` (claim).
 
+## Nothing specific to our clusters or customers
+
+sco-docs is public documentation. Never put anything specific to a cluster, organization or customer of ours into a page, a nav title, a commit message, a PR title or description, or a screenshot.
+
+- **Do not use:** real cluster names or hostnames (`eu-1`, `eu-3`, API server addresses), real organization, project or workspace names, real user names or email addresses, tenant or customer names, ticket numbers (`SA-1234`), internal PR or repository links, internal tool names, IDs (workspace, support organization, account) and credentials or tokens, whether in prose, examples, command output or error text.
+- **Document the implementation change, not where we saw it.** Say what the platform does, what a field means and how to verify it. "On a hub that runs the platform mesh" is right. "On eu-3 we saw..." is not.
+- **Examples use invented values.** Use the fictional ACME Corp (`acme-corp`, `maria@acmecorp.example.com`, `jamal@acmecorp.example.com`) and `*.example.com` hosts, as the existing pages do. Pick a random-looking value for IDs, never one copied from a real resource.
+- **Captured output is rewritten.** When you verify against a running hub, replace every name, ID and address in the command output before it goes into a page. Sample output is typical, not pasted.
+- **Check before you push.** Search the diff for the cluster names, the organizations we run, our email domain and ticket patterns (`SA-[0-9]`), and read the PR body and commit messages for the same.
+
 ## Keep the docs in step with the compositions
 
 Documented behaviour comes from the compositions repo. When a composition change alters something these docs describe (a parameter, a default, a status field, what a role grants), update the docs after the change reaches users, which is when the `KubeStackConfig` / `KubeStackPlus` pin is bumped with it, not when the composition PR merges. Check the claim's schema and a running hub before you write; do not copy from a PR description. See the matching rule in the compositions repo `CLAUDE.md`.

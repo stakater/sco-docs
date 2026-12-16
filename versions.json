@@ -107,7 +107,9 @@
   {
     "version": "docs-technical-user",
     "title": "docs-technical-user",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-sa-9358-admin-sign-in",
@@ -117,9 +119,7 @@
   {
     "version": "docs-sa-9001-console-ui-extensions-sync",
     "title": "docs-sa-9001-console-ui-extensions-sync",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-prereq-no-preinstalled-eso",

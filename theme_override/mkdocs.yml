@@ -38,6 +38,7 @@ nav:
           - cloud-user-guide/authentication/logging-in.md
           - cloud-user-guide/authentication/organisation-identity.md
           - cloud-user-guide/authentication/managing-users.md
+          - cloud-user-guide/organisation-administration.md
           - cloud-user-guide/kubectl-access/setup-kubectl.md
           - cloud-user-guide/kubectl-access/kubeconfig-generation.md
           - cloud-user-guide/terraform-access/setup-terraform.md
@@ -58,6 +59,7 @@ nav:
           - how-to-guides/user/create-project.md
           - how-to-guides/user/create-iam-user.md
           - how-to-guides/user/create-iam-group.md
+          - how-to-guides/user/add-organisation-administrator.md
           - how-to-guides/user/connect-identity-provider.md
           - how-to-guides/user/provision-openshift-cluster.md
           - how-to-guides/user/connect-to-openshift-cluster.md
@@ -109,6 +111,7 @@ nav:
           - how-to-guides/provider/create-postgresql-solution.md
       - Organisations and Projects:
           - service-provider-guide/organizations/creating-organizations.md
+          - service-provider-guide/organizations/organisation-settings.md
           - service-provider-guide/organizations/keycloak-realms.md
           - service-provider-guide/projects/project-architecture.md
           - service-provider-guide/projects/workspace-mapping.md
@@ -141,6 +144,7 @@ nav:
           - api-reference/public-apis/project.md
           - api-reference/public-apis/iam-user.md
           - api-reference/public-apis/iam-group.md
+          - api-reference/public-apis/iam-organization-administrator.md
           - api-reference/public-apis/iam-identity-provider.md
           - api-reference/public-apis/openshift-cluster.md
           - api-reference/public-apis/virtual-machine.md

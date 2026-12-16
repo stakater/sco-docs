@@ -4761,10 +4761,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
-  <a href="#settings-in-the-organization-claim" class="md-nav__link">
+  <a href="#settings-in-the-organisation-claim" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Settings in the Organization Claim
+        Settings in the Organisation Claim
       
     </span>
   </a>
@@ -6712,10 +6712,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
-  <a href="#settings-in-the-organization-claim" class="md-nav__link">
+  <a href="#settings-in-the-organisation-claim" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Settings in the Organization Claim
+        Settings in the Organisation Claim
       
     </span>
   </a>
@@ -6784,8 +6784,8 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
 
 <h1 id="organisation-settings-and-responsibilities">Organisation Settings and Responsibilities<a class="headerlink" href="#organisation-settings-and-responsibilities" title="Permanent link">#</a></h1>
-<p>An organisation is set up and owned by the platform provider, and run by the organisation's own administrators. This page lists the settings you choose in the <code>Organization</code> claim, what each one means for the organisation, and where your responsibility ends and the organisation administrator's begins.</p>
-<p>For the steps to create an organisation, see <a href="creating-organizations.html">Creating Organizations</a>.</p>
+<p>An organisation is set up and owned by the platform provider, and run by the organisation's own administrators. This page lists the settings you choose in the organisation claim, what each one means for the organisation, and where your responsibility ends and the organisation administrator's begins.</p>
+<p>For the steps to create an organisation, see <a href="creating-organizations.html">the creation guide</a>.</p>
 <hr>
 <h2 id="who-owns-what">Who Owns What<a class="headerlink" href="#who-owns-what" title="Permanent link">#</a></h2>
 <table>
@@ -6800,13 +6800,13 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <tbody>
 <tr>
 <td><strong>Owns</strong></td>
-<td>The <code>Organization</code> claim and everything it switches on: mesh, Vault, audit, support, network assignments</td>
+<td>The organisation claim and everything it switches on: mesh, Vault, audit, support, network assignments</td>
 <td>The organisation's users, groups, administrators, projects and project access</td>
 <td>The services in the projects they can access</td>
 </tr>
 <tr>
 <td><strong>Acts through</strong></td>
-<td>The <code>Organization</code> claim on the hosting cluster</td>
+<td>The organisation claim on the hosting cluster</td>
 <td>Claims in the organisation (<code>User</code>, <code>Group</code>, <code>OrganizationAdministrator</code>, <code>Project</code>)</td>
 <td>Claims in their project</td>
 </tr>
@@ -6818,9 +6818,9 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </tr>
 </tbody>
 </table>
-<p>The settings below live in the <code>Organization</code> claim on the hosting cluster, so every change to them goes through you.</p>
+<p>The settings below live in the organisation claim on the hosting cluster, so every change to them goes through you.</p>
 <hr>
-<h2 id="settings-in-the-organization-claim">Settings in the Organization Claim<a class="headerlink" href="#settings-in-the-organization-claim" title="Permanent link">#</a></h2>
+<h2 id="settings-in-the-organisation-claim">Settings in the Organisation Claim<a class="headerlink" href="#settings-in-the-organisation-claim" title="Permanent link">#</a></h2>
 <p>All settings are under <code>spec.parameters</code>. See <a href="creating-organizations.html#step-1-apply-the-organization-claim">Step 1</a> for a full claim.</p>
 <table>
 <thead>
@@ -6895,13 +6895,13 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><code>support.jsmOrganizationId</code> decides whose tickets the console shows. It must be the numeric id of this organisation's customer. A wrong id shows another customer's tickets.</p>
+<p><code>support.jsmOrganizationId</code> decides whose tickets the console shows. It must be the numeric ID of this organisation's customer. A wrong ID shows another customer's tickets.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Decide on <code>mesh.enabled</code> when you create the organisation. Turning the mesh off later on an existing organisation can leave mesh resources stuck on deletion.</p>
 </div>
-<p>Other fields in the claim name the identity realm, the workspace and their provider configurations. They are set at creation and left alone afterwards.</p>
+<p>Other fields in the claim name the identity realm, the workspace and their provider configurations. They are set at creation and left alone after that.</p>
 <hr>
 <h2 id="handing-over-the-first-administrator">Handing Over the First Administrator<a class="headerlink" href="#handing-over-the-first-administrator" title="Permanent link">#</a></h2>
 <p><code>adminEmail</code> names the first organisation administrator. The platform creates them as two claims in the organisation's <code>default</code> namespace, the same as any administrator the organisation adds later:</p>
@@ -6976,7 +6976,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <hr>
 <h2 id="whats-next">What's Next?<a class="headerlink" href="#whats-next" title="Permanent link">#</a></h2>
 <ul>
-<li><a href="creating-organizations.html">Creating Organizations</a> - Apply an <code>Organization</code> claim</li>
+<li><a href="creating-organizations.html">Creation guide</a> - Apply the organisation claim</li>
 <li><a href="keycloak-realms.html">Organisation Identity</a> - How an organisation's sign-in is isolated</li>
 <li><a href="../projects/project-architecture.html">Project Architecture</a> - How projects fit into an organisation</li>
 <li><a href="../../cloud-user-guide/organisation-administration.html">Organisation Administration</a> - The organisation administrator's side of this page</li>

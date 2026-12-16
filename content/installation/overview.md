@@ -10,7 +10,9 @@ SCO is installed using the **`ksp up`** command from the KubeStack+ CLI. Running
     Request access from `sales@stakater.com` with the GitHub username that will pull the platform. Stakater grants that account access to the distribution registry. The `ksp` CLI is a public download. Complete the [Prerequisites](prerequisites.md) before you begin.
 
 !!! info "Which variant?"
-    This guide installs the **`hosting`** variant — the full greenfield deployment that brings up the entire platform foundation (storage, GitOps, Hypershift, cluster management, …) and the SCO layer on a base OpenShift cluster. If you are adding SCO to a cluster you already run, you want **`scobasic`** instead — see [`scobasic` Installation](scobasic.md). It installs a smaller set and expects your cluster to already provide storage and load balancing.
+    Install the **`scobasic`** variant. It adds SCO to an OpenShift cluster you already run and expects that cluster to provide storage and load balancing — see [`scobasic` Installation](scobasic.md). It is the variant the distribution registry carries, so it is the one your credentials can install.
+
+The **`hosting`** variant is the full deployment that also brings up the platform foundation (storage, GitOps, Hypershift, cluster management, …) on a base OpenShift cluster. Stakater installs it on Stakater-managed hubs. It is not available from the distribution registry, so you do not install it yourself.
 
 The command takes two claim files plus your registry secret:
 
@@ -49,5 +51,6 @@ SCO is installed and supported on **Red Hat OpenShift** on bare metal: **4.19+**
 ## What's Next?
 
 - [Prerequisites](prerequisites.md) - Check installation requirements
-- [OpenShift Installation](openshift.md) - Step-by-step installation guide
+- [`scobasic` Installation](scobasic.md) - Step-by-step guide for installing on your own cluster
+- [OpenShift Installation](openshift.md) - Registry credentials, `ksp up` flags and troubleshooting, plus the `hosting` claims used on Stakater-managed hubs
 - [Configuration](configuration.md) - Post-installation configuration

@@ -60,7 +60,7 @@ The platform creates them once. When `status.admin.bootstrapped` is `true`, they
 
 The initial password is in `status.admin.passwordBase64`. Hand it over as described in [Step 3](creating-organizations.md#step-3-hand-over-to-the-organization-administrator). Organisations created on older releases have no such claims, and `status.admin.bootstrapped` is absent for them.
 
-From this point the organisation administrator can add further administrators with an [`OrganizationAdministrator` claim](../../how-to-guides/user/add-organisation-administrator.md). You do not need to.
+From this point the organisation administrator can add further administrators with an [`OrganizationAdministrator` claim](../../how-to-guides/user/add-organization-administrator.md). You do not need to.
 
 ---
 
@@ -103,4 +103,4 @@ kubectl get organizations.infrastructure.stakater.com -n kcp-sco-orgs acme-corp 
 - [Creation guide](creating-organizations.md) - Apply the organisation claim
 - [Organisation Identity](keycloak-realms.md) - How an organisation's sign-in is isolated
 - [Project Architecture](../projects/project-architecture.md) - How projects fit into an organisation
-- [Organisation Administration](../../cloud-user-guide/organisation-administration.md) - The organisation administrator's side of this page
+- [Organisation Administration](../../cloud-user-guide/organization-administration.md) - The organisation administrator's side of this page

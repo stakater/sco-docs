@@ -36,7 +36,7 @@ You cannot change these settings yourself. The mesh and the Vault are not claims
 |------|-----|
 | Add and remove people | [Create an IAM User](../how-to-guides/user/create-iam-user.md), [disable or remove a user](authentication/managing-users.md#disabling-or-removing-a-user) |
 | Organise people into teams | [Create an IAM Group](../how-to-guides/user/create-iam-group.md) |
-| Make someone else an administrator | [Add an Organisation Administrator](../how-to-guides/user/add-organisation-administrator.md) |
+| Make someone else an administrator | [Add an Organisation Administrator](../how-to-guides/user/add-organization-administrator.md) |
 | Create projects | [Creating Projects](projects/creating-projects.md) |
 | Decide who can do what in a project | The project's `access` list, see [Project Roles](projects/creating-projects.md#project-roles) |
 | Connect your own identity provider | [Connect an Identity Provider](../how-to-guides/user/connect-identity-provider.md) |
@@ -48,7 +48,7 @@ Only organisation administrators can create projects and change a project's `acc
 ## From a New Organisation to a Working Project
 
 1. **Sign in** with the credentials your platform administrator gave you, and change the temporary password. See [Logging In](authentication/logging-in.md).
-1. **Add another administrator** so that the organisation never depends on one person. See [Add an Organisation Administrator](../how-to-guides/user/add-organisation-administrator.md).
+1. **Add another administrator** so that the organisation never depends on one person. See [Add an Organisation Administrator](../how-to-guides/user/add-organization-administrator.md).
 1. **Add your people**, as users and, if you like, groups. See [Managing Users](authentication/managing-users.md).
 1. **Create a project** and list in `access` who can use it and with which role. See [Creating Projects](projects/creating-projects.md).
 1. **Hand over to the project users.** They create services in the project with their own roles, for example a [virtual machine](../how-to-guides/user/provision-virtual-machine.md), an [S3 bucket](../how-to-guides/user/create-s3-bucket.md) or a [database](../how-to-guides/user/create-postgres.md), and connect to them. See [Deploy Your First App](../how-to-guides/user/deploy-first-app.md).
@@ -71,6 +71,6 @@ See [Creating Projects](projects/creating-projects.md#project-roles) and [Access
 
 ## What's Next?
 
-- [Add an Organisation Administrator](../how-to-guides/user/add-organisation-administrator.md) - Share the role
+- [Add an Organisation Administrator](../how-to-guides/user/add-organization-administrator.md) - Share the role
 - [Creating Projects](projects/creating-projects.md) - Create the first project
 - [Managing Users](authentication/managing-users.md) - Add and remove people

@@ -34,7 +34,7 @@ Everyone listed in `users` holds the organisation administrator role:
 | Organisation | Access to the organisation itself, so the person can sign in and apply claims |
 | Organisation Vault | The administrator role in the organisation's [Vault](vault.md), including reading the credentials of technical users |
 
-Organisation administrators are the only people who can create projects and change a project's `access` list. See [Organisation Administration](../../cloud-user-guide/organisation-administration.md).
+Organisation administrators are the only people who can create projects and change a project's `access` list. See [Organisation Administration](../../cloud-user-guide/organization-administration.md).
 
 ## Status Fields
 
@@ -81,4 +81,4 @@ spec:
 
 ## How-to Guide
 
-See [How to Add an Organisation Administrator](../../how-to-guides/user/add-organisation-administrator.md).
+See [How to Add an Organisation Administrator](../../how-to-guides/user/add-organization-administrator.md).

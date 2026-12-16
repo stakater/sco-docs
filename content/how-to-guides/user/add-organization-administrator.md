@@ -95,7 +95,7 @@ spec:
 
 ## What's Next?
 
-- [Organisation Administration](../../cloud-user-guide/organisation-administration.md) - What you own as an organisation administrator
+- [Organisation Administration](../../cloud-user-guide/organization-administration.md) - What you own as an organisation administrator
 - [Create an IAM User](create-iam-user.md) - Add the person's organisation user
 - [Create a Project](create-project.md) - Create a project and set who can access it
 - [API Reference: IAM Organisation Administrator](../../api-reference/public-apis/iam-organization-administrator.md) - All parameters and status fields

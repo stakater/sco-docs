@@ -4100,6 +4100,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/platform-backups.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform Backups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -6854,7 +6882,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>technicaluser.yaml
 kubectl<span class="w"> </span>get<span class="w"> </span>technicaluser<span class="w"> </span>argocd-frontend<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status}'</span>
 </code></pre></div>
-<p>Continue when the status shows <code>"ready":true</code>. Its <code>vaultPath</code> is where the credentials are: <code>stakater/technical-users/argocd-frontend</code>.</p>
+<p>Continue when the status shows <code>"ready":true</code>. Its <code>vaultPath</code> is where the credentials are: <code>stakater/technical-users/argocd-frontend</code>. If it stays on <code>Resources are being provisioned.</code>, see <a href="#troubleshooting">Troubleshooting</a>.</p>
 <!-- TODO: once #141 is merged, link to how-to-guides/user/create-technical-user.md here for all parameters, access levels and status fields. -->
 
 <h2 id="3-get-the-credentials">3. Get the Credentials<a class="headerlink" href="#3-get-the-credentials" title="Permanent link">#</a></h2>
@@ -6881,7 +6909,8 @@ kubectl<span class="w"> </span>auth<span class="w"> </span>can-i<span class="w">
 <hr>
 <h2 id="4-register-the-project-in-argocd">4. Register the Project in ArgoCD<a class="headerlink" href="#4-register-the-project-in-argocd" title="Permanent link">#</a></h2>
 <h3 id="4a-add-curl-and-jq-to-argocd">4a. Add <code>curl</code> and <code>jq</code> to ArgoCD<a class="headerlink" href="#4a-add-curl-and-jq-to-argocd" title="Permanent link">#</a></h3>
-<p>The login command in the kubeconfig runs <code>curl</code> and <code>jq</code>. The standard ArgoCD image has neither. Add them to the <code>argocd-application-controller</code> and <code>argocd-server</code> containers, either with your own ArgoCD image or with an init container, following the <a href="https://argo-cd.readthedocs.io/en/stable/operator-manual/custom_tools/">ArgoCD custom tooling pattern</a>:</p>
+<p>The login command in the kubeconfig runs <code>curl</code> and <code>jq</code>. The standard ArgoCD image has neither. Add them to the <code>argocd-application-controller</code> and <code>argocd-server</code> containers, either with your own ArgoCD image or with an init container, following the <a href="https://argo-cd.readthedocs.io/en/stable/operator-manual/custom_tools/">ArgoCD custom tooling pattern</a>.</p>
+<p>For the init container, save this as <code>tools-controller.yaml</code>. It downloads the tools for <code>amd64</code> nodes and checks their SHA-256 checksums, so the pod doesn't start if a download was changed. If your cluster can't reach GitHub, build the tools into your own image instead.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">template</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">spec</span><span class="p">:</span>
@@ -6896,12 +6925,14 @@ kubectl<span class="w"> </span>auth<span class="w"> </span>can-i<span class="w">
 <span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">&gt;-</span>
 <span class="w">              </span><span class="no">wget -qO /custom-tools/jq https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-linux-amd64 &amp;&amp;</span>
 <span class="w">              </span><span class="no">wget -qO /custom-tools/curl https://github.com/moparisthebest/static-curl/releases/download/v8.11.0/curl-amd64 &amp;&amp;</span>
+<span class="w">              </span><span class="no">echo "5942c9b0934e510ee61eb3e30273f1b3fe2590df93933a93d7c58b81d19c8ff5  /custom-tools/jq" | sha256sum -c - &amp;&amp;</span>
+<span class="w">              </span><span class="no">echo "d18aa1f4e03b50b649491ca2c401cd8c5e89e72be91ff758952ad2ab5a83135d  /custom-tools/curl" | sha256sum -c - &amp;&amp;</span>
 <span class="w">              </span><span class="no">chmod +x /custom-tools/jq /custom-tools/curl</span>
 <span class="w">          </span><span class="nt">volumeMounts</span><span class="p">:</span>
 <span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">custom-tools</span>
 <span class="w">              </span><span class="nt">mountPath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/custom-tools</span>
 <span class="w">      </span><span class="nt">containers</span><span class="p">:</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">argocd-application-controller</span><span class="w">   </span><span class="c1"># argocd-server for the server Deployment</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">argocd-application-controller</span>
 <span class="w">          </span><span class="nt">volumeMounts</span><span class="p">:</span>
 <span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">custom-tools</span>
 <span class="w">              </span><span class="nt">mountPath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/usr/local/bin/jq</span>
@@ -6910,7 +6941,9 @@ kubectl<span class="w"> </span>auth<span class="w"> </span>can-i<span class="w">
 <span class="w">              </span><span class="nt">mountPath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/usr/local/bin/curl</span>
 <span class="w">              </span><span class="nt">subPath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">curl</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>patch<span class="w"> </span>statefulset<span class="w"> </span>argocd-application-controller<span class="w"> </span>--type<span class="w"> </span>strategic<span class="w"> </span>--patch-file<span class="w"> </span>tools-controller.yaml
+<p>The server needs the same patch with a different container name. Create <code>tools-server.yaml</code> from the first file, then apply both:</p>
+<div class="highlight"><pre><span></span><code>sed<span class="w"> </span><span class="s1">'s/name: argocd-application-controller/name: argocd-server/'</span><span class="w"> </span>tools-controller.yaml<span class="w"> </span>&gt;<span class="w"> </span>tools-server.yaml
+kubectl<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>patch<span class="w"> </span>statefulset<span class="w"> </span>argocd-application-controller<span class="w"> </span>--type<span class="w"> </span>strategic<span class="w"> </span>--patch-file<span class="w"> </span>tools-controller.yaml
 kubectl<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>patch<span class="w"> </span>deployment<span class="w"> </span>argocd-server<span class="w"> </span>--type<span class="w"> </span>strategic<span class="w"> </span>--patch-file<span class="w"> </span>tools-server.yaml
 </code></pre></div>
 <h3 id="4b-create-the-cluster-secret">4b. Create the cluster Secret<a class="headerlink" href="#4b-create-the-cluster-secret" title="Permanent link">#</a></h3>
@@ -6963,10 +6996,10 @@ kubectl<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> 
 <span class="w">      </span><span class="no">kinds: ["*"]</span>
 <span class="w">      </span><span class="no">clusters: ["https://kubernetes.default.svc"]   # and any other clusters ArgoCD manages</span>
 </code></pre></div>
-<p>Restart the application controller, then check the connection:</p>
+<p>Then restart the application controller:</p>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>argocd<span class="w"> </span>rollout<span class="w"> </span>restart<span class="w"> </span>statefulset<span class="w"> </span>argocd-application-controller
-argocd<span class="w"> </span>cluster<span class="w"> </span>get<span class="w"> </span>sco-frontend<span class="w">    </span><span class="c1"># connection state: Successful</span>
 </code></pre></div>
+<p>The cluster shows <code>Unknown</code> in ArgoCD for now. ArgoCD only checks the connection once an Application uses the cluster, so you check it in step 6.</p>
 <hr>
 <h2 id="5-keep-your-claims-in-git">5. Keep Your Claims in Git<a class="headerlink" href="#5-keep-your-claims-in-git" title="Permanent link">#</a></h2>
 <p>SCO claims are ordinary Kubernetes YAML. For example:</p>
@@ -7005,17 +7038,27 @@ argocd<span class="w"> </span>cluster<span class="w"> </span>get<span class="w">
 <span class="w">    </span><span class="nt">automated</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">prune</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
-<p>The Application becomes <code>Synced</code> and <code>Healthy</code>, and the claim then becomes <code>Ready</code> like one created with <code>kubectl</code>. Check it as the TechnicalUser or in the console:</p>
+<p>When the Application is <code>Synced</code>, check the connection:</p>
+<div class="highlight"><pre><span></span><code>argocd<span class="w"> </span>cluster<span class="w"> </span>get<span class="w"> </span>sco-frontend<span class="w">    </span><span class="c1"># connection state: Successful</span>
+</code></pre></div>
+<p>Then check the claim, as the TechnicalUser or in the console:</p>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>virtualmachines.compute.cloud.stakater.com
 </code></pre></div>
+<p>The VM is ready when the claim shows <code>READY</code> as <code>True</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title"><code>Healthy</code> doesn't mean the VM is ready</p>
+<p>ArgoCD has no health check for SCO claims, so the Application shows <code>Healthy</code> as soon as the claim is created, while the VM is still being set up. Always check the claim's <code>READY</code> column.</p>
+</div>
 <h2 id="removing-resources">Removing Resources<a class="headerlink" href="#removing-resources" title="Permanent link">#</a></h2>
 <ul>
 <li>Delete a file from Git: with <code>prune: true</code>, ArgoCD deletes the claim and the platform removes the VM.</li>
 <li>Delete the Application with <code>argocd app delete frontend-vms --cascade</code>: its claims are deleted too.</li>
-<li>To revoke ArgoCD's access, delete the TechnicalUser. This removes its client and credentials, so the cluster Secret can no longer get a token.</li>
+<li>To revoke ArgoCD's access, delete the TechnicalUser. This removes its client and credentials, so the cluster Secret can no longer get a token. If you also want its claims removed, delete the Application first, because ArgoCD can't delete them afterwards.</li>
 </ul>
-<!-- TODO: confirm the error ArgoCD shows after the TechnicalUser is deleted. -->
-
+<div class="admonition warning">
+<p class="admonition-title">ArgoCD can stay green after you revoke access</p>
+<p>After the TechnicalUser is deleted, ArgoCD can keep showing the cluster as <code>Successful</code> and the Application as <code>Healthy</code>. The access is gone: the next sync fails with <code>Unauthorized</code>. Delete the cluster Secret as well, so that ArgoCD stops using it.</p>
+</div>
 <hr>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">#</a></h2>
 <table>
@@ -7028,9 +7071,9 @@ argocd<span class="w"> </span>cluster<span class="w"> </span>get<span class="w">
 </thead>
 <tbody>
 <tr>
-<td>TechnicalUser stays <code>Ready=False</code>, <code>Unready resources: vault-secret</code></td>
-<td>The organisation has no Vault</td>
-<td>Ask your platform team to enable Vault for the organisation</td>
+<td>TechnicalUser never becomes Ready and only shows <code>Resources are being provisioned.</code></td>
+<td>The organisation may have no Vault. The status doesn't name the cause</td>
+<td>Ask your platform team to check that Vault is enabled for the organisation</td>
 </tr>
 <tr>
 <td>Connecting to the project fails with <code>curl</code> or <code>jq</code> "not found"</td>
@@ -7041,6 +7084,11 @@ argocd<span class="w"> </span>cluster<span class="w"> </span>get<span class="w">
 <td><code>... is forbidden ... apis.kcp.io</code> when ArgoCD connects</td>
 <td>ArgoCD lists APIs the TechnicalUser can't see</td>
 <td>Step 4c</td>
+</tr>
+<tr>
+<td>Sync fails with <code>failed to discover server resources ... Unauthorized</code></td>
+<td>The TechnicalUser was deleted</td>
+<td>Create a new TechnicalUser and update the cluster Secret</td>
 </tr>
 <tr>
 <td><code>401 Unauthorized</code> after a few minutes</td>

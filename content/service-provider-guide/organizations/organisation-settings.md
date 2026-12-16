@@ -1,8 +1,8 @@
 # Organisation Settings and Responsibilities
 
-An organisation is set up and owned by the platform provider, and run by the organisation's own administrators. This page lists the settings you choose in the `Organization` claim, what each one means for the organisation, and where your responsibility ends and the organisation administrator's begins.
+An organisation is set up and owned by the platform provider, and run by the organisation's own administrators. This page lists the settings you choose in the organisation claim, what each one means for the organisation, and where your responsibility ends and the organisation administrator's begins.
 
-For the steps to create an organisation, see [Creating Organizations](creating-organizations.md).
+For the steps to create an organisation, see [the creation guide](creating-organizations.md).
 
 ---
 
@@ -10,15 +10,15 @@ For the steps to create an organisation, see [Creating Organizations](creating-o
 
 | | Platform provider | Organisation administrator | Project user |
 |---|---|---|---|
-| **Owns** | The `Organization` claim and everything it switches on: mesh, Vault, audit, support, network assignments | The organisation's users, groups, administrators, projects and project access | The services in the projects they can access |
-| **Acts through** | The `Organization` claim on the hosting cluster | Claims in the organisation (`User`, `Group`, `OrganizationAdministrator`, `Project`) | Claims in their project |
+| **Owns** | The organisation claim and everything it switches on: mesh, Vault, audit, support, network assignments | The organisation's users, groups, administrators, projects and project access | The services in the projects they can access |
+| **Acts through** | The organisation claim on the hosting cluster | Claims in the organisation (`User`, `Group`, `OrganizationAdministrator`, `Project`) | Claims in their project |
 | **Cannot** | Does not manage the organisation's day-to-day access | Cannot change organisation settings, or turn the mesh or the Vault on or off | Cannot change project access |
 
-The settings below live in the `Organization` claim on the hosting cluster, so every change to them goes through you.
+The settings below live in the organisation claim on the hosting cluster, so every change to them goes through you.
 
 ---
 
-## Settings in the Organization Claim
+## Settings in the Organisation Claim
 
 All settings are under `spec.parameters`. See [Step 1](creating-organizations.md#step-1-apply-the-organization-claim) for a full claim.
 
@@ -38,12 +38,12 @@ All settings are under `spec.parameters`. See [Step 1](creating-organizations.md
 | `support.enabled`, `support.jsmOrganizationId` | off | Lists the organisation's support tickets on the console Support page. Takes effect only on a hub with the support integration enabled |
 
 !!! warning
-    `support.jsmOrganizationId` decides whose tickets the console shows. It must be the numeric id of this organisation's customer. A wrong id shows another customer's tickets.
+    `support.jsmOrganizationId` decides whose tickets the console shows. It must be the numeric ID of this organisation's customer. A wrong ID shows another customer's tickets.
 
 !!! warning
     Decide on `mesh.enabled` when you create the organisation. Turning the mesh off later on an existing organisation can leave mesh resources stuck on deletion.
 
-Other fields in the claim name the identity realm, the workspace and their provider configurations. They are set at creation and left alone afterwards.
+Other fields in the claim name the identity realm, the workspace and their provider configurations. They are set at creation and left alone after that.
 
 ---
 
@@ -100,7 +100,7 @@ kubectl get organizations.infrastructure.stakater.com -n kcp-sco-orgs acme-corp 
 
 ## What's Next?
 
-- [Creating Organizations](creating-organizations.md) - Apply an `Organization` claim
+- [Creation guide](creating-organizations.md) - Apply the organisation claim
 - [Organisation Identity](keycloak-realms.md) - How an organisation's sign-in is isolated
 - [Project Architecture](../projects/project-architecture.md) - How projects fit into an organisation
 - [Organisation Administration](../../cloud-user-guide/organisation-administration.md) - The organisation administrator's side of this page

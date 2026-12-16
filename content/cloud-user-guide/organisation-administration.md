@@ -59,7 +59,7 @@ Only organisation administrators can create projects and change a project's `acc
 
 Project roles also decide who can reach what:
 
-- **Mesh and virtual machine access** (SSH, RDP) goes to the groups in a project's `access` list that hold the `compute-user`, `admin` or `cluster-admin` role. People listed by user name only do not get it.
+- **Mesh and virtual machine access** (SSH, RDP) goes to the groups in a project's `access` list that hold the `compute-user`, `admin` or `cluster-admin` role. People listed by username only do not get it.
 - **Vault access** follows the project: a person can open the project's folder in the Vault when they have access to the project. Organisation administrators additionally hold the administrator role in the Vault.
 
 See [Creating Projects](projects/creating-projects.md#project-roles) and [Access Your Organisation's Vault](../how-to-guides/user/access-vault.md).

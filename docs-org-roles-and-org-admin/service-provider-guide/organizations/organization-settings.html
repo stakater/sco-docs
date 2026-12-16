@@ -22,7 +22,7 @@
     
     
       
-        <title>Organisation Settings and Responsibilities - Stakater Cloud Orchestrator</title>
+        <title>Organization Settings and Responsibilities - Stakater Cloud Orchestrator</title>
       
     
     
@@ -95,7 +95,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#organisation-settings-and-responsibilities" class="md-skip">
+        <a href="#organization-settings-and-responsibilities" class="md-skip">
           Skip to content
         </a>
       
@@ -2351,7 +2351,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   <span class="md-ellipsis">
     
   
-    Organisation Administration
+    Organization Administration
   
 
     
@@ -3020,7 +3020,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   <span class="md-ellipsis">
     
   
-    How to Add an Organisation Administrator
+    How to Add an Organization Administrator
   
 
     
@@ -4704,7 +4704,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   <span class="md-ellipsis">
     
   
-    Organisation Settings and Responsibilities
+    Organization Settings and Responsibilities
   
 
     
@@ -4722,7 +4722,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   <span class="md-ellipsis">
     
   
-    Organisation Settings and Responsibilities
+    Organization Settings and Responsibilities
   
 
     
@@ -4761,10 +4761,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
-  <a href="#settings-in-the-organisation-claim" class="md-nav__link">
+  <a href="#settings-in-the-organization-claim" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Settings in the Organisation Claim
+        Settings in the Organization Claim
       
     </span>
   </a>
@@ -4794,10 +4794,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
-  <a href="#checking-an-organisation" class="md-nav__link">
+  <a href="#checking-an-organization" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Checking an Organisation
+        Checking an Organization
       
     </span>
   </a>
@@ -5893,7 +5893,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   <span class="md-ellipsis">
     
   
-    IAM Organisation Administrator
+    IAM Organization Administrator
   
 
     
@@ -6712,10 +6712,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
-  <a href="#settings-in-the-organisation-claim" class="md-nav__link">
+  <a href="#settings-in-the-organization-claim" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Settings in the Organisation Claim
+        Settings in the Organization Claim
       
     </span>
   </a>
@@ -6745,10 +6745,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
-  <a href="#checking-an-organisation" class="md-nav__link">
+  <a href="#checking-an-organization" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Checking an Organisation
+        Checking an Organization
       
     </span>
   </a>
@@ -6783,9 +6783,9 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
 
 
-<h1 id="organisation-settings-and-responsibilities">Organisation Settings and Responsibilities<a class="headerlink" href="#organisation-settings-and-responsibilities" title="Permanent link">#</a></h1>
-<p>An organisation is set up and owned by the platform provider, and run by the organisation's own administrators. This page lists the settings you choose in the organisation claim, what each one means for the organisation, and where your responsibility ends and the organisation administrator's begins.</p>
-<p>For the steps to create an organisation, see <a href="creating-organizations.html">the creation guide</a>.</p>
+<h1 id="organization-settings-and-responsibilities">Organization Settings and Responsibilities<a class="headerlink" href="#organization-settings-and-responsibilities" title="Permanent link">#</a></h1>
+<p>An organization is set up and owned by the platform provider, and run by the organization's own administrators. This page lists the settings you choose in the organization claim, what each one means for the organization, and where your responsibility ends and the organization administrator's begins.</p>
+<p>For the steps to create an organization, see <a href="creating-organizations.html">the creation guide</a>.</p>
 <hr>
 <h2 id="who-owns-what">Who Owns What<a class="headerlink" href="#who-owns-what" title="Permanent link">#</a></h2>
 <table>
@@ -6793,53 +6793,53 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <tr>
 <th></th>
 <th>Platform provider</th>
-<th>Organisation administrator</th>
+<th>Organization administrator</th>
 <th>Project user</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Owns</strong></td>
-<td>The organisation claim and everything it switches on: mesh, Vault, audit, support, network assignments</td>
-<td>The organisation's users, groups, administrators, projects and project access</td>
+<td>The organization claim and everything it switches on: mesh, Vault, audit, support, network assignments</td>
+<td>The organization's users, groups, administrators, projects and project access</td>
 <td>The services in the projects they can access</td>
 </tr>
 <tr>
 <td><strong>Acts through</strong></td>
-<td>The organisation claim on the hosting cluster</td>
-<td>Claims in the organisation (<code>User</code>, <code>Group</code>, <code>OrganizationAdministrator</code>, <code>Project</code>)</td>
+<td>The organization claim on the hosting cluster</td>
+<td>Claims in the organization (<code>User</code>, <code>Group</code>, <code>OrganizationAdministrator</code>, <code>Project</code>)</td>
 <td>Claims in their project</td>
 </tr>
 <tr>
 <td><strong>Cannot</strong></td>
-<td>Does not manage the organisation's day-to-day access</td>
-<td>Cannot change organisation settings, or turn the mesh or the Vault on or off</td>
+<td>Does not manage the organization's day-to-day access</td>
+<td>Cannot change organization settings, or turn the mesh or the Vault on or off</td>
 <td>Cannot change project access</td>
 </tr>
 </tbody>
 </table>
-<p>The settings below live in the organisation claim on the hosting cluster, so every change to them goes through you.</p>
+<p>The settings below live in the organization claim on the hosting cluster, so every change to them goes through you.</p>
 <hr>
-<h2 id="settings-in-the-organisation-claim">Settings in the Organisation Claim<a class="headerlink" href="#settings-in-the-organisation-claim" title="Permanent link">#</a></h2>
+<h2 id="settings-in-the-organization-claim">Settings in the Organization Claim<a class="headerlink" href="#settings-in-the-organization-claim" title="Permanent link">#</a></h2>
 <p>All settings are under <code>spec.parameters</code>. See <a href="creating-organizations.html#step-1-apply-the-organization-claim">Step 1</a> for a full claim.</p>
 <table>
 <thead>
 <tr>
 <th>Setting</th>
 <th>Default</th>
-<th>What it does for the organisation</th>
+<th>What it does for the organization</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>adminEmail</code></td>
 <td>required</td>
-<td>The first organisation administrator. See <a href="#handing-over-the-first-administrator">Handing Over the First Administrator</a></td>
+<td>The first organization administrator. See <a href="#handing-over-the-first-administrator">Handing Over the First Administrator</a></td>
 </tr>
 <tr>
 <td><code>mesh.enabled</code></td>
 <td><code>true</code></td>
-<td>Provisions the organisation's default mesh. Takes effect only on a hub that runs the platform mesh (<code>meshPlatform.enabled</code> on the <code>KubeStackConfig</code> claim, off by default on <code>scobasic</code>). On any other hub the organisation has no mesh, whatever you set</td>
+<td>Provisions the organization's default mesh. Takes effect only on a hub that runs the platform mesh (<code>meshPlatform.enabled</code> on the <code>KubeStackConfig</code> claim, off by default on <code>scobasic</code>). On any other hub the organization has no mesh, whatever you set</td>
 </tr>
 <tr>
 <td><code>mesh.gatewayEnabled</code></td>
@@ -6854,7 +6854,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <tr>
 <td><code>bao.enabled</code></td>
 <td><code>true</code></td>
-<td>Provisions the organisation's Vault, named <code>&lt;org&gt;-default-bao</code>. Without it, services that store credentials have nowhere to put them</td>
+<td>Provisions the organization's Vault, named <code>&lt;org&gt;-default-bao</code>. Without it, services that store credentials have nowhere to put them</td>
 </tr>
 <tr>
 <td><code>bao.name</code></td>
@@ -6864,47 +6864,47 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <tr>
 <td><code>audit.enabled</code></td>
 <td><code>true</code></td>
-<td>Deploys the organisation's audit log and routes <code>/audit</code> for its projects. Takes effect only on clusters that enable audit in the platform configuration. Set <code>false</code> to opt the organisation out</td>
+<td>Deploys the organization's audit log and routes <code>/audit</code> for its projects. Takes effect only on clusters that enable audit in the platform configuration. Set <code>false</code> to opt the organization out</td>
 </tr>
 <tr>
 <td><code>authzRelay.enabled</code></td>
 <td><code>true</code></td>
-<td>Deploys the authorisation relay for virtual machine subresources such as console access. Requests are authorised against the organisation</td>
+<td>Deploys the authorisation relay for virtual machine subresources such as console access. Requests are authorised against the organization</td>
 </tr>
 <tr>
 <td><code>customerAdmin.mode</code></td>
 <td>platform default</td>
-<td>Scope of the customer-admin role on the organisation's hosted clusters: <code>restricted</code> or <code>full</code> (also grants the built-in <code>cluster-admin</code>). A per-cluster mode overrides it</td>
+<td>Scope of the customer-admin role on the organization's hosted clusters: <code>restricted</code> or <code>full</code> (also grants the built-in <code>cluster-admin</code>). A per-cluster mode overrides it</td>
 </tr>
 <tr>
 <td><code>externalNetworks</code></td>
 <td>none</td>
-<td>External networks the organisation's projects may use. The networks must already exist. Projects pick one with <code>network.externalRef</code></td>
+<td>External networks the organization's projects may use. The networks must already exist. Projects pick one with <code>network.externalRef</code></td>
 </tr>
 <tr>
 <td><code>access</code></td>
 <td>none</td>
-<td>Organisation roles for further users and groups, set by you. Service roles also grant access to the matching service over the mesh. Any organisation access grants mesh reachability to the organisation's API</td>
+<td>Organization roles for further users and groups, set by you. Service roles also grant access to the matching service over the mesh. Any organization access grants mesh reachability to the organization's API</td>
 </tr>
 <tr>
 <td><code>support.enabled</code>, <code>support.jsmOrganizationId</code></td>
 <td>off</td>
-<td>Lists the organisation's support tickets on the console Support page. Takes effect only on a hub with the support integration enabled</td>
+<td>Lists the organization's support tickets on the console Support page. Takes effect only on a hub with the support integration enabled</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><code>support.jsmOrganizationId</code> decides whose tickets the console shows. It must be the numeric ID of this organisation's customer. A wrong ID shows another customer's tickets.</p>
+<p><code>support.jsmOrganizationId</code> decides whose tickets the console shows. It must be the numeric ID of this organization's customer. A wrong ID shows another customer's tickets.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Decide on <code>mesh.enabled</code> when you create the organisation. Turning the mesh off later on an existing organisation can leave mesh resources stuck on deletion.</p>
+<p>Decide on <code>mesh.enabled</code> when you create the organization. Turning the mesh off later on an existing organization can leave mesh resources stuck on deletion.</p>
 </div>
 <p>Other fields in the claim name the identity realm, the workspace and their provider configurations. They are set at creation and left alone after that.</p>
 <hr>
 <h2 id="handing-over-the-first-administrator">Handing Over the First Administrator<a class="headerlink" href="#handing-over-the-first-administrator" title="Permanent link">#</a></h2>
-<p><code>adminEmail</code> names the first organisation administrator. The platform creates them as two claims in the organisation's <code>default</code> namespace, the same as any administrator the organisation adds later:</p>
+<p><code>adminEmail</code> names the first organization administrator. The platform creates them as two claims in the organization's <code>default</code> namespace, the same as any administrator the organization adds later:</p>
 <table>
 <thead>
 <tr>
@@ -6923,12 +6923,12 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </tr>
 </tbody>
 </table>
-<p>The platform creates them once. When <code>status.admin.bootstrapped</code> is <code>true</code>, they belong to the organisation: the administrators can change or delete them, and the platform does not put them back. Do not recreate them for an organisation that has handed them over.</p>
-<p>The initial password is in <code>status.admin.passwordBase64</code>. Hand it over as described in <a href="creating-organizations.html#step-3-hand-over-to-the-organization-administrator">Step 3</a>. Organisations created on older releases have no such claims, and <code>status.admin.bootstrapped</code> is absent for them.</p>
-<p>From this point the organisation administrator can add further administrators with an <a href="../../how-to-guides/user/add-organization-administrator.html"><code>OrganizationAdministrator</code> claim</a>. You do not need to.</p>
+<p>The platform creates them once. When <code>status.admin.bootstrapped</code> is <code>true</code>, they belong to the organization: the administrators can change or delete them, and the platform does not put them back. Do not recreate them for an organization that has handed them over.</p>
+<p>The initial password is in <code>status.admin.passwordBase64</code>. Hand it over as described in <a href="creating-organizations.html#step-3-hand-over-to-the-organization-administrator">Step 3</a>. Organizations created on older releases have no such claims, and <code>status.admin.bootstrapped</code> is absent for them.</p>
+<p>From this point the organization administrator can add further administrators with an <a href="../../how-to-guides/user/add-organization-administrator.html"><code>OrganizationAdministrator</code> claim</a>. You do not need to.</p>
 <hr>
 <h2 id="what-you-stay-responsible-for">What You Stay Responsible For<a class="headerlink" href="#what-you-stay-responsible-for" title="Permanent link">#</a></h2>
-<p>After handover the organisation administrator runs the organisation. You still own the parts they cannot reach:</p>
+<p>After handover the organization administrator runs the organization. You still own the parts they cannot reach:</p>
 <table>
 <thead>
 <tr>
@@ -6939,23 +6939,23 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <tbody>
 <tr>
 <td><strong>Mesh</strong></td>
-<td>The platform mesh on the hub, and the organisation's mesh and gateway. If people cannot reach their projects over the mesh, the cause is on your side</td>
+<td>The platform mesh on the hub, and the organization's mesh and gateway. If people cannot reach their projects over the mesh, the cause is on your side</td>
 </tr>
 <tr>
 <td><strong>Vault</strong></td>
-<td>The organisation's Vault: that it is provisioned, initialised and healthy. Organisation administrators and project users only sign in to it</td>
+<td>The organization's Vault: that it is provisioned, initialised and healthy. Organization administrators and project users only sign in to it</td>
 </tr>
 <tr>
 <td><strong>Settings</strong></td>
-<td>Every change to the settings above. Ask the organisation administrator before you turn off something they use</td>
+<td>Every change to the settings above. Ask the organization administrator before you turn off something they use</td>
 </tr>
 <tr>
 <td><strong>Support</strong></td>
-<td>The mapping of the organisation to its support tickets</td>
+<td>The mapping of the organization to its support tickets</td>
 </tr>
 <tr>
 <td><strong>Lifecycle</strong></td>
-<td>Deleting the organisation</td>
+<td>Deleting the organization</td>
 </tr>
 <tr>
 <td><strong>Platform versions</strong></td>
@@ -6963,23 +6963,23 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </tr>
 </tbody>
 </table>
-<p>What you do not do: add or remove the organisation's users, groups or projects, or decide who can access a project. That is the organisation administrator's job, and the claims they apply do not need your involvement.</p>
+<p>What you do not do: add or remove the organization's users, groups or projects, or decide who can access a project. That is the organization administrator's job, and the claims they apply do not need your involvement.</p>
 <hr>
-<h2 id="checking-an-organisation">Checking an Organisation<a class="headerlink" href="#checking-an-organisation" title="Permanent link">#</a></h2>
+<h2 id="checking-an-organization">Checking an Organization<a class="headerlink" href="#checking-an-organization" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>organizations.infrastructure.stakater.com<span class="w"> </span>-n<span class="w"> </span>kcp-sco-orgs<span class="w"> </span>acme-corp
 </code></pre></div>
-<p>The organisation is ready when <code>READY</code> is <code>True</code>. To see what the claim has switched on:</p>
+<p>The organization is ready when <code>READY</code> is <code>True</code>. To see what the claim has switched on:</p>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>organizations.infrastructure.stakater.com<span class="w"> </span>-n<span class="w"> </span>kcp-sco-orgs<span class="w"> </span>acme-corp<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.mesh}{"\n"}{.status.bao}{"\n"}{.status.admin.bootstrapped}{"\n"}'</span>
 </code></pre></div>
-<p><code>status.mesh</code> and <code>status.bao</code> carry <code>enabled</code> and the name once the mesh and the Vault are provisioned, and are absent when the setting is off. If you enabled the mesh in the claim but <code>status.mesh</code> stays absent, check first that the hub runs the platform mesh. <code>status.admin.bootstrapped</code> is <code>true</code> once the first administrator has been handed over, and absent on organisations created on older releases.</p>
+<p><code>status.mesh</code> and <code>status.bao</code> carry <code>enabled</code> and the name once the mesh and the Vault are provisioned, and are absent when the setting is off. If you enabled the mesh in the claim but <code>status.mesh</code> stays absent, check first that the hub runs the platform mesh. <code>status.admin.bootstrapped</code> is <code>true</code> once the first administrator has been handed over, and absent on organizations created on older releases.</p>
 <hr>
 <h2 id="whats-next">What's Next?<a class="headerlink" href="#whats-next" title="Permanent link">#</a></h2>
 <ul>
-<li><a href="creating-organizations.html">Creation guide</a> - Apply the organisation claim</li>
-<li><a href="keycloak-realms.html">Organisation Identity</a> - How an organisation's sign-in is isolated</li>
-<li><a href="../projects/project-architecture.html">Project Architecture</a> - How projects fit into an organisation</li>
-<li><a href="../../cloud-user-guide/organization-administration.html">Organisation Administration</a> - The organisation administrator's side of this page</li>
+<li><a href="creating-organizations.html">Creation guide</a> - Apply the organization claim</li>
+<li><a href="keycloak-realms.html">Organization Identity</a> - How an organization's sign-in is isolated</li>
+<li><a href="../projects/project-architecture.html">Project Architecture</a> - How projects fit into an organization</li>
+<li><a href="../../cloud-user-guide/organization-administration.html">Organization Administration</a> - The organization administrator's side of this page</li>
 </ul>
 
 

@@ -22,7 +22,7 @@
     
     
       
-        <title>IAM Organisation Administrator - Stakater Cloud Orchestrator</title>
+        <title>IAM Organization Administrator - Stakater Cloud Orchestrator</title>
       
     
     
@@ -95,7 +95,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#iam-organisation-administrator" class="md-skip">
+        <a href="#iam-organization-administrator" class="md-skip">
           Skip to content
         </a>
       
@@ -2351,7 +2351,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   <span class="md-ellipsis">
     
   
-    Organisation Administration
+    Organization Administration
   
 
     
@@ -3020,7 +3020,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   <span class="md-ellipsis">
     
   
-    How to Add an Organisation Administrator
+    How to Add an Organization Administrator
   
 
     
@@ -4691,7 +4691,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   <span class="md-ellipsis">
     
   
-    Organisation Settings and Responsibilities
+    Organization Settings and Responsibilities
   
 
     
@@ -5787,7 +5787,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   <span class="md-ellipsis">
     
   
-    IAM Organisation Administrator
+    IAM Organization Administrator
   
 
     
@@ -5805,7 +5805,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   <span class="md-ellipsis">
     
   
-    IAM Organisation Administrator
+    IAM Organization Administrator
   
 
     
@@ -5872,10 +5872,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-an-organisation-administrator-can-do" class="md-nav__link">
+  <a href="#what-an-organization-administrator-can-do" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What an Organisation Administrator Can Do
+        What an Organization Administrator Can Do
       
     </span>
   </a>
@@ -6796,10 +6796,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-an-organisation-administrator-can-do" class="md-nav__link">
+  <a href="#what-an-organization-administrator-can-do" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What an Organisation Administrator Can Do
+        What an Organization Administrator Can Do
       
     </span>
   </a>
@@ -6895,8 +6895,8 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
 
 
-<h1 id="iam-organisation-administrator">IAM Organisation Administrator<a class="headerlink" href="#iam-organisation-administrator" title="Permanent link">#</a></h1>
-<p>Makes organisation users organisation administrators.</p>
+<h1 id="iam-organization-administrator">IAM Organization Administrator<a class="headerlink" href="#iam-organization-administrator" title="Permanent link">#</a></h1>
+<p>Makes organization users organization administrators.</p>
 <h2 id="api-details">API Details<a class="headerlink" href="#api-details" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -6939,13 +6939,13 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <tr>
 <td><code>users</code></td>
 <td><code>string[]</code></td>
-<td>Usernames of the people who become organisation administrators. On this platform a user's username is their email address, for example <code>jane.doe@acmecorp.example.com</code>. Each person must already be an <a href="iam-user.html">organisation user</a></td>
+<td>Usernames of the people who become organization administrators. On this platform a user's username is their email address, for example <code>jane.doe@acmecorp.example.com</code>. Each person must already be an <a href="iam-user.html">organization user</a></td>
 </tr>
 </tbody>
 </table>
 <p>The claim only adds people to the role. It does not create users, and it does not change a user's access to a project: that comes from the project's <code>access</code> list.</p>
-<h2 id="what-an-organisation-administrator-can-do">What an Organisation Administrator Can Do<a class="headerlink" href="#what-an-organisation-administrator-can-do" title="Permanent link">#</a></h2>
-<p>Everyone listed in <code>users</code> holds the organisation administrator role:</p>
+<h2 id="what-an-organization-administrator-can-do">What an Organization Administrator Can Do<a class="headerlink" href="#what-an-organization-administrator-can-do" title="Permanent link">#</a></h2>
+<p>Everyone listed in <code>users</code> holds the organization administrator role:</p>
 <table>
 <thead>
 <tr>
@@ -6956,23 +6956,23 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <tbody>
 <tr>
 <td>Platform services</td>
-<td>Full control of the cloud APIs enabled in your organisation: users, groups, administrators, projects and the other organisation-level claims</td>
+<td>Full control of the cloud APIs enabled in your organization: users, groups, administrators, projects and the other organization-level claims</td>
 </tr>
 <tr>
 <td>Usage data</td>
 <td>Read access to the usage data of every project</td>
 </tr>
 <tr>
-<td>Organisation</td>
-<td>Access to the organisation itself, so the person can sign in and apply claims</td>
+<td>Organization</td>
+<td>Access to the organization itself, so the person can sign in and apply claims</td>
 </tr>
 <tr>
-<td>Organisation Vault</td>
-<td>The administrator role in the organisation's <a href="vault.html">Vault</a>, including reading the credentials of technical users</td>
+<td>Organization Vault</td>
+<td>The administrator role in the organization's <a href="vault.html">Vault</a>, including reading the credentials of technical users</td>
 </tr>
 </tbody>
 </table>
-<p>Organisation administrators are the only people who can create projects and change a project's <code>access</code> list. See <a href="../../cloud-user-guide/organization-administration.html">Organisation Administration</a>.</p>
+<p>Organization administrators are the only people who can create projects and change a project's <code>access</code> list. See <a href="../../cloud-user-guide/organization-administration.html">Organization Administration</a>.</p>
 <h2 id="status-fields">Status Fields<a class="headerlink" href="#status-fields" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -6986,7 +6986,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <tr>
 <td><code>status.roles</code></td>
 <td><code>string[]</code></td>
-<td>Organisation roles granted to the listed users</td>
+<td>Organization roles granted to the listed users</td>
 </tr>
 <tr>
 <td><code>status.conditions</code></td>
@@ -7020,12 +7020,12 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <h2 id="behaviour-notes">Behaviour Notes<a class="headerlink" href="#behaviour-notes" title="Permanent link">#</a></h2>
 <ul>
 <li><strong>Several claims add up.</strong> You can keep one claim per team. A person who is listed in any claim is an administrator.</li>
-<li><strong>Removing a person revokes the role.</strong> Take them out of <code>users</code>, or delete the claim. Their organisation roles are removed with it.</li>
-<li><strong>The first administrator is a claim too.</strong> Your platform administrator names the first administrator when your organisation is created. The platform then creates a <code>User</code> named <code>initial-admin</code> and an <code>OrganizationAdministrator</code> named <code>initial-administrator</code> for them. From then on they are yours: change or delete them like any other claim, for example to off-board that person. Organisations created on older releases have no such claims, and their first administrator keeps the role.</li>
-<li><strong>Keep at least one administrator.</strong> If every administrator is removed, nobody in the organisation can create projects or change project access, so ask your platform administrator for help.</li>
+<li><strong>Removing a person revokes the role.</strong> Take them out of <code>users</code>, or delete the claim. Their organization roles are removed with it.</li>
+<li><strong>The first administrator is a claim too.</strong> Your platform administrator names the first administrator when your organization is created. The platform then creates a <code>User</code> named <code>initial-admin</code> and an <code>OrganizationAdministrator</code> named <code>initial-administrator</code> for them. From then on they are yours: change or delete them like any other claim, for example to off-board that person. Organizations created on older releases have no such claims, and their first administrator keeps the role.</li>
+<li><strong>Keep at least one administrator.</strong> If every administrator is removed, nobody in the organization can create projects or change project access, so ask your platform administrator for help.</li>
 </ul>
 <h2 id="how-to-guide">How-to Guide<a class="headerlink" href="#how-to-guide" title="Permanent link">#</a></h2>
-<p>See <a href="../../how-to-guides/user/add-organization-administrator.html">How to Add an Organisation Administrator</a>.</p>
+<p>See <a href="../../how-to-guides/user/add-organization-administrator.html">How to Add an Organization Administrator</a>.</p>
 
 
 

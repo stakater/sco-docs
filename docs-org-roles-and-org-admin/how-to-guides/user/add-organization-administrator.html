@@ -22,7 +22,7 @@
     
     
       
-        <title>How to Add an Organisation Administrator - Stakater Cloud Orchestrator</title>
+        <title>How to Add an Organization Administrator - Stakater Cloud Orchestrator</title>
       
     
     
@@ -95,7 +95,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#how-to-add-an-organisation-administrator" class="md-skip">
+        <a href="#how-to-add-an-organization-administrator" class="md-skip">
           Skip to content
         </a>
       
@@ -2353,7 +2353,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   <span class="md-ellipsis">
     
   
-    Organisation Administration
+    Organization Administration
   
 
     
@@ -3033,7 +3033,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   <span class="md-ellipsis">
     
   
-    How to Add an Organisation Administrator
+    How to Add an Organization Administrator
   
 
     
@@ -3051,7 +3051,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   <span class="md-ellipsis">
     
   
-    How to Add an Organisation Administrator
+    How to Add an Organization Administrator
   
 
     
@@ -4832,7 +4832,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   <span class="md-ellipsis">
     
   
-    Organisation Settings and Responsibilities
+    Organization Settings and Responsibilities
   
 
     
@@ -5915,7 +5915,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   <span class="md-ellipsis">
     
   
-    IAM Organisation Administrator
+    IAM Organization Administrator
   
 
     
@@ -6827,22 +6827,22 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
 
 
-<h1 id="how-to-add-an-organisation-administrator">How to Add an Organisation Administrator<a class="headerlink" href="#how-to-add-an-organisation-administrator" title="Permanent link">#</a></h1>
-<p>Learn how to make another person an organisation administrator with an <code>OrganizationAdministrator</code> claim, and how to remove one again.</p>
-<p>Maria, an organisation administrator at ACME Corp, is going on leave. She wants Jamal, who already has an organisation user, to be able to create projects and change project access while she is away.</p>
+<h1 id="how-to-add-an-organization-administrator">How to Add an Organization Administrator<a class="headerlink" href="#how-to-add-an-organization-administrator" title="Permanent link">#</a></h1>
+<p>Learn how to make another person an organization administrator with an <code>OrganizationAdministrator</code> claim, and how to remove one again.</p>
+<p>Maria, an organization administrator at ACME Corp, is going on leave. She wants Jamal, who already has an organization user, to be able to create projects and change project access while she is away.</p>
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">#</a></h2>
 <ul>
-<li>You are an organisation administrator. The first one is named by your platform administrator when the organisation is created</li>
+<li>You are an organization administrator. The first one is named by your platform administrator when the organization is created</li>
 <li>The <code>organizationadministrator.iam.cloud.stakater.com</code> API available</li>
-<li><code>kubectl</code> configured with your organisation project kubeconfig</li>
-<li>The person already has an organisation user. If not, <a href="create-iam-user.html">create one</a> first</li>
+<li><code>kubectl</code> configured with your organization project kubeconfig</li>
+<li>The person already has an organization user. If not, <a href="create-iam-user.html">create one</a> first</li>
 </ul>
 <h2 id="what-gets-created">What Gets Created<a class="headerlink" href="#what-gets-created" title="Permanent link">#</a></h2>
 <p>When you create an OrganizationAdministrator claim, the platform grants the people in <code>users</code>:</p>
 <ul>
-<li>The organisation administrator role, so they can create projects, manage users and groups, and change project access</li>
+<li>The organization administrator role, so they can create projects, manage users and groups, and change project access</li>
 <li>Read access to the usage data of every project</li>
-<li>The administrator role in your organisation's Vault, including the credentials of technical users</li>
+<li>The administrator role in your organization's Vault, including the credentials of technical users</li>
 </ul>
 <p>The claim does not give anyone access to a project's resources by itself. Administrators who also need to work in a project are added to that project's <code>access</code> list like everyone else.</p>
 <h2 id="step-1-define-your-claim">Step 1: Define Your Claim<a class="headerlink" href="#step-1-define-your-claim" title="Permanent link">#</a></h2>
@@ -6869,7 +6869,7 @@ platform-team   True     True    ...           1m
 <p>The claim is ready when <code>READY</code> is <code>True</code>. The roles the platform granted are in the status:</p>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>organizationadministrator.iam.cloud.stakater.com<span class="w"> </span>platform-team<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.roles}'</span>
 </code></pre></div>
-<p>Ask Jamal to sign in with the organisation project kubeconfig or the console and create or list a project to confirm the role works.</p>
+<p>Ask Jamal to sign in with the organization project kubeconfig or the console and create or list a project to confirm the role works.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The Vault access follows shortly after the claim is <code>Ready</code>. If Jamal can sign in to the console but not to the Vault straight away, wait a few minutes and try again.</p>
@@ -6878,10 +6878,10 @@ platform-team   True     True    ...           1m
 <p>Take the person out of <code>users</code> and apply the claim again, or delete the claim to remove everyone it lists:</p>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>organizationadministrator.iam.cloud.stakater.com<span class="w"> </span>platform-team
 </code></pre></div>
-<p>Their organisation roles are removed with the claim. Their organisation user stays, and so does any access they hold through a project's <code>access</code> list. To take that away, edit the project, or <a href="../../cloud-user-guide/authentication/managing-users.html#disabling-or-removing-a-user">disable or remove the user</a>.</p>
+<p>Their organization roles are removed with the claim. Their organization user stays, and so does any access they hold through a project's <code>access</code> list. To take that away, edit the project, or <a href="../../cloud-user-guide/authentication/managing-users.html#disabling-or-removing-a-user">disable or remove the user</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Keep at least one administrator. If every administrator is removed, nobody in the organisation can create projects or change project access, so ask your platform administrator for help.</p>
+<p>Keep at least one administrator. If every administrator is removed, nobody in the organization can create projects or change project access, so ask your platform administrator for help.</p>
 </div>
 <h2 id="full-example">Full Example<a class="headerlink" href="#full-example" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">iam.cloud.stakater.com/v1</span>
@@ -6896,10 +6896,10 @@ platform-team   True     True    ...           1m
 </code></pre></div>
 <h2 id="whats-next">What's Next?<a class="headerlink" href="#whats-next" title="Permanent link">#</a></h2>
 <ul>
-<li><a href="../../cloud-user-guide/organization-administration.html">Organisation Administration</a> - What you own as an organisation administrator</li>
-<li><a href="create-iam-user.html">Create an IAM User</a> - Add the person's organisation user</li>
+<li><a href="../../cloud-user-guide/organization-administration.html">Organization Administration</a> - What you own as an organization administrator</li>
+<li><a href="create-iam-user.html">Create an IAM User</a> - Add the person's organization user</li>
 <li><a href="create-project.html">Create a Project</a> - Create a project and set who can access it</li>
-<li><a href="../../api-reference/public-apis/iam-organization-administrator.html">API Reference: IAM Organisation Administrator</a> - All parameters and status fields</li>
+<li><a href="../../api-reference/public-apis/iam-organization-administrator.html">API Reference: IAM Organization Administrator</a> - All parameters and status fields</li>
 </ul>
 
 

@@ -11,8 +11,8 @@ What to keep free on the cluster for SCO:
 | **Minimum** | 20 | 40 |
 | **Recommended** | 24 | 64 |
 
-- **Minimum** is what the SCO pods request. The scheduler places pods by their requests, so below this some SCO pods will not start.
-- **Recommended** covers every part at its peak at the same time, for example during an upgrade, with headroom.
+- **Minimum** is what the SCO pods request. The scheduler places pods by their requests, so below this some SCO pods will not start. Part of it grows with the number of nodes: the figures come from an eight-node cluster, and on three nodes the minimum is about 17 vCPU (see note 4).
+- **Recommended** covers every part at its peak at the same time, for example during an upgrade, with headroom: the larger of the requested and peak figures below, plus 25%, rounded up to whole steps of 4 vCPU and 8 GB.
 
 Measured over four days on a cluster that runs `scobasic`:
 
@@ -48,7 +48,7 @@ Busy use (the 95th percentile over four days) next to what each part requests. S
 | OpenBao | 0.1 | 0.3 | – | – | 75 |
 | STUN and TURN gateway | < 0.1 | 0.1 | 0.8 | 0.2 | – |
 | Argo CD | 0.8 | 5.6 | 3.5 | 9.7 | – |
-| Backup (OADP) | < 0.1 | 0.4 | 5.1 | 1.4 | – |
+| Backup (OADP) (note 4) | < 0.1 | 0.4 | 5.1 | 1.4 | – |
 | Other operators (note 3) | 0.3 | 4.2 | 1.6 | 3.0 | – |
 | **Total** | **5** | **35** | **19** | **36** | **221** |
 
@@ -59,6 +59,7 @@ Notes:
 1. **The KCL function** renders the platform's resources. Its CPU and memory rise when the platform re-renders many resources at once, for example during an upgrade: it peaked at 2 vCPU and 16 GB in the window. It runs three replicas, each limited to 8 vCPU and 8 GiB.
 1. **Keycloak:** `scobasic` runs two instances, one for the SCO console and one for public sign-in, each with a three-replica Postgres of 3 × 10 GiB.
 1. **Other operators:** cert-manager, cert-utils, External Secrets, logging and observability operators, CloudNativePG, Reloader, group sync, RBAC, vertical pod autoscaler, volume expander, health checks, the patch operator and the cost and metrics relays. Each uses under 2 GB.
+1. **Backup (OADP)** runs a node agent on every node, which requests 0.5 vCPU and 128 MiB each and uses almost nothing while no backup runs. On the eight-node measurement cluster that is 4 of the 5.1 vCPU. On three nodes OADP requests about 2.6 vCPU.
 
 ### Limits
 

@@ -107,9 +107,7 @@
   {
     "version": "docs-technical-user",
     "title": "docs-technical-user",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-sa-9358-admin-sign-in",
@@ -139,7 +137,9 @@
   {
     "version": "docs-org-roles-and-org-admin",
     "title": "docs-org-roles-and-org-admin",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-org-access-platform-api-over-mesh",

@@ -48,10 +48,10 @@ Only organisation administrators can create projects and change a project's `acc
 ## From a New Organisation to a Working Project
 
 1. **Sign in** with the credentials your platform administrator gave you, and change the temporary password. See [Logging In](authentication/logging-in.md).
-2. **Add another administrator** so that the organisation never depends on one person. See [Add an Organisation Administrator](../how-to-guides/user/add-organisation-administrator.md).
-3. **Add your people**, as users and, if you like, groups. See [Managing Users](authentication/managing-users.md).
-4. **Create a project** and list in `access` who can use it and with which role. See [Creating Projects](projects/creating-projects.md).
-5. **Hand over to the project users.** They create services in the project with their own roles, for example a [virtual machine](../how-to-guides/user/provision-virtual-machine.md), an [S3 bucket](../how-to-guides/user/create-s3-bucket.md) or a [database](../how-to-guides/user/create-postgres.md), and connect to them. See [Deploy Your First App](../how-to-guides/user/deploy-first-app.md).
+1. **Add another administrator** so that the organisation never depends on one person. See [Add an Organisation Administrator](../how-to-guides/user/add-organisation-administrator.md).
+1. **Add your people**, as users and, if you like, groups. See [Managing Users](authentication/managing-users.md).
+1. **Create a project** and list in `access` who can use it and with which role. See [Creating Projects](projects/creating-projects.md).
+1. **Hand over to the project users.** They create services in the project with their own roles, for example a [virtual machine](../how-to-guides/user/provision-virtual-machine.md), an [S3 bucket](../how-to-guides/user/create-s3-bucket.md) or a [database](../how-to-guides/user/create-postgres.md), and connect to them. See [Deploy Your First App](../how-to-guides/user/deploy-first-app.md).
 
 ---
 

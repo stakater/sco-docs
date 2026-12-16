@@ -89,6 +89,7 @@ nav:
           - installation/kcp-admin-sign-in.md
           - installation/openbao-unseal.md
           - installation/configuration.md
+          - installation/platform-backups.md
       - Release Notes:
           - release-notes/index.md
           - release-notes/1.3.0.md

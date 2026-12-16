@@ -7506,19 +7506,20 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <h1 id="scobasic-installation"><code>scobasic</code> Installation<a class="headerlink" href="#scobasic-installation" title="Permanent link">#</a></h1>
 <p>Install Stakater Cloud Orchestrator onto a cluster you already run.</p>
 <h2 id="when-to-use-this-variant">When to use this variant<a class="headerlink" href="#when-to-use-this-variant" title="Permanent link">#</a></h2>
-<p><code>scobasic</code> adds SCO to an <strong>existing</strong> OpenShift cluster. Unlike
-<a href="openshift.html"><code>hosting</code></a>, it does not bring up the underlying platform layer —
-it expects your cluster to already provide storage and load balancing, and it
-installs a smaller set of components on top.</p>
-<p>Choose <code>scobasic</code> when the cluster is yours, already in use, and you want SCO
-alongside what is there. Choose <code>hosting</code> when you are dedicating a cluster to
-SCO and want it built from scratch.</p>
+<p><code>scobasic</code> adds SCO to an <strong>existing</strong> OpenShift cluster. It does not bring up
+the underlying platform layer — it expects your cluster to already provide
+storage and load balancing, and it installs a smaller set of components on top.</p>
+<p><code>scobasic</code> is the variant for installing SCO on your own cluster, and the one
+the distribution registry carries. The other variant, <code>hosting</code>, builds a
+dedicated cluster from scratch, including storage and the platform networking
+layer. Stakater installs it on Stakater-managed hubs; it is not available from
+the distribution registry.</p>
 <div class="admonition warning">
 <p class="admonition-title">This variant installs neither storage nor load balancing</p>
-<p>The <code>hosting</code> variant deploys ODF and the platform networking layer for you.
-<strong><code>scobasic</code> does neither.</strong> A working RWO StorageClass and working
-<code>LoadBalancer</code> Services must already exist before you begin. This is the
-single most common reason a <code>scobasic</code> installation fails.</p>
+<p><strong><code>scobasic</code> deploys neither a storage layer nor load balancing.</strong> A working
+RWO StorageClass and working <code>LoadBalancer</code> Services must already exist
+before you begin. This is the single most common reason a <code>scobasic</code>
+installation fails.</p>
 </div>
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">#</a></h2>
 <p>In addition to the <a href="prerequisites.html">general prerequisites</a>:</p>
@@ -7692,9 +7693,10 @@ offer.</p>
 <code>resourceProfile</code> to <code>lean</code>: the default profile requests substantially more
 and will leave pods unscheduled on a three-node cluster.</p>
 <h2 id="preparing-the-claim-files">Preparing the claim files<a class="headerlink" href="#preparing-the-claim-files" title="Permanent link">#</a></h2>
-<p><code>ksp up</code> applies three files. The structure matches the
-<a href="openshift.html#step-2-prepare-claim-files">hosting installation</a>; the values
-below are what differ for <code>scobasic</code>.</p>
+<p><code>ksp up</code> applies three files. The claim structure and the description of each
+field are on the <a href="openshift.html#step-2-prepare-claim-files">OpenShift Installation</a>
+page, which shows them for the <code>hosting</code> variant; the values below are the ones
+for <code>scobasic</code>.</p>
 <h3 id="kubestackconfig-claim">KubeStackConfig claim<a class="headerlink" href="#kubestackconfig-claim" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cloud.stakater.com/v1alpha1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KubeStackConfig</span>

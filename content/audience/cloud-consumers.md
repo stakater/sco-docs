@@ -7,7 +7,7 @@ Use this path if you need to create projects, manage organisation users and grou
 ## Start Here
 
 - [Cloud Consumer Guide Overview](../cloud-user-guide/overview.md) - Understand the consumer journey
-- [Organisation Administration](../cloud-user-guide/organization-administration.md) - Who owns what, for organisation administrators
+- [Administration Overview](../cloud-user-guide/organization-administration.md) - Who owns what, for administrators
 - [Getting Started](../cloud-user-guide/getting-started.md) - Complete your first end-to-end setup
 - [Console Overview](../console/overview.md) - Learn where consumer workflows live in the console
 
@@ -16,7 +16,7 @@ Use this path if you need to create projects, manage organisation users and grou
 - [Create a Project](../how-to-guides/user/create-project.md) - Provision an isolated project for your team
 - [Create an IAM User](../how-to-guides/user/create-iam-user.md) - Add an organisation user
 - [Create an IAM Group](../how-to-guides/user/create-iam-group.md) - Manage role-based access with organisation groups
-- [Add an Organisation Administrator](../how-to-guides/user/add-organization-administrator.md) - Share the administrator role
+- [Add an Administrator](../how-to-guides/user/add-organization-administrator.md) - Share the administrator role
 - [Provision a Virtual Machine](../how-to-guides/user/provision-virtual-machine.md) - Request compute capacity
 - [Provision a Windows Virtual Machine](../how-to-guides/user/provision-windows-virtual-machine.md) - Request a Windows VM and connect with Remote Desktop
 - [Provision an OpenShift Cluster](../how-to-guides/user/provision-openshift-cluster.md) - Request a managed cluster

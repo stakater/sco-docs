@@ -23,6 +23,14 @@ This repository has [GitHub action workflow](./.github/workflows/) which checks 
 >
 > Make sure the latest doc version is also specified in the versioned branches.
 
+### Synced pages
+
+[`content/service-provider-guide/console/ui-extensions-reference.md`](./content/service-provider-guide/console/ui-extensions-reference.md) is not written here. It is the extension contract of the `cloud-orchestrator-console` repository, which is the single source for it: each console release compares the two and, if they differ, opens or updates a pull request from the `sync/console-ui-extensions` branch.
+
+- To change the page, change the contract in the console repository. An edit made here is overwritten by the next sync.
+- The links at the bottom of the page point into this repository, so they live here, in [`sync/console-ui-extensions-footer.md`](./sync/console-ui-extensions-footer.md). The sync appends that file to the page.
+- If a sync pull request fails a check because another page links to a heading the contract renamed, push the fix for that link to the sync branch.
+
 ### Update git submodule
 
 This project contains a git submodule and if you need to update it, use this command:

@@ -4151,6 +4151,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="platform-backups.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform Backups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -6982,7 +7010,8 @@ with an <code>OpenShift Version Mismatch</code> error on any other minor, includ
 <code>--skip-openshift-version-check</code> to <code>ksp up</code>.</p>
 </div>
 <h3 id="which-variant-are-you-installing">Which variant are you installing?<a class="headerlink" href="#which-variant-are-you-installing" title="Permanent link">#</a></h3>
-<p>The two supported variants make <strong>opposite assumptions about storage and load balancing</strong>, and getting this backwards is the most common cause of a failed installation.</p>
+<p>If you install SCO yourself, you are installing <strong><code>scobasic</code></strong>: it is the variant the distribution registry carries. <strong><code>hosting</code></strong> is installed by Stakater on Stakater-managed hubs and is not available from the distribution registry.</p>
+<p>The two variants make <strong>opposite assumptions about storage and load balancing</strong>, and getting this backwards is the most common cause of a failed installation.</p>
 <table>
 <thead>
 <tr>
@@ -6994,7 +7023,7 @@ with an <code>OpenShift Version Mismatch</code> error on any other minor, includ
 <tbody>
 <tr>
 <td>Intended for</td>
-<td>A cluster you dedicate to SCO, installed from scratch</td>
+<td>A Stakater-managed hub: a cluster dedicated to SCO, installed from scratch by Stakater</td>
 <td>An existing cluster of yours, which SCO joins</td>
 </tr>
 <tr>
@@ -7051,12 +7080,13 @@ considerably smaller):</p>
 </table>
 <p>Storage: 500 GB+ available across workers.</p>
 <h3 id="what-the-hosting-variant-installs">What the <code>hosting</code> variant installs<a class="headerlink" href="#what-the-hosting-variant-installs" title="Permanent link">#</a></h3>
-<p><code>hosting</code> is the <strong>full greenfield deployment</strong>. Starting from a base OpenShift cluster, <code>ksp up</code> brings up the <strong>entire stack</strong> — you do <strong>not</strong> pre-install these components yourself:</p>
+<p>This section describes Stakater-managed hubs. For your own cluster, see <a href="scobasic.html"><code>scobasic</code> Installation</a>.</p>
+<p><code>hosting</code> is the <strong>full greenfield deployment</strong>. Starting from a base OpenShift cluster, <code>ksp up</code> brings up the <strong>entire stack</strong> — these components are <strong>not</strong> pre-installed:</p>
 <ul>
 <li><strong>Platform foundation</strong> — GitOps (OpenShift GitOps / Argo CD), Crossplane (operator, providers, functions), storage (ODF), cluster management (ACM), Hypershift, and the supporting identity and secrets services.</li>
 <li><strong>SCO layer</strong> — the Stakater Cloud control plane and all the user-facing cloud APIs (<code>*.cloud.stakater.com</code>) your tenants consume.</li>
 </ul>
-<p>The only things you provide up front are a base cluster with enough capacity (see above), wildcard DNS/TLS, and the <code>ksp</code> CLI plus registry credentials. <code>ksp up</code> installs and wires everything else.</p>
+<p>The only things provided up front are a base cluster with enough capacity (see above), wildcard DNS/TLS, and the <code>ksp</code> CLI plus registry credentials. <code>ksp up</code> installs and wires everything else.</p>
 <h2 id="tool-requirements">Tool Requirements<a class="headerlink" href="#tool-requirements" title="Permanent link">#</a></h2>
 <h3 id="kubestack-cli-ksp">KubeStack+ CLI (<code>ksp</code>)<a class="headerlink" href="#kubestack-cli-ksp" title="Permanent link">#</a></h3>
 <p>The <code>ksp</code> CLI is publicly downloadable. Builds are available for <strong>Linux x86_64</strong>,

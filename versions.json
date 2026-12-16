@@ -137,9 +137,7 @@
   {
     "version": "docs-org-roles-and-org-admin",
     "title": "docs-org-roles-and-org-admin",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-org-access-platform-api-over-mesh",
@@ -189,7 +187,9 @@
   {
     "version": "docs-argocd-technical-user",
     "title": "docs-argocd-technical-user",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "architecture",

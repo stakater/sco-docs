@@ -58,6 +58,7 @@ nav:
           - how-to-guides/user/create-project.md
           - how-to-guides/user/create-iam-user.md
           - how-to-guides/user/create-iam-group.md
+          - how-to-guides/user/create-technical-user.md
           - how-to-guides/user/connect-identity-provider.md
           - how-to-guides/user/provision-openshift-cluster.md
           - how-to-guides/user/connect-to-openshift-cluster.md
@@ -110,6 +111,7 @@ nav:
       - Organisations and Projects:
           - service-provider-guide/organizations/creating-organizations.md
           - service-provider-guide/organizations/keycloak-realms.md
+          - service-provider-guide/organizations/technical-users.md
           - service-provider-guide/projects/project-architecture.md
           - service-provider-guide/projects/workspace-mapping.md
       - API Publishing:
@@ -141,6 +143,7 @@ nav:
           - api-reference/public-apis/project.md
           - api-reference/public-apis/iam-user.md
           - api-reference/public-apis/iam-group.md
+          - api-reference/public-apis/iam-technical-user.md
           - api-reference/public-apis/iam-identity-provider.md
           - api-reference/public-apis/openshift-cluster.md
           - api-reference/public-apis/virtual-machine.md

@@ -91,6 +91,17 @@ Each service guide names the exact path in the status of its claim:
 | [S3 bucket](create-s3-bucket.md#step-4-read-the-credentials) | Access key and secret key | `status.bucket.credentials.secretPath` |
 | [Postgres database](create-postgres.md#step-4-read-the-credentials) | Username, password and connection URI | `status.credentials.secretPath` |
 
+## Organisation Folder (Administrators)
+
+The folder `stakater/org/` holds what belongs to the whole organisation, such as the credentials of your company identity provider, and the `technical-users` folder holds the credential bundles of [Technical Users](create-technical-user.md). Only organisation administrators can open them. Project roles cannot.
+
+To sign in, follow Step 2 with the role `org-admins` in **Role**, in the web UI.
+
+!!! note
+    `bao login -method=oidc` does not work for the `org-admins` role. To use the CLI, copy the token from the web UI (**user menu > Copy token**), run `export BAO_ADDR=<address>`, run `bao login`, and paste the token when it asks. Do not put the token on the command line, where your shell history would keep it.
+
+See [Organisation folder](../../api-reference/public-apis/vault.md#organisation-folder) in the reference for what each path holds.
+
 ## Related
 
 - [Vault reference](../../api-reference/public-apis/vault.md) - Roles, project folders and the organisation folder

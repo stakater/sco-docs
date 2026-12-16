@@ -55,7 +55,7 @@ kubectl apply -f technicaluser.yaml
 kubectl get technicaluser argocd-frontend -o jsonpath='{.status}'
 ```
 
-Continue when the status shows `"ready":true`. Its `vaultPath` is where the credentials are: `stakater/technical-users/argocd-frontend`.
+Continue when the status shows `"ready":true`. Its `vaultPath` is where the credentials are: `stakater/technical-users/argocd-frontend`. If it stays on `Resources are being provisioned.`, see [Troubleshooting](#troubleshooting).
 
 <!-- TODO: once #141 is merged, link to how-to-guides/user/create-technical-user.md here for all parameters, access levels and status fields. -->
 
@@ -90,7 +90,9 @@ kubectl auth can-i create virtualmachines.compute.cloud.stakater.com
 
 ### 4a. Add `curl` and `jq` to ArgoCD
 
-The login command in the kubeconfig runs `curl` and `jq`. The standard ArgoCD image has neither. Add them to the `argocd-application-controller` and `argocd-server` containers, either with your own ArgoCD image or with an init container, following the [ArgoCD custom tooling pattern](https://argo-cd.readthedocs.io/en/stable/operator-manual/custom_tools/):
+The login command in the kubeconfig runs `curl` and `jq`. The standard ArgoCD image has neither. Add them to the `argocd-application-controller` and `argocd-server` containers, either with your own ArgoCD image or with an init container, following the [ArgoCD custom tooling pattern](https://argo-cd.readthedocs.io/en/stable/operator-manual/custom_tools/).
+
+For the init container, save this as `tools-controller.yaml`. It downloads the tools for `amd64` nodes and checks their SHA-256 checksums, so the pod doesn't start if a download was changed. If your cluster can't reach GitHub, build the tools into your own image instead.
 
 ```yaml
 spec:
@@ -107,12 +109,14 @@ spec:
             - >-
               wget -qO /custom-tools/jq https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-linux-amd64 &&
               wget -qO /custom-tools/curl https://github.com/moparisthebest/static-curl/releases/download/v8.11.0/curl-amd64 &&
+              echo "5942c9b0934e510ee61eb3e30273f1b3fe2590df93933a93d7c58b81d19c8ff5  /custom-tools/jq" | sha256sum -c - &&
+              echo "d18aa1f4e03b50b649491ca2c401cd8c5e89e72be91ff758952ad2ab5a83135d  /custom-tools/curl" | sha256sum -c - &&
               chmod +x /custom-tools/jq /custom-tools/curl
           volumeMounts:
             - name: custom-tools
               mountPath: /custom-tools
       containers:
-        - name: argocd-application-controller   # argocd-server for the server Deployment
+        - name: argocd-application-controller
           volumeMounts:
             - name: custom-tools
               mountPath: /usr/local/bin/jq
@@ -122,7 +126,10 @@ spec:
               subPath: curl
 ```
 
+The server needs the same patch with a different container name. Create `tools-server.yaml` from the first file, then apply both:
+
 ```bash
+sed 's/name: argocd-application-controller/name: argocd-server/' tools-controller.yaml > tools-server.yaml
 kubectl -n argocd patch statefulset argocd-application-controller --type strategic --patch-file tools-controller.yaml
 kubectl -n argocd patch deployment argocd-server --type strategic --patch-file tools-server.yaml
 ```
@@ -189,12 +196,13 @@ data:
       clusters: ["https://kubernetes.default.svc"]   # and any other clusters ArgoCD manages
 ```
 
-Restart the application controller, then check the connection:
+Then restart the application controller:
 
 ```bash
 kubectl -n argocd rollout restart statefulset argocd-application-controller
-argocd cluster get sco-frontend    # connection state: Successful
 ```
+
+The cluster shows `Unknown` in ArgoCD for now. ArgoCD only checks the connection once an Application uses the cluster, so you check it in step 6.
 
 ---
 
@@ -243,19 +251,31 @@ spec:
       prune: true
 ```
 
-The Application becomes `Synced` and `Healthy`, and the claim then becomes `Ready` like one created with `kubectl`. Check it as the TechnicalUser or in the console:
+When the Application is `Synced`, check the connection:
+
+```bash
+argocd cluster get sco-frontend    # connection state: Successful
+```
+
+Then check the claim, as the TechnicalUser or in the console:
 
 ```bash
 kubectl get virtualmachines.compute.cloud.stakater.com
 ```
 
+The VM is ready when the claim shows `READY` as `True`.
+
+!!! warning "`Healthy` doesn't mean the VM is ready"
+    ArgoCD has no health check for SCO claims, so the Application shows `Healthy` as soon as the claim is created, while the VM is still being set up. Always check the claim's `READY` column.
+
 ## Removing Resources
 
 - Delete a file from Git: with `prune: true`, ArgoCD deletes the claim and the platform removes the VM.
 - Delete the Application with `argocd app delete frontend-vms --cascade`: its claims are deleted too.
-- To revoke ArgoCD's access, delete the TechnicalUser. This removes its client and credentials, so the cluster Secret can no longer get a token.
+- To revoke ArgoCD's access, delete the TechnicalUser. This removes its client and credentials, so the cluster Secret can no longer get a token. If you also want its claims removed, delete the Application first, because ArgoCD can't delete them afterwards.
 
-<!-- TODO: confirm the error ArgoCD shows after the TechnicalUser is deleted. -->
+!!! warning "ArgoCD can stay green after you revoke access"
+    After the TechnicalUser is deleted, ArgoCD can keep showing the cluster as `Successful` and the Application as `Healthy`. The access is gone: the next sync fails with `Unauthorized`. Delete the cluster Secret as well, so that ArgoCD stops using it.
 
 ---
 
@@ -263,9 +283,10 @@ kubectl get virtualmachines.compute.cloud.stakater.com
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| TechnicalUser stays `Ready=False`, `Unready resources: vault-secret` | The organisation has no Vault | Ask your platform team to enable Vault for the organisation |
+| TechnicalUser never becomes Ready and only shows `Resources are being provisioned.` | The organisation may have no Vault. The status doesn't name the cause | Ask your platform team to check that Vault is enabled for the organisation |
 | Connecting to the project fails with `curl` or `jq` "not found" | The ArgoCD image has no `curl`/`jq` | Step 4a |
 | `... is forbidden ... apis.kcp.io` when ArgoCD connects | ArgoCD lists APIs the TechnicalUser can't see | Step 4c |
+| Sync fails with `failed to discover server resources ... Unauthorized` | The TechnicalUser was deleted | Create a new TechnicalUser and update the cluster Secret |
 | `401 Unauthorized` after a few minutes | A copied token was used instead of the login command | Use `execProviderConfig` as in step 4b |
 | `failed to create service account "argocd-manager"` | `argocd cluster add` was used | Use the cluster Secret in step 4b |
 

@@ -167,7 +167,9 @@
   {
     "version": "docs-footprint-per-org-control-plane",
     "title": "docs-footprint-per-org-control-plane",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-footprint-headroom-rule",
@@ -192,9 +194,7 @@
   {
     "version": "chore-touch-release-notes-jsonschema",
     "title": "chore-touch-release-notes-jsonschema",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "architecture",

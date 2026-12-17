@@ -117,9 +117,7 @@
   {
     "version": "docs-sa-9001-console-ui-extensions-sync",
     "title": "docs-sa-9001-console-ui-extensions-sync",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-prereq-no-preinstalled-eso",
@@ -164,7 +162,9 @@
   {
     "version": "docs-footprint-per-org-control-plane",
     "title": "docs-footprint-per-org-control-plane",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-footprint-headroom-rule",

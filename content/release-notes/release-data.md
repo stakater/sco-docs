@@ -51,6 +51,7 @@ A release keeps its file name once it has a version. The draft `next-release.jso
 | `components[].version` | string or null | Version in this release, on the `scobasic` variant: the base footprint of the platform |
 | `components[].variantVersions` | object | Only where the version differs on a platform variant: the version per variant (`hosting`, `scobasic`, `dev`). A variant not listed has `version` |
 | `components[].variants` | list of string | Only where the component is not part of every variant: the variants that have it. Absent means all |
+| `components[].installedBy` | list of string | Only where the component is installed by other components and not by the platform release itself: the names of the Helm charts that install it at this version. Two entries can share `name` and `type` when charts install different versions; `installedBy` tells them apart |
 | `components[].change` | string | `added`, `changed`, `deprecated` or `removed` |
 | `components[].summary` | string | What changes |
 | `breakingChanges[]` | list | Changes that need action; see [What Counts as Breaking](versioning.md#what-counts-as-breaking) |

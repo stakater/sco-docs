@@ -6741,42 +6741,50 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <p>The daily copy of cluster resource definitions does not contain Secrets or volume data. Secrets are restored from the secret stores.</p>
 </div>
 <h2 id="where-backups-are-stored">Where Backups Are Stored<a class="headerlink" href="#where-backups-are-stored" title="Permanent link">#</a></h2>
-<p>Backups are stored in S3-compatible object storage. Any S3-compliant storage can be used.</p>
+<p>Backups are stored in S3-compatible object storage. Some backups can already use any S3-compliant storage. For the others this is planned, and they use AWS S3 today.</p>
 <table>
 <thead>
 <tr>
 <th>Bucket</th>
 <th>How many</th>
+<th>Any S3-compliant storage</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Hosting cluster state</td>
 <td>One per installation</td>
+<td>Planned</td>
 </tr>
 <tr>
 <td>Project and organisation API state</td>
 <td>One per installation</td>
+<td>Available</td>
 </tr>
 <tr>
 <td>Cluster resource definitions</td>
 <td>One per installation</td>
+<td>Planned</td>
 </tr>
 <tr>
 <td>Platform secret store</td>
 <td>One per installation</td>
+<td>Planned</td>
 </tr>
 <tr>
 <td>Platform databases</td>
 <td>One per installation</td>
+<td>Available</td>
 </tr>
 <tr>
 <td>Organisation secret store</td>
 <td>One per organisation</td>
+<td>Planned</td>
 </tr>
 <tr>
 <td>Hosted cluster state</td>
 <td>One per hosted cluster</td>
+<td>Planned</td>
 </tr>
 </tbody>
 </table>

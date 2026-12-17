@@ -35,17 +35,17 @@ All schedules run without operator action once the installation is complete.
 
 ## Where Backups Are Stored
 
-Backups are stored in S3-compatible object storage. Any S3-compliant storage can be used.
+Backups are stored in S3-compatible object storage. Some backups can already use any S3-compliant storage. For the others this is planned, and they use AWS S3 today.
 
-| Bucket | How many |
-|--------|----------|
-| Hosting cluster state | One per installation |
-| Project and organisation API state | One per installation |
-| Cluster resource definitions | One per installation |
-| Platform secret store | One per installation |
-| Platform databases | One per installation |
-| Organisation secret store | One per organisation |
-| Hosted cluster state | One per hosted cluster |
+| Bucket | How many | Any S3-compliant storage |
+|--------|----------|--------------------------|
+| Hosting cluster state | One per installation | Planned |
+| Project and organisation API state | One per installation | Available |
+| Cluster resource definitions | One per installation | Planned |
+| Platform secret store | One per installation | Planned |
+| Platform databases | One per installation | Available |
+| Organisation secret store | One per organisation | Planned |
+| Hosted cluster state | One per hosted cluster | Planned |
 
 An installation therefore starts with five buckets and gains one for each organisation and one for each hosted cluster.
 

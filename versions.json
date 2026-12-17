@@ -150,13 +150,6 @@
     "aliases": []
   },
   {
-    "version": "docs-kcp-backup-own-s3",
-    "title": "docs-kcp-backup-own-s3",
-    "aliases": [
-      "latest"
-    ]
-  },
-  {
     "version": "docs-installation",
     "title": "docs-installation",
     "aliases": []

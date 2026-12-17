@@ -21,7 +21,7 @@ All parameters are nested under `spec.parameters`.
 |-------|------|---------|-------------|
 | `instances` | `integer` | `1` | Number of PostgreSQL instances (replicas) |
 | `plan` | `string` | — | Size of each instance (CPU and memory), one of the sizes your platform offers, for example `o1.small`. Empty keeps the default size. See [Sizes](../../how-to-guides/user/create-postgres.md#sizes). |
-| `storage.size` | `string` | `10Gi` | Disk size per PostgreSQL instance |
+| `storage.size` | `string` | smallest offered size | Disk size per PostgreSQL instance, one of the sizes your platform offers, for example `50Gi`. A disk can grow but not shrink. See [Storage sizes](../../how-to-guides/user/create-postgres.md#storage-sizes). |
 | `meshAccess.groups` | `array` | — | Organisation groups whose members may reach the database over your organisation's [Mesh](./mesh.md) on port `5432`. Once `meshAccess` is set, project members with database access are included automatically. Leave `meshAccess` out for no mesh access. |
 | `exposeLoadBalancer` | `boolean` | `false` | When `true`, the platform creates an external endpoint for the database and reports it in `status.connection.externalHost`. Whether that endpoint is reachable from the internet depends on your cloud's network perimeter; on Stakater's production cloud it is not, because the perimeter does not admit port `5432` (see [Test from Your Workstation](../../how-to-guides/user/create-postgres.md#test-from-your-workstation)). When `false`, the database is reachable only from inside the project. |
 
@@ -35,6 +35,7 @@ All parameters are nested under `spec.parameters`.
 | `status.connection.port` | `string` | PostgreSQL service port (typically `5432`) |
 | `status.connection.database` | `string` | Database name |
 | `status.plan.message` | `string` | Set when the chosen size cannot be applied, with the reason |
+| `status.storage.message` | `string` | Set when the chosen storage size cannot be applied, with the reason |
 | `status.connection.externalHost` | `string` | Externally-reachable hostname or IP of the database. Populated only when `parameters.exposeLoadBalancer` is `true`. |
 | `status.credentials.delivered` | `boolean` | `true` once the credentials are stored in your organisation's Vault |
 | `status.credentials.secretStore` | `string` | The store the credentials were written to |

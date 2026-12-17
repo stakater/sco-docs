@@ -192,6 +192,11 @@
     "aliases": []
   },
   {
+    "version": "chore-touch-release-notes-jsonschema",
+    "title": "chore-touch-release-notes-jsonschema",
+    "aliases": []
+  },
+  {
     "version": "architecture",
     "title": "architecture",
     "aliases": []

@@ -8,7 +8,7 @@ It is written for the team that operates an SCO installation.
 
 | Data | Backed up by | How |
 |------|--------------|-----|
-| Platform state (control plane, identity, secret stores, cluster configuration) | The platform, automatically | Scheduled backups to S3 buckets the platform creates |
+| Platform state (control plane, identity, secret stores, cluster configuration) | The platform, automatically | Scheduled backups to S3-compatible object storage |
 | Virtual machines | The organisation that owns them | [Snapshots and backup schedules](../how-to-guides/user/back-up-virtual-machine.md) the organisation creates per virtual machine |
 | Organisation databases | The organisation that owns them | Backups enabled per database, to a platform bucket or the organisation's own S3 bucket |
 | Other application data on volumes | The organisation that owns it | The organisation's own backup tooling |
@@ -35,7 +35,7 @@ All schedules run without operator action once the installation is complete.
 
 ## Where Backups Are Stored
 
-The platform creates the S3 buckets it needs in the AWS account configured for the installation. You do not create them by hand.
+Backups are stored in S3-compatible object storage. Any S3-compliant storage can be used.
 
 | Bucket | How many |
 |--------|----------|
@@ -53,9 +53,9 @@ Each bucket has its own access key. A component can only read and write its own 
 
 ## What to Plan For
 
-- **Keep backups away from the cluster.** Use an AWS account and region that do not share a failure with the hosting cluster.
-- **Protect the buckets against deletion.** Consider versioning or object lock on the account side, and restrict who can delete buckets.
-- **Keep a way in that does not depend on the cluster.** After a full cluster loss you reach the backups through the AWS account, so make sure an account administrator role exists and is documented.
+- **Keep backups away from the cluster.** Use storage in a location that does not share a failure with the hosting cluster.
+- **Protect the buckets against deletion.** Consider versioning or object lock on the storage side, and restrict who can delete buckets.
+- **Keep a way in that does not depend on the cluster.** After a full cluster loss you reach the backups through the storage provider directly, so make sure administrator access to it exists and is documented.
 - **Treat the backups as secrets.** Cluster state backups contain the same sensitive data as the live cluster. See [Choosing the Platform Secret Store Unseal Method](openbao-unseal.md).
 - **Agree responsibilities with each organisation.** Make it clear that virtual machine, database and application backups are theirs to configure.
 - **Test restores.** Restore time depends on the amount of data and on the hardware. Measure it in your own environment before you commit to a recovery time.

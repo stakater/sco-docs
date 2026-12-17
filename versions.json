@@ -142,11 +142,6 @@
     ]
   },
   {
-    "version": "docs-org-roles-and-org-admin",
-    "title": "docs-org-roles-and-org-admin",
-    "aliases": []
-  },
-  {
     "version": "docs-org-access-platform-api-over-mesh",
     "title": "docs-org-access-platform-api-over-mesh",
     "aliases": []

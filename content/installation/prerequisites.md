@@ -31,11 +31,13 @@ oc get clusterversion version -o jsonpath='{.status.desired.version}{"\n"}'
 
 ### Which variant are you installing?
 
-The two supported variants make **opposite assumptions about storage and load balancing**, and getting this backwards is the most common cause of a failed installation.
+If you install SCO yourself, you are installing **`scobasic`**: it is the variant the distribution registry carries. **`hosting`** is installed by Stakater on Stakater-managed hubs and is not available from the distribution registry.
+
+The two variants make **opposite assumptions about storage and load balancing**, and getting this backwards is the most common cause of a failed installation.
 
 | | `hosting` | `scobasic` |
 |---|---|---|
-| Intended for | A cluster you dedicate to SCO, installed from scratch | An existing cluster of yours, which SCO joins |
+| Intended for | A Stakater-managed hub: a cluster dedicated to SCO, installed from scratch by Stakater | An existing cluster of yours, which SCO joins |
 | Storage | **SCO installs it** (ODF). Provide worker nodes with unused raw disks. | **You provide it.** SCO installs no storage layer — an RWO StorageClass must already work. |
 | Load balancing | Provided by the platform layer SCO installs | **You provide it.** On bare metal, install and configure MetalLB *before* installing SCO. |
 | Cluster management, Hypershift | Installed | Not installed |
@@ -65,12 +67,14 @@ because SCO adds load to the API server. See
 
 ### What the `hosting` variant installs
 
-`hosting` is the **full greenfield deployment**. Starting from a base OpenShift cluster, `ksp up` brings up the **entire stack** — you do **not** pre-install these components yourself:
+This section describes Stakater-managed hubs. For your own cluster, see [`scobasic` Installation](scobasic.md).
+
+`hosting` is the **full greenfield deployment**. Starting from a base OpenShift cluster, `ksp up` brings up the **entire stack** — these components are **not** pre-installed:
 
 - **Platform foundation** — GitOps (OpenShift GitOps / Argo CD), Crossplane (operator, providers, functions), storage (ODF), cluster management (ACM), Hypershift, and the supporting identity and secrets services.
 - **SCO layer** — the Stakater Cloud control plane and all the user-facing cloud APIs (`*.cloud.stakater.com`) your tenants consume.
 
-The only things you provide up front are a base cluster with enough capacity (see above), wildcard DNS/TLS, and the `ksp` CLI plus registry credentials. `ksp up` installs and wires everything else.
+The only things provided up front are a base cluster with enough capacity (see above), wildcard DNS/TLS, and the `ksp` CLI plus registry credentials. `ksp up` installs and wires everything else.
 
 ## Tool Requirements
 

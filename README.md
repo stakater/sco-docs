@@ -29,7 +29,8 @@ This repository has [GitHub action workflow](./.github/workflows/) which checks 
 
 - To change the page, change the contract in the console repository. An edit made here is overwritten by the next sync.
 - The links at the bottom of the page point into this repository, so they live here, in [`sync/console-ui-extensions-footer.md`](./sync/console-ui-extensions-footer.md). The sync appends that file to the page.
-- If a sync pull request fails a check because another page links to a heading the contract renamed, push the fix for that link to the sync branch.
+- On a sync pull request, select **Dev only (stays on main)** in the docs target comment. The contract follows the console's `main` branch, which is ahead of the console that the latest release ships, so the change reaches readers with the next docs version.
+- If a sync pull request fails a check because another page links to a heading the contract renamed, do not push the fix to the sync branch: the next sync overwrites it. The fix cannot go to `main` alone either, because the renamed heading is not there yet. Create a branch from the sync branch, fix the link there and open that as a pull request to `main`. When it merges, the next sync finds nothing to change and closes its own pull request. To close it at once, re-run the console's `sync-docs` job.
 
 ### Update git submodule
 

@@ -2344,6 +2344,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../cloud-user-guide/organization-administration.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organization Administration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../cloud-user-guide/kubectl-access/setup-kubectl.html" class="md-nav__link">
         
   
@@ -2965,6 +2993,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     
   
     How to Create an IAM Group
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-guides/user/add-organization-administrator.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Add an Organization Administrator
   
 
     
@@ -4736,6 +4792,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../service-provider-guide/organizations/organization-settings.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organization Settings and Responsibilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../service-provider-guide/organizations/keycloak-realms.html" class="md-nav__link">
         
   
@@ -5791,6 +5875,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../api-reference/public-apis/iam-organization-administrator.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IAM Organization Administrator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api-reference/public-apis/iam-identity-provider.html" class="md-nav__link">
         
   
@@ -6665,7 +6777,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <tr>
 <td>Platform state (control plane, identity, secret stores, cluster configuration)</td>
 <td>The platform, automatically</td>
-<td>Scheduled backups to S3 buckets the platform creates</td>
+<td>Scheduled backups to S3-compatible object storage</td>
 </tr>
 <tr>
 <td>Virtual machines</td>
@@ -6741,42 +6853,50 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <p>The daily copy of cluster resource definitions does not contain Secrets or volume data. Secrets are restored from the secret stores.</p>
 </div>
 <h2 id="where-backups-are-stored">Where Backups Are Stored<a class="headerlink" href="#where-backups-are-stored" title="Permanent link">#</a></h2>
-<p>The platform creates the S3 buckets it needs in the AWS account configured for the installation. You do not create them by hand.</p>
+<p>Backups are stored in S3-compatible object storage. Some backups can already use any S3-compliant storage. For the others this is planned, and they use AWS S3 today.</p>
 <table>
 <thead>
 <tr>
 <th>Bucket</th>
 <th>How many</th>
+<th>Any S3-compliant storage</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Hosting cluster state</td>
 <td>One per installation</td>
+<td>Planned</td>
 </tr>
 <tr>
 <td>Project and organisation API state</td>
 <td>One per installation</td>
+<td>Available</td>
 </tr>
 <tr>
 <td>Cluster resource definitions</td>
 <td>One per installation</td>
+<td>Planned</td>
 </tr>
 <tr>
 <td>Platform secret store</td>
 <td>One per installation</td>
+<td>Planned</td>
 </tr>
 <tr>
 <td>Platform databases</td>
 <td>One per installation</td>
+<td>Available</td>
 </tr>
 <tr>
 <td>Organisation secret store</td>
 <td>One per organisation</td>
+<td>Planned</td>
 </tr>
 <tr>
 <td>Hosted cluster state</td>
 <td>One per hosted cluster</td>
+<td>Planned</td>
 </tr>
 </tbody>
 </table>
@@ -6784,9 +6904,9 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <p>Each bucket has its own access key. A component can only read and write its own bucket.</p>
 <h2 id="what-to-plan-for">What to Plan For<a class="headerlink" href="#what-to-plan-for" title="Permanent link">#</a></h2>
 <ul>
-<li><strong>Keep backups away from the cluster.</strong> Use an AWS account and region that do not share a failure with the hosting cluster.</li>
-<li><strong>Protect the buckets against deletion.</strong> Consider versioning or object lock on the account side, and restrict who can delete buckets.</li>
-<li><strong>Keep a way in that does not depend on the cluster.</strong> After a full cluster loss you reach the backups through the AWS account, so make sure an account administrator role exists and is documented.</li>
+<li><strong>Keep backups away from the cluster.</strong> Use storage in a location that does not share a failure with the hosting cluster.</li>
+<li><strong>Protect the buckets against deletion.</strong> Consider versioning or object lock on the storage side, and restrict who can delete buckets.</li>
+<li><strong>Keep a way in that does not depend on the cluster.</strong> After a full cluster loss you reach the backups through the storage provider directly, so make sure administrator access to it exists and is documented.</li>
 <li><strong>Treat the backups as secrets.</strong> Cluster state backups contain the same sensitive data as the live cluster. See <a href="openbao-unseal.html">Choosing the Platform Secret Store Unseal Method</a>.</li>
 <li><strong>Agree responsibilities with each organisation.</strong> Make it clear that virtual machine, database and application backups are theirs to configure.</li>
 <li><strong>Test restores.</strong> Restore time depends on the amount of data and on the hardware. Measure it in your own environment before you commit to a recovery time.</li>

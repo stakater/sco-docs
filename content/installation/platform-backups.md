@@ -51,6 +51,48 @@ An installation therefore starts with five buckets and gains one for each organi
 
 Each bucket has its own access key. A component can only read and write its own bucket.
 
+## Back Up the Control Plane to Your Own S3 Storage
+
+The project and organisation API state is held in the SCO control plane datastore. The platform takes a full copy every 10 minutes and archives changes in between. The `kcpBackup` parameter on the `KubeStackConfig` selects where these backups go.
+
+| Type | Target |
+|------|--------|
+| `managed` | An Amazon S3 bucket the platform creates. Needs `aws.enabled` |
+| `byo` | Your own bucket, on Amazon S3 or on any S3-compatible service |
+| `disabled` | No backups |
+
+When `type` is not set, the platform uses `managed` if `aws.enabled` is true and `disabled` otherwise.
+
+To back up to your own storage:
+
+1. Create a bucket in your S3 storage. The platform does not create or empty it.
+1. Create a Secret with the keys `ACCESS_KEY_ID` and `ACCESS_SECRET_KEY`. Add the key `ca.crt` with the PEM certificate if the endpoint uses a private CA.
+1. Set `kcpBackup` on the `KubeStackConfig`:
+
+    ```yaml
+    spec:
+      parameters:
+        kcpBackup:
+          type: byo
+          s3:
+            bucket: <bucket-name>
+            endpointURL: https://s3.example.com # omit for Amazon S3
+            region: <region> # optional, defaults to us-east-1
+            endpointCA: true # only for a private CA endpoint
+            path: <prefix> # optional prefix inside the bucket
+          credentials:
+            secretRef:
+              name: <secret-name>
+              namespace: <secret-namespace>
+    ```
+
+Requests use path-style addressing. An endpoint behind a private CA must accept TLS 1.3.
+
+!!! note
+    Changing the target restarts the datastore members one at a time. Earlier backups stay where they were written.
+
+The Secret uses the same keys as the platform database backups (`postgresBackup`), so one Secret can serve both.
+
 ## What to Plan For
 
 - **Keep backups away from the cluster.** Use storage in a location that does not share a failure with the hosting cluster.

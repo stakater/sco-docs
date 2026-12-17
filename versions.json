@@ -47,7 +47,9 @@
   {
     "version": "renovate-main-node-24.x-lockfile",
     "title": "renovate-main-node-24.x-lockfile",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "renovate-main-node-24.x",
@@ -137,9 +139,7 @@
   {
     "version": "docs-platform-backups-s3-generic",
     "title": "docs-platform-backups-s3-generic",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-org-access-platform-api-over-mesh",

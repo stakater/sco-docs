@@ -152,9 +152,7 @@
   {
     "version": "docs-kcp-backup-own-s3",
     "title": "docs-kcp-backup-own-s3",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-installation",
@@ -169,7 +167,9 @@
   {
     "version": "docs-footprint-per-org-control-plane",
     "title": "docs-footprint-per-org-control-plane",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-footprint-headroom-rule",

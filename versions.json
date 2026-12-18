@@ -122,7 +122,9 @@
   {
     "version": "docs-release-notes-next-eso-default",
     "title": "docs-release-notes-next-eso-default",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-prereq-no-preinstalled-eso",
@@ -182,9 +184,7 @@
   {
     "version": "docs-argocd-technical-user",
     "title": "docs-argocd-technical-user",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "chore-touch-release-notes-jsonschema",

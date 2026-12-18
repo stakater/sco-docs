@@ -64,7 +64,7 @@ Continue when the status shows `"ready":true`. Its `vaultPath` is where the cred
 As an organisation administrator:
 
 1. Open your organisation's Vault in a browser. Choose method **OIDC**, type `org-admins` in **Role**, and sign in.
-1. Open the `stakater` secrets engine, then `technical-users/argocd-frontend`.
+1. Open the `stakater` secrets engine, then `technical-users/argocd-frontend`. The entry can appear a few minutes after the TechnicalUser shows `"ready":true`. If it isn't there yet, wait a minute and try again.
 1. Save the value of `kubeconfig` to a file named `argocd-frontend.kubeconfig`.
 1. Copy the value of `oidc_client_secret`. **Treat it like a password.**
 
@@ -92,7 +92,19 @@ kubectl auth can-i create virtualmachines.compute.cloud.stakater.com
 
 The login command in the kubeconfig runs `curl` and `jq`. The standard ArgoCD image has neither. Add them to the `argocd-application-controller` and `argocd-server` containers, either with your own ArgoCD image or with an init container, following the [ArgoCD custom tooling pattern](https://argo-cd.readthedocs.io/en/stable/operator-manual/custom_tools/).
 
-For the init container, save this as `tools-controller.yaml`. It downloads the tools for `amd64` nodes and checks their SHA-256 checksums, so the pod doesn't start if a download was changed. If your cluster can't reach GitHub, build the tools into your own image instead.
+**On OpenShift GitOps you can skip this step.** Its image has `curl` and `sed`, but no `jq`. Instead of adding tools, use a login command that reads the token with `sed`. In step 4b, use this as the second element of `args`:
+
+```json
+"r=$(curl -sS --fail --data grant_type=client_credentials --data client_id=\"$TU_CLIENT_ID\" --data-urlencode client_secret=\"$TU_CLIENT_SECRET\" \"$TU_TOKEN_URL\") && t=$(printf '%s' \"$r\" | sed -n 's/.*\"access_token\":\"\\([^\"]*\\)\".*/\\1/p') && [ -n \"$t\" ] && printf '{\"apiVersion\":\"client.authentication.k8s.io/v1beta1\",\"kind\":\"ExecCredential\",\"status\":{\"token\":\"%s\"}}' \"$t\""
+```
+
+And set three variables in `env`, from the bundle's `oidc_client_id`, `oidc_client_secret` and `oidc_token_url`:
+
+```json
+"env": {"TU_CLIENT_ID": "<oidc_client_id>", "TU_CLIENT_SECRET": "<oidc_client_secret>", "TU_TOKEN_URL": "<oidc_token_url>"}
+```
+
+On other ArgoCD images, for the init container, save this as `tools-controller.yaml`. It downloads the tools for `amd64` nodes and checks their SHA-256 checksums, so the pod doesn't start if a download was changed. If your cluster can't reach GitHub, build the tools into your own image instead.
 
 ```yaml
 spec:
@@ -195,6 +207,17 @@ data:
       kinds: ["*"]
       clusters: ["https://kubernetes.default.svc"]   # and any other clusters ArgoCD manages
 ```
+
+If you chose `admin` access so that your apps can manage `ConfigMap` objects, add them to the list too. Otherwise ArgoCD ignores them and those apps can't sync:
+
+```yaml
+    - apiGroups: [""]
+      kinds: ["ConfigMap"]
+      clusters: ["<project server URL>"]
+```
+
+!!! tip "Use a separate ArgoCD instance"
+    Because `resource.inclusions` applies to the whole instance, consider running a separate ArgoCD instance only for SCO projects. Its `resource.inclusions` then lists only SCO services, and the configuration of your main instance stays as it is.
 
 Then restart the application controller:
 

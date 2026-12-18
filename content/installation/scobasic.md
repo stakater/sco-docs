@@ -178,6 +178,11 @@ OpenShift and your storage from Red Hat's documented requirements, then add the
 SCO figures and room for the hosted clusters and virtual machines you plan to
 offer.
 
+!!! warning "Red Hat's minimum control-plane size is too small for SCO"
+    SCO adds several GB of memory use to the API server on each control-plane
+    node. Give each control-plane node at least 8 vCPU and 32 GB; 48 GB is
+    recommended. See [Control-plane nodes](footprint.md#control-plane-nodes).
+
 If your storage is OpenShift Data Foundation on the same nodes, set its
 `resourceProfile` to `lean`: the default profile requests substantially more
 and will leave pods unscheduled on a three-node cluster.

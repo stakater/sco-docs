@@ -56,10 +56,14 @@ considerably smaller):
 
 | Role | Count | vCPU | RAM |
 |------|-------|------|-----|
-| Control plane nodes | 3 | 4 | 16 GB |
+| Control plane nodes | 3 | 8 | 32 GB (48 GB recommended) |
 | Worker nodes | 6+ | 16 | 64 GB |
 
 Storage: 500 GB+ available across workers.
+
+The control plane nodes need more than Red Hat's minimum of 4 vCPU and 16 GB,
+because SCO adds load to the API server. See
+[Control-plane nodes](footprint.md#control-plane-nodes).
 
 ### What the `hosting` variant installs
 

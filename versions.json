@@ -120,6 +120,11 @@
     "aliases": []
   },
   {
+    "version": "docs-release-notes-next-eso-default",
+    "title": "docs-release-notes-next-eso-default",
+    "aliases": []
+  },
+  {
     "version": "docs-prereq-no-preinstalled-eso",
     "title": "docs-prereq-no-preinstalled-eso",
     "aliases": []

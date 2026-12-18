@@ -112,7 +112,9 @@
   {
     "version": "docs-screenshots-s06-idp",
     "title": "docs-screenshots-s06-idp",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-sa-9358-admin-sign-in",
@@ -127,9 +129,7 @@
   {
     "version": "docs-release-notes-next-eso-default",
     "title": "docs-release-notes-next-eso-default",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-prereq-no-preinstalled-eso",

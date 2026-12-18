@@ -1,0 +1,60 @@
+# how-to-guides/user/connect-identity-provider.md -> 2 images.
+#
+# Read-only, like every other flow here: the create form is OPENED and FILLED, never
+# submitted, so no IdentityProvider is created and there is nothing to tear down. The
+# values are the ones in the kubectl example on that page, so the screenshots and the
+# snippet describe one identity provider.
+name: sco-docs-idp
+
+requires:
+  env:
+    - CONSOLE_URL
+    - CONSOLE_ORG
+    - CONSOLE_USER
+    - CONSOLE_PASSWORD
+    - DOCS_IDP_PLURAL
+  reachable: ["${CONSOLE_URL}"]
+
+viewport:
+  width: 1280
+  height: 800
+  deviceScaleFactor: 2
+  colorScheme: light
+
+steps:
+  - use: cloud-orchestrator-console-login
+    with:
+      portal: "${CONSOLE_URL}"
+      org: "${CONSOLE_ORG}"
+      username: "${CONSOLE_USER}"
+      password: "${CONSOLE_PASSWORD}"
+  - use: cloud-orchestrator-console-open-resource-create
+    with:
+      portal: "${CONSOLE_URL}"
+      plural: "${DOCS_IDP_PLURAL}"
+  # The form is generated from the OpenAPI spec and carries no field ids beyond the name,
+  # so each field is found by the start of its placeholder, which is its description.
+  - { step: fill, selector: 'input[id="metadata.name"], input#name', value: "acme-okta" }
+  - { step: fill, selector: 'input[placeholder^="Name shown for this identity provider"]', value: "ACME Okta" }
+  - use: cloud-orchestrator-console-fill-array-field
+    with:
+      label: Domains
+      value: acme.example
+  - { step: fill, selector: 'textarea[placeholder^="Issuer URL"]', value: "https://acme.okta.com" }
+  - { step: fill, selector: 'textarea[placeholder^="Authorization endpoint"]', value: "https://acme.okta.com/oauth2/v1/authorize" }
+  - { step: fill, selector: 'textarea[placeholder^="Token endpoint"]', value: "https://acme.okta.com/oauth2/v1/token" }
+  - { step: fill, selector: 'textarea[placeholder^="JSON Web Key Set URL"]', value: "https://acme.okta.com/oauth2/v1/keys" }
+  - { step: fill, selector: 'textarea[placeholder^="Optional userinfo endpoint"]', value: "https://acme.okta.com/oauth2/v1/userinfo" }
+  - { step: fill, selector: 'textarea[placeholder^="Path of the entry inside"]', value: "idp/acme-okta" }
+
+  # Step 3, top of the form: the name, the display name and the domains. The form is
+  # about three viewports tall, so it takes two shots to show what the steps mention.
+  - { step: scroll-to, selector: 'input[id="metadata.name"], input#name', block: center }
+  - { step: screenshot, path: idp-create.png, fullPage: false }
+
+  # Step 3, bottom of the form: Credentials > Secret Path, and the Create button.
+  - { step: scroll-to, selector: 'textarea[placeholder^="Path of the entry inside"]', block: center }
+  - { step: screenshot, path: idp-create-credentials.png, fullPage: false }
+
+after:
+  - { step: screenshot, when: on-failure, path: _failure-idp.png }

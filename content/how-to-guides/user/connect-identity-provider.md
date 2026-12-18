@@ -79,12 +79,14 @@ The claim names the Vault entry that will hold the client credentials, for examp
 
 1. Go to **All services > IAM > Identity Providers** and click **Create**.
 1. Fill in the name, the domains and the endpoints from Steps 1 and 2.
-1. Under **Credentials**, set **Secret Path** to the Vault entry, for example `idp/acme-okta`.
-1. Tick **Enabled** and **Redirect On Email Match**.
-1. Click **Create**.
 
-!!! note
-    The form shows **Enabled** and **Redirect On Email Match** as empty checkboxes, although both default to on. An empty checkbox can save `false`, so tick both yourself.
+    ![The Create a new identity provider form with the name, display name and domain filled in]({{ screenshot: idp-create }})
+
+1. Under **Credentials**, set **Secret Path** to the Vault entry, for example `idp/acme-okta`.
+1. Leave the two checkboxes ticked. The first, at the top of **General**, keeps sign-in through this identity provider on. The second, above **Credentials**, sends users of your domains straight to it.
+1. Click **Create Identity Provider**.
+
+    ![The end of the form, with the Secret Path filled in and the Create Identity Provider button]({{ screenshot: idp-create-credentials }})
 
 ### With kubectl
 

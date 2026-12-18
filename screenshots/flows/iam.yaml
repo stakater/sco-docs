@@ -1,4 +1,5 @@
-# how-to-guides/user/create-iam-user.md, create-iam-group.md -> 5 images.
+# how-to-guides/user/create-iam-user.md, create-iam-group.md,
+# cloud-user-guide/authentication/managing-users.md -> 5 images.
 #
 # Read-only, like every other flow here: the create forms are OPENED and FILLED, never
 # submitted, so no user and no group is created and there is nothing to tear down. The

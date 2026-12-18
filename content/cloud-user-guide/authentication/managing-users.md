@@ -37,6 +37,10 @@ kubectl get user alice -o jsonpath='{.status.user.initialPassword}' | base64 -d
 !!! note
     The `username` parameter is deprecated and ignored. The user cannot log in with it, and it cannot be used in group `members` or project `access` entries. Always use the email address.
 
+The users you create are listed in the console under **Users**:
+
+![The Users list in the console]({{ screenshot: iam-users-list }})
+
 See the [Create IAM User](../../how-to-guides/user/create-iam-user.md) how-to guide for the full parameter reference.
 
 !!! note

@@ -37,9 +37,7 @@
   {
     "version": "renovate-0.1-dotenv-17.x-lockfile",
     "title": "renovate-0.1-dotenv-17.x-lockfile",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "renovate-main-node-26.x",
@@ -119,7 +117,9 @@
   {
     "version": "docs-sa-9001-console-ui-extensions-sync",
     "title": "docs-sa-9001-console-ui-extensions-sync",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-prereq-no-preinstalled-eso",

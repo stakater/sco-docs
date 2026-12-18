@@ -182,6 +182,20 @@ helm list -A
 
 If one is installed and nothing on the cluster uses it yet, remove it before you run `ksp up`. If something already uses it, contact Stakater before you install.
 
+If you keep your own External Secrets Operator for Red Hat OpenShift, as agreed with Stakater, allow its core controller to reach the organization Vaults on TCP port 8200. The operator blocks all traffic from its controller in the `external-secrets` namespace unless its `ExternalSecretsConfig` allows it, and an organization's secret store can't log in to its Vault without this port. Add this entry to the list and keep the entries you already have; the operator rejects removing or renaming an entry once it is applied:
+
+```yaml
+spec:
+  controllerConfig:
+    networkPolicies:
+      - name: allow-egress-to-openbao
+        componentName: ExternalSecretsCoreController
+        egress:
+          - ports:
+              - protocol: TCP
+                port: 8200
+```
+
 Support for using an operator you already run, instead of SCO installing its own, is planned.
 
 ## Registry Access

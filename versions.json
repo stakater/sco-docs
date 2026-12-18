@@ -117,9 +117,7 @@
   {
     "version": "docs-sa-9001-console-ui-extensions-sync",
     "title": "docs-sa-9001-console-ui-extensions-sync",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-prereq-no-preinstalled-eso",
@@ -179,7 +177,9 @@
   {
     "version": "docs-argocd-technical-user",
     "title": "docs-argocd-technical-user",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "chore-touch-release-notes-jsonschema",

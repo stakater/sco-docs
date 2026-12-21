@@ -112,7 +112,9 @@
   {
     "version": "docs-start-fresh-and-uninstall",
     "title": "docs-start-fresh-and-uninstall",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-screenshots-s06-idp",
@@ -137,9 +139,7 @@
   {
     "version": "docs-release-notes-1.3.0-customer-install",
     "title": "docs-release-notes-1.3.0-customer-install",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-release-notes-next-eso-default",

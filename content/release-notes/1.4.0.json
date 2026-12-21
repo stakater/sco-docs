@@ -1,0 +1,599 @@
+{
+  "components": [
+    {
+      "name": "audit-vector",
+      "type": "helm-chart",
+      "version": "0.2.1",
+      "change": "changed",
+      "summary": "Version 0.0.1 to 0.2.1."
+    },
+    {
+      "name": "aws-cli",
+      "type": "container-image",
+      "version": "2.39.3",
+      "change": "changed",
+      "summary": "Version 2.27.50 to 2.39.3. Source: docker.io/amazon/aws-cli.",
+      "installedBy": [
+        "sco-audit-platform"
+      ]
+    },
+    {
+      "name": "azuread-groups",
+      "type": "crossplane-package",
+      "version": "0.0.10",
+      "change": "changed",
+      "summary": "Version 0.0.9 to 0.0.10.",
+      "variants": [
+        "hosting"
+      ],
+      "installedBy": [
+        "crossplane-package-azuread-app"
+      ]
+    },
+    {
+      "name": "azuread-pim-flow",
+      "type": "crossplane-package",
+      "version": "0.0.21",
+      "change": "changed",
+      "summary": "Version 0.0.20 to 0.0.21.",
+      "variants": [
+        "hosting"
+      ],
+      "installedBy": [
+        "crossplane-package-azuread-app"
+      ]
+    },
+    {
+      "name": "cloud-orchestrator-console",
+      "type": "container-image",
+      "version": "0.74.0",
+      "change": "changed",
+      "summary": "Version 0.70.0 to 0.74.0. Source: ghcr.io/stakater/cloud-orchestrator-console.",
+      "installedBy": [
+        "cloud-orchestrator-portal"
+      ]
+    },
+    {
+      "name": "cloud-orchestrator-console",
+      "type": "helm-chart",
+      "version": "0.5.1",
+      "change": "changed",
+      "summary": "Version 0.3.3 to 0.5.1. Source: oci://ghcr.io/stakater/charts.",
+      "installedBy": [
+        "cloud-orchestrator-portal"
+      ]
+    },
+    {
+      "name": "cloud-orchestrator-gateway",
+      "type": "helm-chart",
+      "version": "0.1.0",
+      "change": "changed",
+      "summary": "Version 0.0.44 to 0.1.0. Source: oci://ghcr.io/stakater/charts.",
+      "installedBy": [
+        "cloud-orchestrator-portal"
+      ]
+    },
+    {
+      "name": "cloud-orchestrator-portal",
+      "type": "helm-chart",
+      "version": "0.0.48",
+      "change": "changed",
+      "summary": "Version 0.0.45 to 0.0.48."
+    },
+    {
+      "name": "crossplane",
+      "type": "helm-chart",
+      "version": "1.0.33",
+      "change": "changed",
+      "summary": "Version 1.0.31 to 1.0.33."
+    },
+    {
+      "name": "crossplane-function-kcl",
+      "type": "helm-chart",
+      "version": "0.2.2",
+      "change": "changed",
+      "summary": "Version 0.2.1 to 0.2.2."
+    },
+    {
+      "name": "crossplane-package-aws-backup-bucket",
+      "type": "helm-chart",
+      "version": "1.1.0",
+      "change": "changed",
+      "summary": "Version 1.0.29 to 1.1.0.",
+      "variants": [
+        "hosting",
+        "scobasic"
+      ]
+    },
+    {
+      "name": "crossplane-package-azuread-app",
+      "type": "helm-chart",
+      "version": "0.0.21",
+      "change": "changed",
+      "summary": "Version 0.0.20 to 0.0.21.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "crossplane-package-kcp",
+      "type": "helm-chart",
+      "version": "0.1.27",
+      "change": "changed",
+      "summary": "Version 0.1.20 to 0.1.27."
+    },
+    {
+      "name": "crossplane-provider-ansible-config",
+      "type": "helm-chart",
+      "version": "1.0.6",
+      "change": "changed",
+      "summary": "Version 1.0.5 to 1.0.6.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "crossplane-provider-keycloak-config-public",
+      "type": "helm-chart",
+      "version": "0.0.12",
+      "change": "changed",
+      "summary": "Version 0.0.11 to 0.0.12."
+    },
+    {
+      "name": "crossplane-provider-vault",
+      "type": "helm-chart",
+      "version": "1.2.0",
+      "change": "changed",
+      "summary": "Version 1.1.0 to 1.2.0.",
+      "variants": [
+        "hosting",
+        "scobasic"
+      ]
+    },
+    {
+      "name": "iam-group",
+      "type": "crossplane-package",
+      "version": "0.0.19",
+      "change": "changed",
+      "summary": "Version 0.0.18 to 0.0.19.",
+      "installedBy": [
+        "sco-package-iam"
+      ]
+    },
+    {
+      "name": "identity-provider",
+      "type": "crossplane-package",
+      "version": "0.1.2",
+      "change": "changed",
+      "summary": "Version 0.1.1 to 0.1.2.",
+      "installedBy": [
+        "sco-package-iam"
+      ]
+    },
+    {
+      "name": "kcp-observability",
+      "type": "helm-chart",
+      "version": "0.0.7",
+      "change": "changed",
+      "summary": "Version 0.0.5 to 0.0.7.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "kcp-operator-config",
+      "type": "helm-chart",
+      "version": "0.2.3",
+      "change": "changed",
+      "summary": "Version 0.2.0 to 0.2.3."
+    },
+    {
+      "name": "kcp-services",
+      "type": "helm-chart",
+      "version": "0.1.0",
+      "change": "changed",
+      "summary": "Version 0.0.7 to 0.1.0."
+    },
+    {
+      "name": "kubestack-config",
+      "type": "crossplane-package",
+      "version": "0.9.28",
+      "change": "changed",
+      "summary": "Version 0.8.28 to 0.9.28."
+    },
+    {
+      "name": "kubestack-plus",
+      "type": "crossplane-package",
+      "version": "0.1.6",
+      "change": "changed",
+      "summary": "Version 0.1.2 to 0.1.6."
+    },
+    {
+      "name": "mesh",
+      "type": "crossplane-package",
+      "version": "0.0.53",
+      "change": "changed",
+      "summary": "Version 0.0.51 to 0.0.53.",
+      "installedBy": [
+        "sco-package-network"
+      ]
+    },
+    {
+      "name": "mesh-platform",
+      "type": "helm-chart",
+      "version": "0.2.0",
+      "change": "changed",
+      "summary": "Version 0.1.1 to 0.2.0.",
+      "variants": [
+        "dev",
+        "hosting"
+      ]
+    },
+    {
+      "name": "metrics-relay",
+      "type": "helm-chart",
+      "version": "0.0.3",
+      "change": "changed",
+      "summary": "Version 0.0.2 to 0.0.3."
+    },
+    {
+      "name": "metrics-relay",
+      "type": "helm-chart",
+      "version": "0.0.3",
+      "change": "changed",
+      "summary": "Version 0.0.2 to 0.0.3. Source: oci://ghcr.io/stakater/charts.",
+      "installedBy": [
+        "metrics-relay"
+      ]
+    },
+    {
+      "name": "multi-tenant-operator-config",
+      "type": "helm-chart",
+      "version": "1.0.31",
+      "change": "changed",
+      "summary": "Version 1.0.30 to 1.0.31."
+    },
+    {
+      "name": "netbird",
+      "type": "crossplane-package",
+      "version": "0.0.17",
+      "change": "changed",
+      "summary": "Version 0.0.15 to 0.0.17.",
+      "installedBy": [
+        "sco-package-network"
+      ]
+    },
+    {
+      "name": "netbird-router",
+      "type": "crossplane-package",
+      "version": "0.0.16",
+      "change": "changed",
+      "summary": "Version 0.0.14 to 0.0.16.",
+      "installedBy": [
+        "sco-package-network"
+      ]
+    },
+    {
+      "name": "odf-instance",
+      "type": "helm-chart",
+      "version": "1.1.0",
+      "change": "changed",
+      "summary": "Version 1.0.25 to 1.1.0.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "openbao",
+      "type": "crossplane-package",
+      "version": "0.5.15",
+      "change": "changed",
+      "summary": "Version 0.5.9 to 0.5.15.",
+      "installedBy": [
+        "sco-package-secrets"
+      ]
+    },
+    {
+      "name": "openbao",
+      "type": "helm-chart",
+      "version": "0.0.77",
+      "change": "changed",
+      "summary": "Version 0.0.75 to 0.0.77.",
+      "variants": [
+        "hosting",
+        "scobasic"
+      ]
+    },
+    {
+      "name": "openshift-hosted-cluster",
+      "type": "crossplane-package",
+      "version": "0.0.71",
+      "change": "changed",
+      "summary": "Version 0.0.66 to 0.0.71.",
+      "installedBy": [
+        "crossplane-package-openshift-cluster"
+      ]
+    },
+    {
+      "name": "openshift-monitoring",
+      "type": "helm-chart",
+      "version": "1.0.29",
+      "change": "changed",
+      "summary": "Version 1.0.28 to 1.0.29.",
+      "variants": [
+        "hosting",
+        "scobasic"
+      ]
+    },
+    {
+      "name": "organization",
+      "type": "crossplane-package",
+      "version": "0.3.16",
+      "change": "changed",
+      "summary": "Version 0.3.2 to 0.3.16.",
+      "installedBy": [
+        "crossplane-package-kcp"
+      ]
+    },
+    {
+      "name": "platform-mesh-router",
+      "type": "crossplane-package",
+      "version": "0.0.7",
+      "change": "changed",
+      "summary": "Version 0.0.6 to 0.0.7.",
+      "installedBy": [
+        "sco-package-network"
+      ]
+    },
+    {
+      "name": "postgres-database",
+      "type": "crossplane-package",
+      "version": "0.0.22",
+      "change": "changed",
+      "summary": "Version 0.0.21 to 0.0.22.",
+      "installedBy": [
+        "sco-package-database"
+      ]
+    },
+    {
+      "name": "rh-loki-operator-instance",
+      "type": "helm-chart",
+      "version": "1.1.0",
+      "change": "changed",
+      "summary": "Version 1.0.10 to 1.1.0.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "rh-openshift-gitops-instance",
+      "type": "helm-chart",
+      "version": "1.1.0",
+      "change": "changed",
+      "summary": "Version 1.0.62 to 1.1.0."
+    },
+    {
+      "name": "rh-rbac-permissions-operator-config",
+      "type": "helm-chart",
+      "version": "1.1.0",
+      "change": "changed",
+      "summary": "Version 1.0.14 to 1.1.0.",
+      "variants": [
+        "hosting",
+        "scobasic"
+      ]
+    },
+    {
+      "name": "rh-rhacm-instance",
+      "type": "helm-chart",
+      "version": "1.1.0",
+      "change": "changed",
+      "summary": "Version 1.0.5 to 1.1.0.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "s3-storage",
+      "type": "crossplane-package",
+      "version": "0.0.13",
+      "change": "changed",
+      "summary": "Version 0.0.12 to 0.0.13.",
+      "installedBy": [
+        "sco-package-storage"
+      ]
+    },
+    {
+      "name": "sco-audit-platform",
+      "type": "helm-chart",
+      "version": "0.0.2",
+      "change": "changed",
+      "summary": "Version 0.0.1 to 0.0.2."
+    },
+    {
+      "name": "sco-package-database",
+      "type": "helm-chart",
+      "version": "0.0.14",
+      "change": "changed",
+      "summary": "Version 0.0.12 to 0.0.14."
+    },
+    {
+      "name": "sco-package-iam",
+      "type": "helm-chart",
+      "version": "0.0.20",
+      "change": "changed",
+      "summary": "Version 0.0.18 to 0.0.20."
+    },
+    {
+      "name": "sco-package-network",
+      "type": "helm-chart",
+      "version": "0.0.18",
+      "change": "changed",
+      "summary": "Version 0.0.11 to 0.0.18."
+    },
+    {
+      "name": "sco-package-secrets",
+      "type": "helm-chart",
+      "version": "0.0.23",
+      "change": "changed",
+      "summary": "Version 0.0.18 to 0.0.23."
+    },
+    {
+      "name": "sco-package-storage",
+      "type": "helm-chart",
+      "version": "0.0.10",
+      "change": "changed",
+      "summary": "Version 0.0.9 to 0.0.10."
+    },
+    {
+      "name": "sco-package-vm",
+      "type": "helm-chart",
+      "version": "0.0.38",
+      "change": "changed",
+      "summary": "Version 0.0.34 to 0.0.38."
+    },
+    {
+      "name": "stunner",
+      "type": "helm-chart",
+      "version": "0.0.3",
+      "change": "changed",
+      "summary": "Version 0.0.2 to 0.0.3.",
+      "variants": [
+        "hosting",
+        "scobasic"
+      ]
+    },
+    {
+      "name": "support-translation",
+      "type": "helm-chart",
+      "version": "0.0.4",
+      "change": "changed",
+      "summary": "Version 0.0.3 to 0.0.4.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "template-operator-v2",
+      "type": "helm-chart",
+      "version": "0.0.7",
+      "change": "changed",
+      "summary": "Version 0.0.6 to 0.0.7."
+    },
+    {
+      "name": "vector",
+      "type": "container-image",
+      "version": "0.61.0-distroless-libc",
+      "change": "changed",
+      "summary": "Version 0.49.0-distroless-libc to 0.61.0-distroless-libc. Source: docker.io/timberio/vector.",
+      "installedBy": [
+        "audit-vector"
+      ]
+    },
+    {
+      "name": "vm-backup",
+      "type": "crossplane-package",
+      "version": "0.2.9",
+      "change": "changed",
+      "summary": "Version 0.2.6 to 0.2.9.",
+      "installedBy": [
+        "sco-package-vm"
+      ]
+    },
+    {
+      "name": "vm-compute",
+      "type": "crossplane-package",
+      "version": "0.6.1",
+      "change": "changed",
+      "summary": "Version 0.6.0 to 0.6.1.",
+      "installedBy": [
+        "sco-package-vm"
+      ]
+    },
+    {
+      "name": "vm-snapshot",
+      "type": "crossplane-package",
+      "version": "0.2.1",
+      "change": "changed",
+      "summary": "Version 0.1.4 to 0.2.1.",
+      "installedBy": [
+        "sco-package-vm"
+      ]
+    },
+    {
+      "name": "vm-win-compute",
+      "type": "crossplane-package",
+      "version": "0.6.4",
+      "change": "changed",
+      "summary": "Version 0.6.2 to 0.6.4.",
+      "installedBy": [
+        "sco-package-vm"
+      ]
+    },
+    {
+      "name": "aws-cli",
+      "type": "container-image",
+      "version": "2.37.4",
+      "change": "added",
+      "summary": "New. Source: public.ecr.aws/aws-cli/aws-cli.",
+      "variants": [
+        "hosting"
+      ],
+      "installedBy": [
+        "rh-loki-operator-instance"
+      ]
+    },
+    {
+      "name": "crossplane-package-postgres-backup",
+      "type": "helm-chart",
+      "version": "0.0.5",
+      "change": "added",
+      "summary": "New.",
+      "variants": [
+        "hosting",
+        "scobasic"
+      ]
+    },
+    {
+      "name": "kcp-quota-controller",
+      "type": "helm-chart",
+      "version": "0.0.3",
+      "change": "added",
+      "summary": "New."
+    },
+    {
+      "name": "kcp-quota-controller",
+      "type": "helm-chart",
+      "version": "0.0.2",
+      "change": "added",
+      "summary": "New. Source: oci://ghcr.io/stakater/charts.",
+      "installedBy": [
+        "kcp-quota-controller"
+      ]
+    },
+    {
+      "name": "postgres-backup",
+      "type": "crossplane-package",
+      "version": "0.0.6",
+      "change": "added",
+      "summary": "New.",
+      "variants": [
+        "hosting",
+        "scobasic"
+      ],
+      "installedBy": [
+        "crossplane-package-postgres-backup"
+      ]
+    },
+    {
+      "name": "postgres-backup",
+      "type": "crossplane-package",
+      "version": null,
+      "change": "removed",
+      "summary": "Removed. Was 0.0.6.",
+      "installedBy": [
+        "crossplane-package-aws-backup-bucket"
+      ]
+    }
+  ]
+}

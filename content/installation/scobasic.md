@@ -606,7 +606,9 @@ List the components that are not `Synced` and `Healthy`:
 oc get applications.argoproj.io -A | grep -v -E 'Synced\s+Healthy'
 ```
 
-Compare the result with the two sections below.
+Compare the result with the two sections below. A component that is still
+`OutOfSync` long after the others have settled is a different case, see
+[An Application failed during the installation and stays that way](#an-application-failed-during-the-installation-and-stays-that-way).
 
 ### Components that need input before they can become healthy
 
@@ -1033,6 +1035,141 @@ The platform's mesh router already limits packet size on its side (to 1200 bytes
 default), which covers replies coming back through it. The setting above applies
 to the machine you are connecting from, and is still needed when the path between
 you and the mesh is the narrow part.
+
+### An Application failed during the installation and stays that way
+
+Long after the installation, a component is still `OutOfSync`. Its health can
+be `Healthy` or `Missing`:
+
+```bash
+oc get applications.argoproj.io -n openshift-gitops | grep OutOfSync
+```
+
+Use your Argo CD namespace instead of `openshift-gitops` if the platform runs
+in your own Argo CD. Look at the last sync of the Application:
+
+```bash
+oc get applications.argoproj.io <name> -n openshift-gitops \
+  -o jsonpath='{.status.operationState.phase}: {.status.operationState.message}{"\n"}'
+```
+
+This entry applies when the answer starts and ends like this. It can name API
+groups in the middle:
+
+```text
+Failed: one or more synchronization tasks are not valid (retried 5 times).
+```
+
+The resources that could not be applied say why:
+
+```bash
+oc get applications.argoproj.io <name> -n openshift-gitops \
+  -o jsonpath='{range .status.operationState.syncResult.resources[?(@.status=="SyncFailed")]}{.kind}/{.name}: {.message}{"\n"}{end}'
+```
+
+Each line says that the Kubernetes API could not find a resource type, or one
+version of it, for example:
+
+```text
+ClusterSecretStore/stakater-cluster-secret-store: The Kubernetes API could not find external-secrets.io/ClusterSecretStore for requested resource stakater-external-secrets-operator/stakater-cluster-secret-store. Make sure the "ClusterSecretStore" CRD is installed on the destination cluster.
+```
+
+Argo CD applied the component before another component had installed the
+resource types it uses. It tried five times in about ten minutes and then
+stopped. The resource types arrived later, but automatic sync does not try the
+same chart version again, so the component stays as it is until someone starts
+a sync.
+
+Which component loses this race differs from one installation to the next. It
+has happened to `external-secrets-instance`, `crossplane-provider-vault-config`
+and `multi-tenant-operator-config`, on new installations of `ksp-system`
+0.0.56, 0.0.57 and 0.0.60. No release prevents it yet.
+
+Start one sync by hand:
+
+```bash
+oc patch applications.argoproj.io <name> -n openshift-gitops --type merge \
+  -p '{"operation":{"initiatedBy":{"username":"admin"},"sync":{"prune":true,"syncOptions":["CreateNamespace=true"]}}}'
+```
+
+`initiatedBy` only records who started the sync. `prune` and `syncOptions`
+repeat the Application's own sync policy. A few components have more options.
+If this command prints more than `CreateNamespace=true`, add what it prints to
+the `syncOptions` list of the patch:
+
+```bash
+oc get applications.argoproj.io <name> -n openshift-gitops \
+  -o jsonpath='{.spec.syncPolicy.syncOptions}{"\n"}'
+```
+
+Within about a minute the Application is `Synced` and `Healthy`:
+
+```bash
+oc get applications.argoproj.io <name> -n openshift-gitops
+```
+
+Check for this before you investigate other errors, because a component in
+this state holds back the ones that need it. While `external-secrets-instance`
+is in this state, for example, the ClusterSecretStore
+`stakater-cluster-secret-store` is not created, and nothing that reads or
+writes secrets through it can work.
+
+On `ksp-system` 0.0.56 and older, `crossplane-observability` and
+`openbao-observability` show a similar sync error for another reason, and a
+sync does not help them. See
+[Components that are unhealthy on every `scobasic` install](#components-that-are-unhealthy-on-every-scobasic-install).
+
+### External Secrets does not start after the installation
+
+No ExternalSecret or PushSecret on the cluster has a status, and the
+`stakater-external-secrets-operator` namespace runs the operator pod and
+nothing else:
+
+```bash
+oc get externalsecrets.external-secrets.io -A
+oc get pods -n stakater-external-secrets-operator
+```
+
+First check that the component `external-secrets-instance` is not in the state
+described in
+[An Application failed during the installation and stays that way](#an-application-failed-during-the-installation-and-stays-that-way).
+If it is `Synced`, look at what the operator reports:
+
+```bash
+oc get operatorconfigs.operator.external-secrets.io eso-instance \
+  -n stakater-external-secrets-operator \
+  -o jsonpath='{range .status.conditions[?(@.type=="ReleaseFailed")]}{.status} {.reason}: {.message}{"\n"}{end}'
+```
+
+This entry applies when it keeps printing:
+
+```text
+True InstallError: failed to install release: unable to build kubernetes objects from release manifest: Get "https://<address>/openapi/v2?timeout=32s": net/http: request canceled (Client.Timeout exceeded while awaiting headers)
+```
+
+The operator's first attempt ran in the first minutes of the installation,
+while several hundred resource types were being created, and its request to the
+Kubernetes API timed out. The operator reports that same failure at every
+retry, also when the API answers quickly again. Waiting does not help.
+
+Delete the operator pod. The new pod installs External Secrets at its first
+attempt:
+
+```bash
+oc delete pod <external-secrets-operator-controller-manager-pod> \
+  -n stakater-external-secrets-operator
+```
+
+About a minute later the `eso-instance` pods run and the ClusterSecretStore is
+ready:
+
+```bash
+oc get pods -n stakater-external-secrets-operator
+oc get clustersecretstores.external-secrets.io stakater-cluster-secret-store
+```
+
+This has happened on a new installation of `ksp-system` 0.0.56. 0.0.57 and
+0.0.60 install the same version of the External Secrets operator (v0.11.0).
 
 ## Upgrading the platform
 

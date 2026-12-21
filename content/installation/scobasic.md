@@ -26,9 +26,9 @@ In addition to the [general prerequisites](prerequisites.md):
 
 | Requirement | Notes |
 |---|---|
-| OpenShift 4.19+ | 4.20 and 4.21 are tested. On versions other than 4.21 and 4.22, run `ksp up` with `--skip-openshift-version-check` — see [OpenShift version](prerequisites.md#openshift-version) |
+| OpenShift 4.19+ | 4.20 and 4.21 are tested. On versions other than 4.21 and 4.22, `ksp up` prints a warning and continues. With `ksp` v2.8.4 or earlier it stops instead, and needs `--skip-openshift-version-check` — see [OpenShift version](prerequisites.md#openshift-version) |
 | `cluster-admin` | the installation creates namespaces, custom resources, operators and role bindings |
-| A working RWO StorageClass | **you provide this** |
+| A working RWO StorageClass | **you provide this**. The cluster also needs a default StorageClass — see [Storage](#storage) |
 | Working `LoadBalancer` Services | **you provide this** |
 | Wildcard DNS for `*.<apps-domain>` | platform routes are templated from it |
 | Wildcard DNS for `*.public.<base>` | **you create this after installing**. `<base>` is `<apps-domain>` without its leading `apps.`. The sign-in pages and the SCO console are served there. See [Certificates and DNS](#certificates-and-dns) |
@@ -47,6 +47,18 @@ oc get pvc -A | grep -v Bound     # anything here is a warning sign
 Several components are held back until storage is confirmed healthy. A degraded
 storage backend does not produce loud errors — it produces **absent**
 components, which reads as "the installation did nothing".
+
+The cluster also needs a **default** StorageClass, because some platform
+components request a volume without naming a class. `oc get storageclass` shows
+`(default)` next to the default class. If no class has it, make a healthy RWO
+class the default:
+
+```bash
+oc patch storageclass <name> -p '{"metadata":{"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'
+```
+
+From `ksp` v2.10.0, `ksp up` checks for a default class before it changes
+anything. See [Pre-flight checks](openshift.md#pre-flight-checks).
 
 ### If you will create hosted clusters
 
@@ -259,6 +271,7 @@ name: cluster-defaults
 
 clusterDefaults:
   baseDomain: "<apps-domain>"
+  rhbkUrl: "rhbk.<apps-domain>"
   variant: "scobasic"
   platform: "ocp"
 
@@ -273,6 +286,10 @@ clusterDefaults:
     bgp:
       enabled: false
 ```
+
+`baseDomain` and `rhbkUrl` are required. From `ksp` v2.10.0, `ksp up` stops
+before it changes anything when one of them is missing or empty. See
+[Pre-flight checks](openshift.md#pre-flight-checks).
 
 ### Organization platform config
 
@@ -531,6 +548,10 @@ Add `--brownfield` if the cluster already has Argo CD or Crossplane. Without it
 the command stops rather than installing over an existing partial stack — which
 is the common case for `scobasic`, since the variant exists for clusters that
 are already in use.
+
+From `ksp` v2.10.0, `ksp up` first checks your files and the cluster. When a
+check fails it lists what to fix and stops before it changes anything. See
+[Pre-flight checks](openshift.md#pre-flight-checks).
 
 ### Using an existing Argo CD
 

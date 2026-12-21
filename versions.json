@@ -112,9 +112,7 @@
   {
     "version": "docs-screenshots-s06-idp",
     "title": "docs-screenshots-s06-idp",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-sa-9358-admin-sign-in",
@@ -184,7 +182,9 @@
   {
     "version": "docs-byo-dns-hosted-cluster-base-domain",
     "title": "docs-byo-dns-hosted-cluster-base-domain",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-branded-urls-admin-cidrs-exposure-legacy-issuer",

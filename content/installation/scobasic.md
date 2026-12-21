@@ -600,6 +600,14 @@ so allow several minutes before drawing conclusions.
 | Secret store | unsealed |
 | Platform components | the large majority healthy |
 
+List the components that are not `Synced` and `Healthy`:
+
+```bash
+oc get applications.argoproj.io -A | grep -v -E 'Synced\s+Healthy'
+```
+
+Compare the result with the two sections below.
+
 ### Components that need input before they can become healthy
 
 Some components integrate with services **you** provide, and stay unhealthy
@@ -628,20 +636,53 @@ problems.
 
 ### Components that are unhealthy on every `scobasic` install
 
-These stay unhealthy on current releases. They are known issues on our side,
-not something wrong with your cluster, and nothing else depends on them. Leave
-them as they are; in particular, do not create the secrets they are missing.
+These stay unhealthy. They are known issues on our side, not something wrong
+with your cluster, and nothing else depends on them. Leave them as they are; in
+particular, do not create the secrets they are missing.
+
+Which ones you see depends on the `ksp-system` release the cluster runs.
+`helm list -n ksp-system` shows it.
+
+**On `ksp-system` 0.0.57 and 0.0.60**, three components are `Synced` and
+`Degraded`:
 
 | Component | What you see | Why |
 |---|---|---|
-| `crossplane-observability`, `openbao-observability` | `OutOfSync` / `Missing`, sync error "one or more synchronization tasks are not valid" | They include a monitoring dashboard whose type `scobasic` does not install. Fixed in an upcoming release, after which their alerts and scrape configuration apply. |
-| `rh-openshift-gitops-instance` | `Degraded` on the ExternalSecrets `argocd-entra-oidc` and `keycloak-client-secret` | Sign-in through Stakater's own identity provider, which `scobasic` does not use. The Argo CD local admin login works. Fixed in an upcoming release. |
-| `rhbk-config` | `Degraded` on `<cluster-name>-cluster-sso-oidc`, `<cluster-name>-realm-creds` and their PushSecrets | The first is the same sign-in path as above and is fixed in an upcoming release; `realm-creds` is still open. |
-| `rh-group-sync-operator-config` | `Degraded` on the ExternalSecret `azure-group-sync` | Group sync from Microsoft Entra ID, which `scobasic` does not use. |
-| `crossplane-provider-aws-config` | `Degraded` on `stakater-aws-config-es` | Only when you provide no AWS credentials. |
+| `rhbk-config` | `Degraded` on the ExternalSecret `<cluster-name>-realm-creds` and its PushSecret | It reads client secrets for the cluster's own sign-in realm from the platform secret store. On `scobasic` nothing puts them there. |
+| `rh-group-sync-operator-config` | `Degraded` on the ExternalSecret `azure-group-sync` and its PushSecret | Group sync from Microsoft Entra ID, which `scobasic` does not use. |
+| `vault-oidc-config` | `Degraded` on the ExternalSecret `vault-oidc-config-sso-client-secret` and its PushSecret | It reads the client secret for single sign-on to the platform secret store. On `scobasic` nothing puts it there. |
 
-Because of these, `oc get kubestackplus` keeps reporting `READY False` with
-"Unready resources" naming them. Check that the names it lists are only these.
+In each of them the ExternalSecret reports "could not get secret data from
+provider" and the PushSecret "could not get source secret".
+
+Because of these, `oc get kubestackplus` keeps reporting `READY False`, with
+this message:
+
+```text
+Unready resources: app-rh-group-sync-operator-config, app-rhbk-config, and app-vault-oidc-config
+```
+
+Check that it names only these three. This is the list for a cluster installed
+with `aws.enabled: false` on the `KubeStackConfig` claim and with the platform
+mesh off. The message names only components that are not healthy. A component
+that is `OutOfSync` but `Healthy` is not in it, so also look at the list of
+Applications under [Verifying](#verifying).
+
+**On `ksp-system` 0.0.56 and older**, five components are unhealthy, and the
+message names these five:
+
+| Component | What you see | Why |
+|---|---|---|
+| `crossplane-observability`, `openbao-observability` | `OutOfSync` / `Missing`, sync error "one or more synchronization tasks are not valid" | They include a monitoring dashboard whose type `scobasic` does not install. Fixed in `ksp-system` 0.0.57, where their alerts and scrape configuration apply. |
+| `rh-openshift-gitops-instance` | `Degraded` on the ExternalSecrets `argocd-entra-oidc` and `keycloak-client-secret` | Sign-in through Stakater's own identity provider, which `scobasic` does not use. The Argo CD local admin login works. Fixed in `ksp-system` 0.0.57. |
+| `rhbk-config` | `Degraded` on `<cluster-name>-cluster-sso-oidc`, `<cluster-name>-realm-creds` and their PushSecrets | The first is the same sign-in path as above and is fixed in `ksp-system` 0.0.57. `realm-creds` is the row in the table above. |
+| `rh-group-sync-operator-config` | `Degraded` on the ExternalSecret `azure-group-sync` and its PushSecret | Group sync from Microsoft Entra ID, which `scobasic` does not use. |
+
+**With the AWS integration on.** Unless the `KubeStackConfig` claim sets
+`aws.enabled: false`, the platform also installs
+`crossplane-provider-aws-config`. It is `Degraded` on `stakater-aws-config-es`
+when you provide no AWS credentials. With `aws.enabled: false` it is not
+installed.
 
 ### Verify single sign-on explicitly
 

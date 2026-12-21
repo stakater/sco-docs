@@ -1171,6 +1171,46 @@ oc get clustersecretstores.external-secrets.io stakater-cluster-secret-store
 This has happened on a new installation of `ksp-system` 0.0.56. 0.0.57 and
 0.0.60 install the same version of the External Secrets operator (v0.11.0).
 
+### `ksp up` stops at the first chart with a PushSecret that is not ready
+
+`ksp up` installs its first chart, `crossplane`, waits until the timeout and
+ends with:
+
+```text
+Error: resource PushSecret/crossplane-system/crossplane-registry-pull-secret not ready. status: InProgress, message: could not get ClusterSecretStore "stakater-cluster-secret-store", ClusterSecretStore.external-secrets.io "stakater-cluster-secret-store" not found
+context deadline exceeded
+```
+
+This happens with `ksp` v2.14.1 and older on a cluster that already served the
+External Secrets API before the installation. Check both:
+
+```bash
+ksp version
+oc api-resources --api-group=external-secrets.io
+```
+
+When the cluster serves that API, the first charts of these `ksp` versions
+create objects that need the platform's ClusterSecretStore. It only exists much
+later in the installation, so the object above cannot become ready at this
+point. `ksp` v2.14.2 and later do not create these objects during the
+installation.
+
+Do two things:
+
+1. Settle what happens to the External Secrets operator that is already on the
+   cluster. The platform installs its own. Contact us before you go on.
+1. Install `ksp` v2.14.2 or later, see
+   [KubeStack+ CLI](prerequisites.md#kubestack-cli-ksp), and run the same
+   `ksp up` command again. It installs the failed chart again, this time
+   without the object that was stuck. v2.14.2, v2.14.3 and v3.0.0 install
+   `ksp-system` 0.0.60.
+
+Then check that the first chart is installed. `STATUS` must be `deployed`:
+
+```bash
+helm status crossplane -n crossplane-system
+```
+
 ## Upgrading the platform
 
 `ksp up` installs the platform but does not upgrade it: on an installed cluster

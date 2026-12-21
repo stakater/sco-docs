@@ -132,7 +132,9 @@
   {
     "version": "docs-release-notes-1.3.0-customer-install",
     "title": "docs-release-notes-1.3.0-customer-install",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-release-notes-next-eso-default",
@@ -192,9 +194,7 @@
   {
     "version": "docs-installer-versions-and-preflight",
     "title": "docs-installer-versions-and-preflight",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-installation",

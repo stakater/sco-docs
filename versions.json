@@ -117,9 +117,7 @@
   {
     "version": "docs-scobasic-verify-and-troubleshooting",
     "title": "docs-scobasic-verify-and-troubleshooting",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-sa-9358-admin-sign-in",
@@ -169,7 +167,9 @@
   {
     "version": "docs-openshift-node-pool-pages",
     "title": "docs-openshift-node-pool-pages",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-openshift-cluster-api-current",

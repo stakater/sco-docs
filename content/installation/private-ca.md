@@ -35,6 +35,49 @@ ksp up ... --trusted-ca root-ca.pem
 - The file holds one or more root certificates in PEM format. It must not hold a private key.
 - `ksp up` adds them to the cluster's trusted CA bundle. The nodes pick up the bundle without rebooting.
 
+### On a cluster with a hosted control plane
+
+If the cluster you install on is itself a hosted cluster, its control plane runs
+on another cluster, the hosting cluster. Check with:
+
+```bash
+oc get infrastructure cluster -o jsonpath='{.status.controlPlaneTopology}{"\n"}'
+```
+
+`External` means a hosted control plane. The trust of such a cluster cannot be
+changed from inside it: its proxy configuration is read-only, and its trusted CA
+bundle is copied from the `HostedCluster` on the hosting cluster. From `ksp`
+v2.11.1 on, `ksp up` detects this before it installs anything. It writes
+nothing, and stops with a message that names the steps below.
+
+Set the trust on the hosting cluster **before** you run `ksp up`. If you do not
+administer the hosting cluster, ask whoever does.
+
+1. In the namespace of the `HostedCluster`, create a ConfigMap whose key
+   `ca-bundle.crt` holds your root CA:
+
+    ```bash
+    oc create configmap <trust-bundle> -n <hostedcluster-namespace> \
+      --from-file=ca-bundle.crt=root-ca.pem
+    ```
+
+    If the `HostedCluster` already names a ConfigMap in
+    `.spec.additionalTrustBundle`, add your root CA to that ConfigMap instead,
+    under the same key.
+
+1. Set `.spec.additionalTrustBundle.name` of the `HostedCluster` to the
+   ConfigMap. The nodes then trust your CA. This replaces the worker nodes.
+1. Set `.spec.configuration.proxy.trustedCA.name` of the `HostedCluster` to the
+   same ConfigMap. The hosted cluster's proxy configuration then points at it,
+   and the ConfigMap is copied into `openshift-config` of the hosted cluster.
+1. When the worker nodes are back, run `ksp up` with the same `--trusted-ca`.
+   It finds your CA in the bundle and goes on.
+
+The API server certificate of such a cluster is also set on the
+`HostedCluster`, and the cluster rejects a change from inside. Add
+`patchApiServer: false` to the `certificate` block of the claim, see
+[Keeping the default router and API server certificates](scobasic.md#keeping-the-default-router-and-api-server-certificates).
+
 ## Option 1: a `ClusterIssuer`
 
 1. Choose a cert-manager `ClusterIssuer` backed by your CA. Either:

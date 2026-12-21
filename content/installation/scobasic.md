@@ -1162,10 +1162,9 @@ the platform mesh off. Organization meshes were not part of the tests.
 1. If the cluster runs a release below 0.0.57, read the
    [Breaking Changes of Release 1.3.0](../release-notes/1.3.0.md#breaking-changes)
    and do what they list under "Before you upgrade". `ksp-system` 0.0.57
-   carries the `kubestack-config` of that release, 0.8.28. 0.0.55 and 0.0.56
-   carry earlier versions that already hold part of its changes. The release
-   notes name `kubestack-plus` 0.1.2. From the distribution registry, 0.0.57
-   installs `kubestack-plus` 0.1.1.
+   carries the `kubestack-config` of that release, 0.8.28, and `kubestack-plus`
+   0.1.1. 0.0.55 and 0.0.56 carry earlier versions that already hold part of
+   its changes.
 
 1. Save the state before the upgrade, so that you can compare afterwards:
 
@@ -1295,9 +1294,8 @@ It prints `Tenant/alpha`, `Tenant/constellation`, `Extensions/alpha` and
 `Extensions/constellation`. From 0.0.57 on, the platform no longer creates
 these default team Tenants and their Extensions. On this jump Argo CD does not
 delete them, because they still carry the annotation
-`argocd.argoproj.io/sync-options: Prune=false,Delete=false`. The release
-notes say that the upgrade deletes them. On this jump the four objects stay on
-the cluster.
+`argocd.argoproj.io/sync-options: Prune=false,Delete=false`. So the four
+objects stay on the cluster.
 
 This is expected on this jump, and it stays that way through later upgrades.
 An organization uses the Tenant that has its name. Do not delete `alpha` or

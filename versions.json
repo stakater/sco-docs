@@ -167,6 +167,11 @@
     "aliases": []
   },
   {
+    "version": "docs-openshift-node-pool-pages",
+    "title": "docs-openshift-node-pool-pages",
+    "aliases": []
+  },
+  {
     "version": "docs-openshift-cluster-api-current",
     "title": "docs-openshift-cluster-api-current",
     "aliases": []

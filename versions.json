@@ -117,7 +117,9 @@
   {
     "version": "docs-scobasic-verify-and-troubleshooting",
     "title": "docs-scobasic-verify-and-troubleshooting",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-sa-9358-admin-sign-in",
@@ -167,9 +169,7 @@
   {
     "version": "docs-openshift-cluster-api-current",
     "title": "docs-openshift-cluster-api-current",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-netbird-macos-enrolment",

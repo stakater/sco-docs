@@ -41,7 +41,7 @@ If the cluster you install on is itself a hosted cluster, its control plane runs
 on another cluster, the hosting cluster. Check with:
 
 ```bash
-oc get infrastructure cluster -o jsonpath='{.status.controlPlaneTopology}{"\n"}'
+oc get infrastructure cluster -o custom-columns=CONTROL-PLANE:.status.controlPlaneTopology
 ```
 
 `External` means a hosted control plane. The trust of such a cluster cannot be

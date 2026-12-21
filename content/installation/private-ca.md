@@ -200,6 +200,48 @@ oc get openshiftclusters.infrastructure.stakater.com -A \
   -o custom-columns=CLUSTER:.metadata.name,RECORDS:.status.dns.records
 ```
 
+#### Switch hosted clusters to your DNS
+
+`dns.type` and `aws.enabled` of the claim apply to the platform itself. They do
+not reach the settings for hosted OpenShift clusters, which create their DNS
+records in Amazon Route 53 and back up their control plane to Amazon S3 by
+default. On a cluster with `dns.type: byo`, switch both off with an override
+before the first hosted cluster is created:
+
+```yaml
+apiVersion: apiextensions.crossplane.io/v1beta1
+kind: EnvironmentConfig
+metadata:
+  name: <cluster-name>-crossplane-package-openshift-cluster-public-addon-env-override
+  labels:
+    kubestack.stakater.com/config-scope: addon
+    kubestack.stakater.com/addon-name: crossplane-package-openshift-cluster-public
+data:
+  SCOBASIC-OCP-VALUES: |
+    openshiftPublicClusterConfig:
+      dns:
+        type: byo
+      etcdBackup:
+        enabled: false
+```
+
+- `<cluster-name>` is `spec.parameters.name` of the `KubeStackConfig` claim.
+- `dns.type: byo` makes each hosted cluster list its records in `status.dns`
+  instead of creating them in Route 53.
+- `etcdBackup.enabled: false` turns off the backup of each hosted cluster's
+  control plane to S3. Hosted clusters then have no such backup. Leave this
+  line out only if the cluster has `aws.enabled: true` and AWS credentials.
+- Do not add a version key to this override. It would hold the package back.
+
+Apply it, then check that the setting arrived:
+
+```bash
+oc apply -f hosted-cluster-dns-override.yaml
+oc get environmentconfig openshift-public-cluster-config -o jsonpath='{.data.dns}{"\n"}'
+```
+
+The output must show `"type":"byo"`.
+
 ### Records for the platform mesh
 
 The platform mesh is off by default on `scobasic`. If you turn it on with

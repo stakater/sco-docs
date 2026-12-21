@@ -152,9 +152,7 @@
   {
     "version": "docs-platform-configuration-overrides",
     "title": "docs-platform-configuration-overrides",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-org-access-platform-api-over-mesh",
@@ -194,7 +192,9 @@
   {
     "version": "docs-byo-dns-hosted-cluster-base-domain",
     "title": "docs-byo-dns-hosted-cluster-base-domain",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-branded-urls-admin-cidrs-exposure-legacy-issuer",

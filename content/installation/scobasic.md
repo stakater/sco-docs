@@ -706,6 +706,10 @@ A `scobasic` cluster serves the platform's service APIs, but a few of them depen
 on infrastructure this variant does not install, and one needs a recent package.
 Check this table before promising a capability to a tenant.
 
+`User` and `Group` claims only become Ready from `ksp-system` 0.0.60 on. On an
+older release, see
+[Users and groups are created but never become Ready](#users-and-groups-are-created-but-never-become-ready).
+
 | API | On `scobasic` | What it needs |
 |---|---|---|
 | `Organization`, `Project`, `User`, `Group` | Works | Nothing extra |
@@ -1209,6 +1213,70 @@ Then check that the first chart is installed. `STATUS` must be `deployed`:
 
 ```bash
 helm status crossplane -n crossplane-system
+```
+
+### Users and groups are created but never become Ready
+
+On `ksp-system` 0.0.57 and older, organizations become Ready, but every `User`
+and `Group` claim stays `READY False`. `IdentityProvider` claims, on releases
+that have this API, are affected in the same way. On the cluster, the identity
+resources behind those claims are not synced, and one object is missing:
+
+```bash
+oc get users.user.keycloak.m.crossplane.io,groups.group.keycloak.m.crossplane.io -A
+oc get clusterproviderconfigs.keycloak.m.crossplane.io
+```
+
+The first command shows `SYNCED False` for every resource. The second finds
+nothing. Each resource says which object it misses:
+
+```bash
+oc get users.user.keycloak.m.crossplane.io -A \
+  -o jsonpath='{range .items[*]}{.metadata.name}: {.status.conditions[?(@.type=="Synced")].message}{"\n"}{end}'
+```
+
+Every line ends with:
+
+```text
+cannot get referenced ProviderConfig: ClusterProviderConfig.keycloak.m.crossplane.io "keycloak-config-rhbk-public" not found
+```
+
+Users, groups and identity providers are created through a connection object
+that these releases do not install. Organizations use an older object for the
+same connection, which is installed, so they keep working.
+
+`ksp-system` 0.0.60 and later install the object. Upgrade, see
+[Upgrading the platform](#upgrading-the-platform).
+
+If you cannot upgrade yet, create the object yourself. First check that the
+Secret it points at exists:
+
+```bash
+oc get secret keycloak-config-rhbk-public -n crossplane-system
+```
+
+Then apply:
+
+```yaml
+apiVersion: keycloak.m.crossplane.io/v1beta1
+kind: ClusterProviderConfig
+metadata:
+  name: keycloak-config-rhbk-public
+spec:
+  credentials:
+    source: Secret
+    secretRef:
+      key: credentials
+      name: keycloak-config-rhbk-public
+      namespace: crossplane-system
+```
+
+It has the same name and content as the object that 0.0.60 installs. Within a
+few minutes the resources show `SYNCED True` and `READY True`, and the claims
+become Ready:
+
+```bash
+oc get users.user.keycloak.m.crossplane.io,groups.group.keycloak.m.crossplane.io -A
 ```
 
 ## Upgrading the platform

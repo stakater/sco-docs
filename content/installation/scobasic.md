@@ -716,11 +716,34 @@ older release, see
 | `Mesh` | Works once the platform mesh is on | `meshPlatform.enabled: true` on the `KubeStackConfig` claim. It is off by default on `scobasic` |
 | `OpenShiftCluster` | Works | OpenShift Virtualization and the hosted control plane operator (multicluster engine) on the cluster. `scobasic` installs neither |
 | `VirtualMachine` | Works | OpenShift Virtualization on the cluster. `scobasic` does not install it |
-| `Postgres` | Works | See below |
+| `Postgres` | Works when the cluster has a StorageClass named `ocs-storagecluster-ceph-rbd` | OpenShift Data Foundation block storage. `scobasic` does not install it. See below |
 | `S3Bucket` | Does not provision | OpenShift Data Foundation object storage. `scobasic` does not install it |
 | `Vault`, `MeshRouter` | Not yet validated | — |
 
 ### `Postgres`
+
+The database volumes always ask for the StorageClass
+`ocs-storagecluster-ceph-rbd`, the block storage class of OpenShift Data
+Foundation. The `Postgres` claim has no field to choose another class, and
+`scobasic` does not install OpenShift Data Foundation. Check that the class
+exists before you offer this API:
+
+```bash
+oc get storageclass ocs-storagecluster-ceph-rbd
+```
+
+Without it, the volumes of every database stay `Pending` and no database
+starts, while the claim can still report `Ready`. The volumes are in the
+project's database namespace, whose name ends in `-databases`:
+
+```bash
+oc get pvc -A | grep -- '-databases'
+oc describe pvc <name> -n <namespace>
+```
+
+The events of a pending volume name the missing StorageClass. Either run
+OpenShift Data Foundation with block storage on the cluster, or do not offer
+this API to tenants on a `scobasic` install.
 
 Current `scobasic` installs ship a working package. Older ones (before
 `sco-package-database` `0.0.6`, which carries `postgres-database` `0.0.13`) accept the
@@ -733,8 +756,11 @@ oc get configuration.pkg.crossplane.io package-postgres-database \
   -o jsonpath='{.spec.package}'
 ```
 
-Two things to expect even on a working package:
+Three things to expect even on a working package:
 
+- **A claim that is not in a project builds no database, and can still report
+  `Ready`.** The database is placed in the database namespace of the project the
+  claim is in. Create the claim in the project that will use the database.
 - **A claim with `meshAccess` set stays `Ready=False` until the project's mesh
   access map exists.** It reports `Unready resources: <name>-access-map`. A claim
   without `meshAccess` becomes `Ready` on its own.

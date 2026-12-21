@@ -1305,6 +1305,90 @@ become Ready:
 oc get users.user.keycloak.m.crossplane.io,groups.group.keycloak.m.crossplane.io -A
 ```
 
+### A hosted cluster's control plane does not roll out while a node is unavailable
+
+A new hosted cluster does not get past its first control plane pods, or an
+existing one does not finish a change to its control plane, such as a new
+version or a new certificate. Check the nodes of the hosting cluster first:
+
+```bash
+oc get nodes
+```
+
+Look for a node that is `NotReady` or `SchedulingDisabled`. Then look at the
+control plane of the hosted cluster, which runs in the namespace
+`hypershift-<name>-<name>`:
+
+```bash
+oc get pods -n hypershift-<name>-<name> --field-selector=status.phase=Pending
+oc get controlplanecomponents.hypershift.openshift.io -n hypershift-<name>-<name> \
+  -o jsonpath='{range .items[*]}{.metadata.name}: {.status.conditions[?(@.type=="RolloutComplete")].status} {.status.conditions[?(@.type=="RolloutComplete")].message}{"\n"}{end}'
+```
+
+In this case a pod of a component that runs three copies, such as `etcd` or
+`kube-apiserver`, is `Pending`, and that component reports `False`. The
+components that need it report `False` too, with
+`Waiting for Dependencies: kube-apiserver` or `Waiting for Dependencies: etcd`.
+
+With the `HighlyAvailable` policy, which is the default, a hosted control plane
+runs three copies of its datastore and three of its API server, and two copies
+of the same component never share a node. With fewer than three nodes that can
+take these pods, the third copy cannot be scheduled and the rollout does not
+complete. Most other parts of the control plane are only created or updated
+after the API server has completed its rollout, so they wait. This is how the
+hosted control plane operator works. It does not depend on the `ksp-system`
+release.
+
+Make the node available again, for a cordoned node with:
+
+```bash
+oc adm uncordon <node>
+```
+
+Then the pending pod can be scheduled. Run the second command again until every
+component reports `True`.
+
+If the cluster cannot keep three such nodes, choose single-replica control
+planes before you create hosted clusters. The setting is under
+[If your storage is node-local](#if-your-storage-is-node-local). An existing
+hosted cluster keeps its policy. It cannot be changed after the cluster is
+created.
+
+### A new hosted cluster never finishes installing and `ingress` stays Degraded
+
+A new hosted cluster gets its nodes, and every cluster operator becomes healthy
+except `ingress`, which stays `Degraded`. The cluster version never reports the
+installation as completed. Inside the hosted cluster:
+
+```bash
+oc get clusteroperator ingress
+oc get clusterversion
+```
+
+Compare the domain the cluster was given with the domain its default router
+uses:
+
+```bash
+oc get ingresses.config.openshift.io cluster -o jsonpath='{.spec.domain}{"\n"}'
+oc get ingresscontrollers.operator.openshift.io default -n openshift-ingress-operator \
+  -o jsonpath='{.status.domain}{"\n"}'
+```
+
+Both must print `apps.<cluster-name>.<base-domain>`. In this case the second
+one prints `apps.<base-domain>`, without the cluster name.
+
+The platform writes its settings for the default router soon after the hosted
+cluster has created it. One of them is a domain without the cluster name. When
+it arrives after the router has been admitted, the router ignores it. When it
+arrives before, the router keeps that domain. Routes that carry their own host
+name, such as the console, still work. Routes that take their host name from
+the router's domain get a wrong one. The canary route that the `ingress`
+operator checks is one of them, so the operator stays `Degraded`.
+
+It is a matter of timing, and it can happen on every release up to
+`ksp-system` 0.0.60. No release fixes it yet. The repair changes the router of
+the hosted cluster, so contact us with the output of the two commands above.
+
 ## Upgrading the platform
 
 `ksp up` installs the platform but does not upgrade it: on an installed cluster

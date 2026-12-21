@@ -6,6 +6,9 @@ but the public internet does not.
 
 Decide this **before** installing. Private-CA mode cannot be turned on later.
 
+For an overview of every certificate and DNS setting, with or without a private
+CA, see [DNS and Certificates](dns-and-certificates.md).
+
 ## Choose how certificates reach the platform
 
 The platform needs certificates for its routers and its API server. With a

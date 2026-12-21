@@ -360,6 +360,9 @@ organization.
 The platform does not bring a certificate authority or DNS provider for your
 domain. It uses one certificate issuer that you provide.
 
+For an overview of every setting and every case, see
+[DNS and Certificates](dns-and-certificates.md).
+
 !!! warning "Do not install cert-manager yourself"
     The platform installs and manages cert-manager. A second cert-manager on the
     cluster, for example the cert-manager Operator for Red Hat OpenShift,

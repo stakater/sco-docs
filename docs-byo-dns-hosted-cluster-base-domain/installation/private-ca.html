@@ -4006,6 +4006,23 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Records for hosted clusters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#switch-hosted-clusters-to-your-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switch hosted clusters to your DNS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -6970,6 +6987,23 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Records for hosted clusters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#switch-hosted-clusters-to-your-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switch hosted clusters to your DNS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -7257,6 +7291,41 @@ does not show them:</p>
 <div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>openshiftclusters.infrastructure.stakater.com<span class="w"> </span>-A<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span>custom-columns<span class="o">=</span>CLUSTER:.metadata.name,RECORDS:.status.dns.records
 </code></pre></div>
+<h4 id="switch-hosted-clusters-to-your-dns">Switch hosted clusters to your DNS<a class="headerlink" href="#switch-hosted-clusters-to-your-dns" title="Permanent link">#</a></h4>
+<p><code>dns.type</code> and <code>aws.enabled</code> of the claim apply to the platform itself. They do
+not reach the settings for hosted OpenShift clusters, which create their DNS
+records in Amazon Route 53 and back up their control plane to Amazon S3 by
+default. On a cluster with <code>dns.type: byo</code>, switch both off with an override
+before the first hosted cluster is created:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apiextensions.crossplane.io/v1beta1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnvironmentConfig</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;cluster-name&gt;-crossplane-package-openshift-cluster-public-addon-env-override</span>
+<span class="w">  </span><span class="nt">labels</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">kubestack.stakater.com/config-scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">addon</span>
+<span class="w">    </span><span class="nt">kubestack.stakater.com/addon-name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crossplane-package-openshift-cluster-public</span>
+<span class="nt">data</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">SCOBASIC-OCP-VALUES</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">openshiftPublicClusterConfig:</span>
+<span class="w">      </span><span class="no">dns:</span>
+<span class="w">        </span><span class="no">type: byo</span>
+<span class="w">      </span><span class="no">etcdBackup:</span>
+<span class="w">        </span><span class="no">enabled: false</span>
+</code></pre></div>
+<ul>
+<li><code>&lt;cluster-name&gt;</code> is <code>spec.parameters.name</code> of the <code>KubeStackConfig</code> claim.</li>
+<li><code>dns.type: byo</code> makes each hosted cluster list its records in <code>status.dns</code>
+  instead of creating them in Route 53.</li>
+<li><code>etcdBackup.enabled: false</code> turns off the backup of each hosted cluster's
+  control plane to S3. Hosted clusters then have no such backup. Leave this
+  line out only if the cluster has <code>aws.enabled: true</code> and AWS credentials.</li>
+<li>Do not add a version key to this override. It would hold the package back.</li>
+</ul>
+<p>Apply it, then check that the setting arrived:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>hosted-cluster-dns-override.yaml
+oc<span class="w"> </span>get<span class="w"> </span>environmentconfig<span class="w"> </span>openshift-public-cluster-config<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.dns}{"\n"}'</span>
+</code></pre></div>
+<p>The output must show <code>"type":"byo"</code>.</p>
 <h3 id="records-for-the-platform-mesh">Records for the platform mesh<a class="headerlink" href="#records-for-the-platform-mesh" title="Permanent link">#</a></h3>
 <p>The platform mesh is off by default on <code>scobasic</code>. If you turn it on with
 <code>meshPlatform.enabled: true</code>, four of its names need a record of their own.

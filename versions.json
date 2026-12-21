@@ -130,6 +130,11 @@
     "aliases": []
   },
   {
+    "version": "docs-private-ca-hosted-control-plane",
+    "title": "docs-private-ca-hosted-control-plane",
+    "aliases": []
+  },
+  {
     "version": "docs-prereq-no-preinstalled-eso",
     "title": "docs-prereq-no-preinstalled-eso",
     "aliases": []

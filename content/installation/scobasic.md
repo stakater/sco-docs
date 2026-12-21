@@ -1072,7 +1072,7 @@ registry with the same token you installed with.
 
     If `DNS` is `byo` and `HOSTED-CLUSTER-DOMAIN` is `<none>`, add
     `openshiftCluster.internal.baseDomain` to the claim before you upgrade, see
-    [Certificates and DNS](#certificates-and-dns). Otherwise the platform stops
+    [Certificates and DNS](#certificates-and-dns). Otherwise, the platform stops
     applying the claim after the upgrade, see
     [Troubleshooting](#the-claim-reports-dnstype-is-byo).
 

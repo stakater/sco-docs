@@ -10,9 +10,24 @@
       "from": null,
       "supported": true,
       "notes": "From the previous platform release: kubestack-config 0.7.23 and kubestack-plus 0.0.71. Do the actions in breakingChanges[].before first."
+    },
+    {
+      "from": null,
+      "supported": true,
+      "notes": "From the distribution registry: ksp-system 0.0.56 (kubestack-config 0.8.10, kubestack-plus 0.1.1) to ksp-system 0.0.57. Tested in place. Do the actions in breakingChanges[].before first, then upgrade as described in ../installation/scobasic.html#upgrading-the-platform. On this upgrade the default team Tenants stay, see the breaking change with id default-team-tenants-removed."
     }
   ],
   "components": [
+    {
+      "name": "crossplane-package-ksp-system",
+      "type": "helm-chart",
+      "version": "0.0.57",
+      "change": "changed",
+      "summary": "The ksp-system release that carries this release in the distribution registry (ghcr.io/stakater/registry). Installs kubestack-config 0.8.28 and kubestack-plus 0.1.1. Installed by ksp v2.12.1, v2.13.0 and v2.14.0, or with helm upgrade --version 0.0.57.",
+      "variants": [
+        "scobasic"
+      ]
+    },
     {
       "name": "kubestack-config",
       "type": "crossplane-package",
@@ -25,7 +40,7 @@
       "type": "crossplane-package",
       "version": "0.1.2",
       "change": "changed",
-      "summary": "Installs sco-package-platform-config. Adds the optional gitopsProject parameter."
+      "summary": "Installs sco-package-platform-config. Adds the optional gitopsProject parameter. From the distribution registry, ksp-system 0.0.57 installs 0.1.1 instead: 0.1.2 is not in that registry, and 0.1.1 has the changes listed here."
     },
     {
       "name": "networking-config",
@@ -724,13 +739,15 @@
       "id": "default-team-tenants-removed",
       "title": "Default team Tenants are no longer created",
       "affects": "Clusters where the default team Tenants alpha and constellation hold namespaces or grant access that is still in use.",
-      "impact": "The Tenants and their Extensions are deleted on upgrade.",
+      "impact": "Argo CD deletes the Tenants and their Extensions on upgrade, unless they carry the annotation argocd.argoproj.io/sync-options: Prune=false,Delete=false that earlier chart versions put on them. With the annotation they stay, and the Application multi-tenant-operator-config stays OutOfSync, with health Healthy, through this and later upgrades. The upgrade from the distribution registry, from ksp-system 0.0.56 to 0.0.57, is such an upgrade.",
       "before": [
         "kubectl get tenants, and check whether alpha or constellation is in use.",
+        "kubectl get tenants.tenantoperator.stakater.com alpha constellation -o custom-columns='NAME:.metadata.name,SYNC-OPTIONS:.metadata.annotations.argocd\\.argoproj\\.io/sync-options'. Prune=false,Delete=false: the upgrade leaves that Tenant in place. <none>: the upgrade deletes it.",
         "Define a Tenant you use in your own GitOps repository, so it is no longer owned by the chart."
       ],
       "after": [
-        "kubectl get tenants shows only the Tenants you defined."
+        "Without the annotation: kubectl get tenants shows only the Tenants you defined.",
+        "With the annotation: Tenant/alpha, Tenant/constellation, Extensions/alpha and Extensions/constellation are still on the cluster, and the Application multi-tenant-operator-config lists them with requiresPruning true. Do not delete alpha or constellation while an organization of that name exists. Contact Stakater if you want the four objects removed."
       ],
       "docs": "1.3.0.html#default-team-tenants-are-no-longer-created"
     }
@@ -989,7 +1006,7 @@
       "type": "configuration",
       "change": "removed",
       "breaking": true,
-      "summary": "No longer created by multi-tenant-operator-config; deleted on upgrade.",
+      "summary": "No longer created by multi-tenant-operator-config. Deleted on upgrade, unless they carry the annotation argocd.argoproj.io/sync-options: Prune=false,Delete=false; then they stay.",
       "docs": "1.3.0.html#default-team-tenants-are-no-longer-created"
     },
     {

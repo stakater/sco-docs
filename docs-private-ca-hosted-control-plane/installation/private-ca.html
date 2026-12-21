@@ -7065,7 +7065,7 @@ private CA they reach it in one of two ways:</p>
 <h3 id="on-a-cluster-with-a-hosted-control-plane">On a cluster with a hosted control plane<a class="headerlink" href="#on-a-cluster-with-a-hosted-control-plane" title="Permanent link">#</a></h3>
 <p>If the cluster you install on is itself a hosted cluster, its control plane runs
 on another cluster, the hosting cluster. Check with:</p>
-<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>infrastructure<span class="w"> </span>cluster<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.controlPlaneTopology}{"\n"}'</span>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>infrastructure<span class="w"> </span>cluster<span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span>CONTROL-PLANE:.status.controlPlaneTopology
 </code></pre></div>
 <p><code>External</code> means a hosted control plane. The trust of such a cluster cannot be
 changed from inside it: its proxy configuration is read-only, and its trusted CA

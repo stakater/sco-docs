@@ -8,6 +8,8 @@ The documentation site has its own version; the URLs below point to the latest. 
 
 - [Release notes](https://docs.stakater.com/stakater-cloud-orchestrator/latest/release-notes/index.html): every platform release, with component versions, breaking changes and required actions
 - [Release index (JSON)](https://docs.stakater.com/stakater-cloud-orchestrator/latest/release-notes/index.json): machine-readable list of releases; each entry links its release file
+- [Release 1.4.0](https://docs.stakater.com/stakater-cloud-orchestrator/latest/release-notes/1.4.0.html): released 2026-12-17, carried by kubestack-config 0.9.28 and kubestack-plus 0.1.6
+- [Release 1.4.0 (JSON)](https://docs.stakater.com/stakater-cloud-orchestrator/latest/release-notes/1.4.0.json): the same content, status released
 - [Release 1.3.0](https://docs.stakater.com/stakater-cloud-orchestrator/latest/release-notes/1.3.0.html): released 2026-11-30, carried by kubestack-config 0.8.28 and kubestack-plus 0.1.2
 - [Release 1.3.0 (JSON)](https://docs.stakater.com/stakater-cloud-orchestrator/latest/release-notes/1.3.0.json): the same content, status released
 - [Release data format](https://docs.stakater.com/stakater-cloud-orchestrator/latest/release-notes/release-data.html): fields of the JSON files, with JSON Schemas

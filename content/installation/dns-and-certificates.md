@@ -32,7 +32,9 @@ yours.
 | The default router and the API server must keep the certificates they serve today | Add `certificate.patchDefaultIngress: false` and `certificate.patchApiServer: false` | [Keeping the default router and API server certificates](scobasic.md#keeping-the-default-router-and-api-server-certificates) |
 
 In every case the claim also needs `openshiftCluster.internal.baseDomain`,
-because `dns.type` is `byo`.
+because `dns.type` is `byo`. If you will create hosted OpenShift clusters, they
+also need an override, see
+[Switch hosted clusters to your DNS](private-ca.md#switch-hosted-clusters-to-your-dns).
 
 !!! warning "Do not install cert-manager yourself"
     The platform installs and manages cert-manager. You create your
@@ -84,6 +86,9 @@ Some of these settings cannot be changed, or not fully, on a running cluster:
   undo what the platform already configured.
 - **`openshiftCluster.internal.baseDomain`** is part of the name of every
   hosted cluster. Choose it before the first hosted cluster exists.
+- **The override for hosted clusters** must exist before the first hosted
+  cluster is created. A hosted cluster created without it takes the default
+  path through Amazon Route 53.
 
 ## The DNS records you create
 
@@ -93,7 +98,7 @@ With `dns.type: byo` the platform creates no records. You need:
 |---|---|---|
 | The cluster | `api.<base>` and `*.apps.<base>` | They exist on an installed cluster |
 | The platform's second router | `*.public.<base>` | Once `ksp up` has run |
-| Each hosted OpenShift cluster | `api.<cluster>.<domain>` and `*.apps.<cluster>.<domain>` | When a user creates the cluster |
+| Each hosted OpenShift cluster | `api.<cluster>.<domain>` and `*.apps.<cluster>.<domain>` | When a user creates the cluster, after you [switch hosted clusters to your DNS](private-ca.md#switch-hosted-clusters-to-your-dns) |
 | The platform mesh | Four names under `public.<base>` | Only when `meshPlatform.enabled` is `true` |
 | Branded host names | One for each name you choose | Only when you use them, see [Branded URLs](branded-urls.md) |
 

@@ -132,7 +132,9 @@
   {
     "version": "docs-private-ca-hosted-control-plane",
     "title": "docs-private-ca-hosted-control-plane",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-prereq-no-preinstalled-eso",
@@ -187,9 +189,7 @@
   {
     "version": "docs-byo-dns-hosted-cluster-base-domain",
     "title": "docs-byo-dns-hosted-cluster-base-domain",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-branded-urls-admin-cidrs-exposure-legacy-issuer",

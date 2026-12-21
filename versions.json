@@ -167,9 +167,7 @@
   {
     "version": "docs-openshift-node-pool-pages",
     "title": "docs-openshift-node-pool-pages",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-openshift-cluster-api-current",
@@ -189,7 +187,9 @@
   {
     "version": "docs-installer-versions-and-preflight",
     "title": "docs-installer-versions-and-preflight",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-installation",

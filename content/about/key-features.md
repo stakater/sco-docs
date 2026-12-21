@@ -57,7 +57,7 @@ Each organisation runs with **fully isolated identity management**. Users, group
 This means:
 
 - An MSP can host multiple customer organisations with zero identity bleed between them
-- Each organisation can integrate its own corporate identity provider (LDAP, SAML, OIDC)
+- Each organisation can connect its own company identity provider over OIDC
 - Users in one organisation cannot see or access any resources in another
 
 ## Multi-Access Compatibility

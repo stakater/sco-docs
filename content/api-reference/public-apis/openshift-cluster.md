@@ -114,3 +114,7 @@ spec:
 ## How-to Guide
 
 [Provision an OpenShift Cluster](../../how-to-guides/user/provision-openshift-cluster.md)
+
+## Related
+
+- [OpenShift Node Pool](./openshift-node-pool.md) — adds node pools to a cluster, next to or instead of its default node pool.

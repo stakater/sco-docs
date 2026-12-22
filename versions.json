@@ -152,7 +152,9 @@
   {
     "version": "docs-prereq-no-preinstalled-eso",
     "title": "docs-prereq-no-preinstalled-eso",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-postgres-storage-sizes",
@@ -182,9 +184,7 @@
   {
     "version": "docs-openshift-cluster-api-current",
     "title": "docs-openshift-cluster-api-current",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-netbird-macos-enrolment",

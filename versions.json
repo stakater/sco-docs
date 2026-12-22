@@ -42,9 +42,7 @@
   {
     "version": "renovate-main-node-26.x",
     "title": "renovate-main-node-26.x",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "renovate-main-node-24.x-lockfile",
@@ -144,7 +142,9 @@
   {
     "version": "docs-release-notes-next-eso-default",
     "title": "docs-release-notes-next-eso-default",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-private-ca-hosted-control-plane",

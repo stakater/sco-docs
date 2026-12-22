@@ -161,6 +161,51 @@ oc whoami
 - **Connectivity**: Outbound access to container registries (docker.io, Quay.io, ghcr.io)
 - **HTTP proxy**: If the cluster reaches the internet through a proxy, configure OpenShift's cluster-wide proxy before you run `ksp up`. See [Installing Behind an HTTP Proxy](http-proxy.md) for what `ksp up` sets and the destinations the proxy must allow
 
+## Operators SCO Installs
+
+SCO installs and manages its own operators, so none of them may already be on the cluster when you run `ksp up`:
+
+- Crossplane
+- cert-manager, including Red Hat's cert-manager Operator
+- External Secrets, including the External Secrets Operator for Red Hat OpenShift
+- Red Hat build of Keycloak
+- CloudNativePG
+- OpenShift Logging and the Cluster Observability Operator
+- Vertical Pod Autoscaler
+- kcp operator and etcd-druid
+- `stunner`, the mesh TURN gateway
+- OpenShift API for Data Protection (OADP), which includes Velero
+- Multi Tenant Operator, Template Operator, cert-utils, and the patch, group sync, RBAC permissions and volume expander operators
+
+The exception is OpenShift GitOps: `ksp up --brownfield` detects an existing installation and uses it.
+
+A second copy of any other operator fights the copy SCO installs over the same cluster-wide resources. The installation then never finishes cleanly, and the platform's applications never become healthy. Leaving the component out of the platform doesn't work either, because other platform components depend on it.
+
+Check before you install. Look for any of the operators above:
+
+```bash
+oc get csv -A -o custom-columns=NAME:.metadata.name --no-headers | sort -u
+helm list -A
+```
+
+If one is installed and nothing on the cluster uses it yet, remove it before you run `ksp up`. If something already uses it, contact Stakater before you install.
+
+If you keep your own External Secrets Operator for Red Hat OpenShift, as agreed with Stakater, allow its core controller to reach the organization Vaults on TCP port 8200. The operator blocks all traffic from its controller in the `external-secrets` namespace unless its `ExternalSecretsConfig` allows it, and an organization's secret store can't log in to its Vault without this port. Add this entry to the list and keep the entries you already have; the operator rejects removing or renaming an entry once it is applied:
+
+```yaml
+spec:
+  controllerConfig:
+    networkPolicies:
+      - name: allow-egress-to-openbao
+        componentName: ExternalSecretsCoreController
+        egress:
+          - ports:
+              - protocol: TCP
+                port: 8200
+```
+
+Support for using an operator you already run, instead of SCO installing its own, is planned.
+
 ## Registry Access
 
 SCO platform components — packages, functions, Helm charts, and container images — are published to **Stakater's customer distribution registry** (`ghcr.io/stakater/registry`). It carries only released versions blessed for customer use. Installing SCO therefore **requires Stakater registry credentials**.
@@ -198,7 +243,7 @@ See [OpenShift Installation](openshift.md) for example claim files.
 - [ ] `oc` authenticated to the cluster
 - [ ] Wildcard DNS configured
 - [ ] ACME DNS-01 credentials or a CA key pair ready for the certificate issuer (`ClusterIssuer`) you create after installing, or, with a private CA, the [certificate installed as files](private-ca.md#option-2-certificate-files)
-- [ ] No cert-manager installed on the cluster: SCO installs its own
+- [ ] None of the [operators SCO installs](#operators-sco-installs) already on the cluster, apart from OpenShift GitOps
 - [ ] Registry access granted to your GitHub account, and a `read:packages` token created
 - [ ] `KubeStackConfig` claim file prepared
 - [ ] `KubeStackPlus` claim file prepared

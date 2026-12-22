@@ -375,20 +375,21 @@ Common causes include slow image pulls (especially on first install), insufficie
 
 ### Brownfield recovery
 
-If `ksp up` reports an invalid cluster state (e.g., KubeStackPlus exists without KubeStackConfig):
+If `ksp up` stops on a cluster that already has part of the platform, check what is installed:
 
 ```bash
-# Check what's currently installed
 oc get kubestackconfig -n ksp-system
 oc get kubestackplus -n ksp-system
 helm list -n ksp-system
-
-# If you need to start fresh, remove existing claims first
-oc delete kubestackplus <name> -n ksp-system
-oc delete kubestackconfig <name> -n ksp-system
 ```
 
-Then re-run `ksp up`. Use `--force` to override an existing KubeStackConfig claim if needed.
+Then:
+
+- **The installation stopped part-way.** Run `ksp up` again with the same files. It checks what is already on the cluster and continues from there, see [Brownfield Clusters](#brownfield-clusters).
+- **You changed a claim file.** Apply it with `oc apply -f <claim-file>`.
+- **`ksp up` reports `Invalid Cluster State`.** A `KubeStackPlus` claim exists without a `KubeStackConfig` claim. Send the output of the commands above to Stakater support.
+
+Do not delete a claim to start again. Deleting the `KubeStackConfig` or `KubeStackPlus` claim does not reinstall anything: it starts removing what the claim installed. See [Unhealthy Applications: do not delete them to retry](scobasic.md#unhealthy-applications-do-not-delete-them-to-retry).
 
 ### DNS and TLS verification
 
@@ -409,14 +410,14 @@ Wildcard DNS and TLS certificates must be configured before running `ksp up`, as
 
 ## Uninstalling SCO
 
-!!! warning
-    Uninstalling SCO removes all organisations, projects, and provisioned resources. Ensure you have backups before proceeding.
+`ksp` has no uninstall command. `ksp up` installs the platform; it does not remove it.
 
-```bash
-oc delete kubestackplus <name> -n ksp-system
-oc delete kubestackconfig <name> -n ksp-system
-oc delete namespace ksp-system
-```
+Do not remove SCO by deleting the `KubeStackConfig` or `KubeStackPlus` claim, or the `ksp-system` namespace. Deleting a claim starts removing every component it installed, including operators: each component is an Argo CD Application, and Argo CD deletes what the Application deployed. This removal can stop half-way, with resources stuck in deletion, and the cluster then needs manual clean-up.
+
+!!! warning
+    Removing SCO removes all organisations, projects and provisioned resources, with their data. Make sure you have backups first.
+
+Contact Stakater support before you remove SCO from a cluster.
 
 ## What's Next?
 

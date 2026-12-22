@@ -152,9 +152,7 @@
   {
     "version": "docs-prereq-no-preinstalled-eso",
     "title": "docs-prereq-no-preinstalled-eso",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-postgres-storage-sizes",
@@ -229,7 +227,9 @@
   {
     "version": "docs-branded-urls-admin-cidrs-exposure-legacy-issuer",
     "title": "docs-branded-urls-admin-cidrs-exposure-legacy-issuer",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-argocd-technical-user",

@@ -23,6 +23,15 @@ This repository has [GitHub action workflow](./.github/workflows/) which checks 
 >
 > Make sure the latest doc version is also specified in the versioned branches.
 
+### Synced pages
+
+[`content/service-provider-guide/console/ui-extensions-reference.md`](./content/service-provider-guide/console/ui-extensions-reference.md) is not written here. It is the extension contract of the `cloud-orchestrator-console` repository, which is the single source for it: each console release compares the two and, if they differ, opens or updates a pull request from the `sync/console-ui-extensions` branch.
+
+- To change the page, change the contract in the console repository. An edit made here is overwritten by the next sync.
+- The links at the bottom of the page point into this repository, so they live here, in [`sync/console-ui-extensions-footer.md`](./sync/console-ui-extensions-footer.md). The sync appends that file to the page.
+- On a sync pull request, select **Dev only (stays on main)** in the docs target comment. The contract follows the console's `main` branch, which is ahead of the console that the latest release ships, so the change reaches readers with the next docs version.
+- If a sync pull request fails a check because another page links to a heading the contract renamed, do not push the fix to the sync branch: the next sync overwrites it. The fix cannot go to `main` alone either, because the renamed heading is not there yet. Create a branch from the sync branch, fix the link there and open that as a pull request to `main`. When it merges, the next sync finds nothing to change and closes its own pull request. To close it at once, re-run the console's `sync-docs` job.
+
 ### Update git submodule
 
 This project contains a git submodule and if you need to update it, use this command:

@@ -1,7 +1,7 @@
 # Next Release (Version Not Decided)
 
 !!! warning "Draft"
-    This page describes a change that is planned for the next platform release. It is not released yet and its content can still change. Do not plan an upgrade from it. The version number and the full release notes follow when the release is made.
+    This page describes a change that is planned for the next platform release. It is not released yet, and its content can still change. Do not plan an upgrade from it. The version number and the full release notes follow when the release is made.
 
 Machine-readable form: [`next.json`](next.json) (`status: draft`).
 

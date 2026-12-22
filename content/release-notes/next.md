@@ -9,7 +9,7 @@ Machine-readable form: [`next.json`](next.json) (`status: draft`).
 
 ### On OpenShift, the Red Hat External Secrets Operator Is the Default
 
-On OpenShift, the Red Hat External Secrets Operator is now the default. To keep the community operator on OpenShift, set `externalSecrets.operator: community` before upgrading. Non-OpenShift installs keep the community operator.
+On OpenShift, the Red Hat External Secrets Operator is now the default. To keep the community operator on OpenShift, set `externalSecrets.operator: community` before upgrading. Outside OpenShift the default stays `community`. Both options install through Operator Lifecycle Manager (OLM), and `community` is the `external-secrets-operator` v0.11.0 from the community-operators catalog, which its upstream project has archived. A cluster without OLM has no working External Secrets option today.
 
 **Affects:** a `KubeStackConfig` on OpenShift (`spec.parameters.platform: ocp`, the default) that does not set `spec.parameters.externalSecrets.operator`, on a cluster that runs the community External Secrets Operator. This is the case for every cluster installed without the field before this release.
 

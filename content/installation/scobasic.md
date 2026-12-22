@@ -600,6 +600,16 @@ so allow several minutes before drawing conclusions.
 | Secret store | unsealed |
 | Platform components | the large majority healthy |
 
+List the components that are not `Synced` and `Healthy`:
+
+```bash
+oc get applications.argoproj.io -A | grep -v -E 'Synced\s+Healthy'
+```
+
+Compare the result with the two sections below. A component that is still
+`OutOfSync` long after the others have settled is a different case, see
+[An Application failed during the installation and stays that way](#an-application-failed-during-the-installation-and-stays-that-way).
+
 ### Components that need input before they can become healthy
 
 Some components integrate with services **you** provide, and stay unhealthy
@@ -628,20 +638,53 @@ problems.
 
 ### Components that are unhealthy on every `scobasic` install
 
-These stay unhealthy on current releases. They are known issues on our side,
-not something wrong with your cluster, and nothing else depends on them. Leave
-them as they are; in particular, do not create the secrets they are missing.
+These stay unhealthy. They are known issues on our side, not something wrong
+with your cluster, and nothing else depends on them. Leave them as they are; in
+particular, do not create the secrets they are missing.
+
+Which ones you see depends on the `ksp-system` release the cluster runs.
+`helm list -n ksp-system` shows it.
+
+**On `ksp-system` 0.0.57 and 0.0.60**, three components are `Synced` and
+`Degraded`:
 
 | Component | What you see | Why |
 |---|---|---|
-| `crossplane-observability`, `openbao-observability` | `OutOfSync` / `Missing`, sync error "one or more synchronization tasks are not valid" | They include a monitoring dashboard whose type `scobasic` does not install. Fixed in an upcoming release, after which their alerts and scrape configuration apply. |
-| `rh-openshift-gitops-instance` | `Degraded` on the ExternalSecrets `argocd-entra-oidc` and `keycloak-client-secret` | Sign-in through Stakater's own identity provider, which `scobasic` does not use. The Argo CD local admin login works. Fixed in an upcoming release. |
-| `rhbk-config` | `Degraded` on `<cluster-name>-cluster-sso-oidc`, `<cluster-name>-realm-creds` and their PushSecrets | The first is the same sign-in path as above and is fixed in an upcoming release; `realm-creds` is still open. |
-| `rh-group-sync-operator-config` | `Degraded` on the ExternalSecret `azure-group-sync` | Group sync from Microsoft Entra ID, which `scobasic` does not use. |
-| `crossplane-provider-aws-config` | `Degraded` on `stakater-aws-config-es` | Only when you provide no AWS credentials. |
+| `rhbk-config` | `Degraded` on the ExternalSecret `<cluster-name>-realm-creds` and its PushSecret | It reads client secrets for the cluster's own sign-in realm from the platform secret store. On `scobasic` nothing puts them there. |
+| `rh-group-sync-operator-config` | `Degraded` on the ExternalSecret `azure-group-sync` and its PushSecret | Group sync from Microsoft Entra ID, which `scobasic` does not use. |
+| `vault-oidc-config` | `Degraded` on the ExternalSecret `vault-oidc-config-sso-client-secret` and its PushSecret | It reads the client secret for single sign-on to the platform secret store. On `scobasic` nothing puts it there. |
 
-Because of these, `oc get kubestackplus` keeps reporting `READY False` with
-"Unready resources" naming them. Check that the names it lists are only these.
+In each of them the ExternalSecret reports "could not get secret data from
+provider" and the PushSecret "could not get source secret".
+
+Because of these, `oc get kubestackplus` keeps reporting `READY False`, with
+this message:
+
+```text
+Unready resources: app-rh-group-sync-operator-config, app-rhbk-config, and app-vault-oidc-config
+```
+
+Check that it names only these three. This is the list for a cluster installed
+with `aws.enabled: false` on the `KubeStackConfig` claim and with the platform
+mesh off. The message names only components that are not healthy. A component
+that is `OutOfSync` but `Healthy` is not in it, so also look at the list of
+Applications under [Verifying](#verifying).
+
+**On `ksp-system` 0.0.56 and older**, five components are unhealthy, and the
+message names these five:
+
+| Component | What you see | Why |
+|---|---|---|
+| `crossplane-observability`, `openbao-observability` | `OutOfSync` / `Missing`, sync error "one or more synchronization tasks are not valid" | They include a monitoring dashboard whose type `scobasic` does not install. Fixed in `ksp-system` 0.0.57, where their alerts and scrape configuration apply. |
+| `rh-openshift-gitops-instance` | `Degraded` on the ExternalSecrets `argocd-entra-oidc` and `keycloak-client-secret` | Sign-in through Stakater's own identity provider, which `scobasic` does not use. The Argo CD local admin login works. Fixed in `ksp-system` 0.0.57. |
+| `rhbk-config` | `Degraded` on `<cluster-name>-cluster-sso-oidc`, `<cluster-name>-realm-creds` and their PushSecrets | The first is the same sign-in path as above and is fixed in `ksp-system` 0.0.57. `realm-creds` is the row in the table above. |
+| `rh-group-sync-operator-config` | `Degraded` on the ExternalSecret `azure-group-sync` and its PushSecret | Group sync from Microsoft Entra ID, which `scobasic` does not use. |
+
+**With the AWS integration on.** Unless the `KubeStackConfig` claim sets
+`aws.enabled: false`, the platform also installs
+`crossplane-provider-aws-config`. It is `Degraded` on `stakater-aws-config-es`
+when you provide no AWS credentials. With `aws.enabled: false` it is not
+installed.
 
 ### Verify single sign-on explicitly
 
@@ -663,17 +706,44 @@ A `scobasic` cluster serves the platform's service APIs, but a few of them depen
 on infrastructure this variant does not install, and one needs a recent package.
 Check this table before promising a capability to a tenant.
 
+`User` and `Group` claims only become Ready from `ksp-system` 0.0.60 on. On an
+older release, see
+[Users and groups are created but never become Ready](#users-and-groups-are-created-but-never-become-ready).
+
 | API | On `scobasic` | What it needs |
 |---|---|---|
 | `Organization`, `Project`, `User`, `Group` | Works | Nothing extra |
 | `Mesh` | Works once the platform mesh is on | `meshPlatform.enabled: true` on the `KubeStackConfig` claim. It is off by default on `scobasic` |
 | `OpenShiftCluster` | Works | OpenShift Virtualization and the hosted control plane operator (multicluster engine) on the cluster. `scobasic` installs neither |
 | `VirtualMachine` | Works | OpenShift Virtualization on the cluster. `scobasic` does not install it |
-| `Postgres` | Works | See below |
+| `Postgres` | Works when the cluster has a StorageClass named `ocs-storagecluster-ceph-rbd` | OpenShift Data Foundation block storage. `scobasic` does not install it. See below |
 | `S3Bucket` | Does not provision | OpenShift Data Foundation object storage. `scobasic` does not install it |
 | `Vault`, `MeshRouter` | Not yet validated | — |
 
 ### `Postgres`
+
+The database volumes always ask for the StorageClass
+`ocs-storagecluster-ceph-rbd`, the block storage class of OpenShift Data
+Foundation. The `Postgres` claim has no field to choose another class, and
+`scobasic` does not install OpenShift Data Foundation. Check that the class
+exists before you offer this API:
+
+```bash
+oc get storageclass ocs-storagecluster-ceph-rbd
+```
+
+Without it, the volumes of every database stay `Pending` and no database
+starts, while the claim can still report `Ready`. The volumes are in the
+project's database namespace, whose name ends in `-databases`:
+
+```bash
+oc get pvc -A | grep -- '-databases'
+oc describe pvc <name> -n <namespace>
+```
+
+The events of a pending volume name the missing StorageClass. Either run
+OpenShift Data Foundation with block storage on the cluster, or do not offer
+this API to tenants on a `scobasic` install.
 
 Current `scobasic` installs ship a working package. Older ones (before
 `sco-package-database` `0.0.6`, which carries `postgres-database` `0.0.13`) accept the
@@ -686,8 +756,11 @@ oc get configuration.pkg.crossplane.io package-postgres-database \
   -o jsonpath='{.spec.package}'
 ```
 
-Two things to expect even on a working package:
+Three things to expect even on a working package:
 
+- **A claim that is not in a project builds no database, and can still report
+  `Ready`.** The database is placed in the database namespace of the project the
+  claim is in. Create the claim in the project that will use the database.
 - **A claim with `meshAccess` set stays `Ready=False` until the project's mesh
   access map exists.** It reports `Unready resources: <name>-access-map`. A claim
   without `meshAccess` becomes `Ready` on its own.
@@ -992,6 +1065,329 @@ The platform's mesh router already limits packet size on its side (to 1200 bytes
 default), which covers replies coming back through it. The setting above applies
 to the machine you are connecting from, and is still needed when the path between
 you and the mesh is the narrow part.
+
+### An Application failed during the installation and stays that way
+
+Long after the installation, a component is still `OutOfSync`. Its health can
+be `Healthy` or `Missing`:
+
+```bash
+oc get applications.argoproj.io -n openshift-gitops | grep OutOfSync
+```
+
+Use your Argo CD namespace instead of `openshift-gitops` if the platform runs
+in your own Argo CD. Look at the last sync of the Application:
+
+```bash
+oc get applications.argoproj.io <name> -n openshift-gitops \
+  -o jsonpath='{.status.operationState.phase}: {.status.operationState.message}{"\n"}'
+```
+
+This entry applies when the answer starts and ends like this. It can name API
+groups in the middle:
+
+```text
+Failed: one or more synchronization tasks are not valid (retried 5 times).
+```
+
+The resources that could not be applied say why:
+
+```bash
+oc get applications.argoproj.io <name> -n openshift-gitops \
+  -o jsonpath='{range .status.operationState.syncResult.resources[?(@.status=="SyncFailed")]}{.kind}/{.name}: {.message}{"\n"}{end}'
+```
+
+Each line says that the Kubernetes API could not find a resource type, or one
+version of it, for example:
+
+```text
+ClusterSecretStore/stakater-cluster-secret-store: The Kubernetes API could not find external-secrets.io/ClusterSecretStore for requested resource stakater-external-secrets-operator/stakater-cluster-secret-store. Make sure the "ClusterSecretStore" CRD is installed on the destination cluster.
+```
+
+Argo CD applied the component before another component had installed the
+resource types it uses. It tried five times in about ten minutes and then
+stopped. The resource types arrived later, but automatic sync does not try the
+same chart version again, so the component stays as it is until someone starts
+a sync.
+
+Which component loses this race differs from one installation to the next. It
+has happened to `external-secrets-instance`, `crossplane-provider-vault-config`
+and `multi-tenant-operator-config`, on new installations of `ksp-system`
+0.0.56, 0.0.57 and 0.0.60. No release prevents it yet.
+
+Start one sync by hand:
+
+```bash
+oc patch applications.argoproj.io <name> -n openshift-gitops --type merge \
+  -p '{"operation":{"initiatedBy":{"username":"admin"},"sync":{"prune":true,"syncOptions":["CreateNamespace=true"]}}}'
+```
+
+`initiatedBy` only records who started the sync. `prune` and `syncOptions`
+repeat the Application's own sync policy. A few components have more options.
+If this command prints more than `CreateNamespace=true`, add what it prints to
+the `syncOptions` list of the patch:
+
+```bash
+oc get applications.argoproj.io <name> -n openshift-gitops \
+  -o jsonpath='{.spec.syncPolicy.syncOptions}{"\n"}'
+```
+
+Within about a minute the Application is `Synced` and `Healthy`:
+
+```bash
+oc get applications.argoproj.io <name> -n openshift-gitops
+```
+
+Check for this before you investigate other errors, because a component in
+this state holds back the ones that need it. While `external-secrets-instance`
+is in this state, for example, the ClusterSecretStore
+`stakater-cluster-secret-store` is not created, and nothing that reads or
+writes secrets through it can work.
+
+On `ksp-system` 0.0.56 and older, `crossplane-observability` and
+`openbao-observability` show a similar sync error for another reason, and a
+sync does not help them. See
+[Components that are unhealthy on every `scobasic` install](#components-that-are-unhealthy-on-every-scobasic-install).
+
+### External Secrets does not start after the installation
+
+No ExternalSecret or PushSecret on the cluster has a status, and the
+`stakater-external-secrets-operator` namespace runs the operator pod and
+nothing else:
+
+```bash
+oc get externalsecrets.external-secrets.io -A
+oc get pods -n stakater-external-secrets-operator
+```
+
+First check that the component `external-secrets-instance` is not in the state
+described in
+[An Application failed during the installation and stays that way](#an-application-failed-during-the-installation-and-stays-that-way).
+If it is `Synced`, look at what the operator reports:
+
+```bash
+oc get operatorconfigs.operator.external-secrets.io eso-instance \
+  -n stakater-external-secrets-operator \
+  -o jsonpath='{range .status.conditions[?(@.type=="ReleaseFailed")]}{.status} {.reason}: {.message}{"\n"}{end}'
+```
+
+This entry applies when it keeps printing:
+
+```text
+True InstallError: failed to install release: unable to build kubernetes objects from release manifest: Get "https://<address>/openapi/v2?timeout=32s": net/http: request canceled (Client.Timeout exceeded while awaiting headers)
+```
+
+The operator's first attempt ran in the first minutes of the installation,
+while several hundred resource types were being created, and its request to the
+Kubernetes API timed out. The operator reports that same failure at every
+retry, also when the API answers quickly again. Waiting does not help.
+
+Delete the operator pod. The new pod installs External Secrets at its first
+attempt:
+
+```bash
+oc delete pod <external-secrets-operator-controller-manager-pod> \
+  -n stakater-external-secrets-operator
+```
+
+About a minute later the `eso-instance` pods run and the ClusterSecretStore is
+ready:
+
+```bash
+oc get pods -n stakater-external-secrets-operator
+oc get clustersecretstores.external-secrets.io stakater-cluster-secret-store
+```
+
+This has happened on a new installation of `ksp-system` 0.0.56. 0.0.57 and
+0.0.60 install the same version of the External Secrets operator (v0.11.0).
+
+### `ksp up` stops at the first chart with a PushSecret that is not ready
+
+`ksp up` installs its first chart, `crossplane`, waits until the timeout and
+ends with:
+
+```text
+Error: resource PushSecret/crossplane-system/crossplane-registry-pull-secret not ready. status: InProgress, message: could not get ClusterSecretStore "stakater-cluster-secret-store", ClusterSecretStore.external-secrets.io "stakater-cluster-secret-store" not found
+context deadline exceeded
+```
+
+This happens with `ksp` v2.14.1 and older on a cluster that already served the
+External Secrets API before the installation. Check both:
+
+```bash
+ksp version
+oc api-resources --api-group=external-secrets.io
+```
+
+When the cluster serves that API, the first charts of these `ksp` versions
+create objects that need the platform's ClusterSecretStore. It only exists much
+later in the installation, so the object above cannot become ready at this
+point. `ksp` v2.14.2 and later do not create these objects during the
+installation.
+
+Do two things:
+
+1. Settle what happens to the External Secrets operator that is already on the
+   cluster. The platform installs its own. Contact us before you go on.
+1. Install `ksp` v2.14.2 or later, see
+   [KubeStack+ CLI](prerequisites.md#kubestack-cli-ksp), and run the same
+   `ksp up` command again. It installs the failed chart again, this time
+   without the object that was stuck. v2.14.2, v2.14.3 and v3.0.0 install
+   `ksp-system` 0.0.60.
+
+Then check that the first chart is installed. `STATUS` must be `deployed`:
+
+```bash
+helm status crossplane -n crossplane-system
+```
+
+### Users and groups are created but never become Ready
+
+On `ksp-system` 0.0.57 and older, organizations become Ready, but every `User`
+and `Group` claim stays `READY False`. `IdentityProvider` claims, on releases
+that have this API, are affected in the same way. On the cluster, the identity
+resources behind those claims are not synced, and one object is missing:
+
+```bash
+oc get users.user.keycloak.m.crossplane.io,groups.group.keycloak.m.crossplane.io -A
+oc get clusterproviderconfigs.keycloak.m.crossplane.io
+```
+
+The first command shows `SYNCED False` for every resource. The second finds
+nothing. Each resource says which object it misses:
+
+```bash
+oc get users.user.keycloak.m.crossplane.io -A \
+  -o jsonpath='{range .items[*]}{.metadata.name}: {.status.conditions[?(@.type=="Synced")].message}{"\n"}{end}'
+```
+
+Every line ends with:
+
+```text
+cannot get referenced ProviderConfig: ClusterProviderConfig.keycloak.m.crossplane.io "keycloak-config-rhbk-public" not found
+```
+
+Users, groups and identity providers are created through a connection object
+that these releases do not install. Organizations use an older object for the
+same connection, which is installed, so they keep working.
+
+`ksp-system` 0.0.60 and later install the object. Upgrade, see
+[Upgrading the platform](#upgrading-the-platform).
+
+If you cannot upgrade yet, create the object yourself. First check that the
+Secret it points at exists:
+
+```bash
+oc get secret keycloak-config-rhbk-public -n crossplane-system
+```
+
+Then apply:
+
+```yaml
+apiVersion: keycloak.m.crossplane.io/v1beta1
+kind: ClusterProviderConfig
+metadata:
+  name: keycloak-config-rhbk-public
+spec:
+  credentials:
+    source: Secret
+    secretRef:
+      key: credentials
+      name: keycloak-config-rhbk-public
+      namespace: crossplane-system
+```
+
+It has the same name and content as the object that 0.0.60 installs. Within a
+few minutes the resources show `SYNCED True` and `READY True`, and the claims
+become Ready:
+
+```bash
+oc get users.user.keycloak.m.crossplane.io,groups.group.keycloak.m.crossplane.io -A
+```
+
+### A hosted cluster's control plane does not roll out while a node is unavailable
+
+A new hosted cluster does not get past its first control plane pods, or an
+existing one does not finish a change to its control plane, such as a new
+version or a new certificate. Check the nodes of the hosting cluster first:
+
+```bash
+oc get nodes
+```
+
+Look for a node that is `NotReady` or `SchedulingDisabled`. Then look at the
+control plane of the hosted cluster, which runs in the namespace
+`hypershift-<name>-<name>`:
+
+```bash
+oc get pods -n hypershift-<name>-<name> --field-selector=status.phase=Pending
+oc get controlplanecomponents.hypershift.openshift.io -n hypershift-<name>-<name> \
+  -o jsonpath='{range .items[*]}{.metadata.name}: {.status.conditions[?(@.type=="RolloutComplete")].status} {.status.conditions[?(@.type=="RolloutComplete")].message}{"\n"}{end}'
+```
+
+In this case a pod of a component that runs three copies, such as `etcd` or
+`kube-apiserver`, is `Pending`, and that component reports `False`. The
+components that need it report `False` too, with
+`Waiting for Dependencies: kube-apiserver` or `Waiting for Dependencies: etcd`.
+
+With the `HighlyAvailable` policy, which is the default, a hosted control plane
+runs three copies of its datastore and three of its API server, and two copies
+of the same component never share a node. With fewer than three nodes that can
+take these pods, the third copy cannot be scheduled and the rollout does not
+complete. Most other parts of the control plane are only created or updated
+after the API server has completed its rollout, so they wait. This is how the
+hosted control plane operator works. It does not depend on the `ksp-system`
+release.
+
+Make the node available again, for a cordoned node with:
+
+```bash
+oc adm uncordon <node>
+```
+
+Then the pending pod can be scheduled. Run the second command again until every
+component reports `True`.
+
+If the cluster cannot keep three such nodes, choose single-replica control
+planes before you create hosted clusters. The setting is under
+[If your storage is node-local](#if-your-storage-is-node-local). An existing
+hosted cluster keeps its policy. It cannot be changed after the cluster is
+created.
+
+### A new hosted cluster never finishes installing and `ingress` stays Degraded
+
+A new hosted cluster gets its nodes, and every cluster operator becomes healthy
+except `ingress`, which stays `Degraded`. The cluster version never reports the
+installation as completed. Inside the hosted cluster:
+
+```bash
+oc get clusteroperator ingress
+oc get clusterversion
+```
+
+Compare the domain the cluster was given with the domain its default router
+uses:
+
+```bash
+oc get ingresses.config.openshift.io cluster -o jsonpath='{.spec.domain}{"\n"}'
+oc get ingresscontrollers.operator.openshift.io default -n openshift-ingress-operator \
+  -o jsonpath='{.status.domain}{"\n"}'
+```
+
+Both must print `apps.<cluster-name>.<base-domain>`. In this case the second
+one prints `apps.<base-domain>`, without the cluster name.
+
+The platform writes its settings for the default router soon after the hosted
+cluster has created it. One of them is a domain without the cluster name. When
+it arrives after the router has been admitted, the router ignores it. When it
+arrives before, the router keeps that domain. Routes that carry their own host
+name, such as the console, still work. Routes that take their host name from
+the router's domain get a wrong one. The canary route that the `ingress`
+operator checks is one of them, so the operator stays `Degraded`.
+
+It is a matter of timing, and it can happen on every release up to
+`ksp-system` 0.0.60. No release fixes it yet. The repair changes the router of
+the hosted cluster, so contact us with the output of the two commands above.
 
 ## Upgrading the platform
 

@@ -15,6 +15,7 @@ User-facing APIs designed for cloud users — developers, team leads, and organi
 | [Project](public-apis/project.md) | `tenant.cloud.stakater.com/v1` | `Project` | Isolated project with network, quota, and access control |
 | [IAM User](public-apis/iam-user.md) | `iam.cloud.stakater.com/v1` | `User` | Organisation user identity |
 | [IAM Group](public-apis/iam-group.md) | `iam.cloud.stakater.com/v1` | `Group` | Organisation group with optional membership management |
+| [IAM Administrator](public-apis/iam-organization-administrator.md) | `iam.cloud.stakater.com/v1` | `OrganizationAdministrator` | Grants the administrator role to users |
 | [OpenShift Cluster](public-apis/openshift-cluster.md) | `kubernetes.cloud.stakater.com/v1` | `OpenShiftCluster` | Managed OpenShift hosted cluster |
 | [Virtual Machine](public-apis/virtual-machine.md) | `compute.cloud.stakater.com/v1` | `VirtualMachine` | Virtual machine with predefined flavours and instance types |
 | [S3 Bucket](public-apis/s3-bucket.md) | `storage.cloud.stakater.com/v1` | `S3Bucket` | S3-compatible object storage bucket backed by NooBaa |
@@ -22,6 +23,7 @@ User-facing APIs designed for cloud users — developers, team leads, and organi
 | [Vault](public-apis/vault.md) | `secrets.cloud.stakater.com/v1` | `Vault` | The organisation's Vault, provided by the platform. Read-only: sign in with OIDC to read service credentials |
 | [Mesh](public-apis/mesh.md) | `network.cloud.stakater.com/v1` | `Mesh` | Per-tenant private mesh network (management + signal + dashboard) |
 | [MeshRouter](public-apis/mesh-router.md) | `mesh.cloud.stakater.com/v1` | `MeshRouter` | Router that advertises in-cluster CIDRs to peers on a Mesh |
+| [MachineAccess](public-apis/machine-access.md) | `mesh.cloud.stakater.com/v1` | `MachineAccess` | Setup key and machine group for servers that join a Mesh without a browser sign-in |
 | [MeshPolicy](public-apis/mesh-policy.md) | `mesh.cloud.stakater.com/v1` | `MeshPolicy` | Access rule allowing traffic between groups on a Mesh |
 
 ### Private APIs (`infrastructure.stakater.com`)

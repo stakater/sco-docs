@@ -84,6 +84,41 @@ With a device enrolled, the organisation's published services resolve and authen
 
 ---
 
+## Reaching kcp over the Mesh
+
+`kcp` is the endpoint behind your project kubeconfig (the host in its `server` URL). It is published to Mesh peers, so you can use `kubectl` against your projects without any other VPN. Who may reach it is set in the `access` list of the `Organization` claim, which an organisation administrator manages:
+
+```yaml
+spec:
+  parameters:
+    access:
+      - role: viewer
+        groups:
+          - developers
+      - role: admin
+        groups:
+          - platform-admins
+```
+
+How the flow works, and where it goes wrong:
+
+1. **Only groups count.** Every group named in `access` is allowed to reach `kcp` over the Mesh, whatever its role. Entries listed under `users` get their organisation role but no Mesh access: put those users in a group. Members of the organisation administrators group are always allowed.
+1. **The group must exist.** Create it first with an [IAM Group](../../how-to-guides/user/create-iam-group.md) claim. If **none** of the groups in `access` exists, the Mesh rule is not created and nobody except the administrators can connect. If at least one exists, the missing groups are silently left out, so a typo in a group name gives no error, just no access for that group.
+1. **A group member list is read in order.** A member whose username cannot be found can stop the rest of the list from being applied. Use the full email address as the username, and add new members at the end of the list.
+1. **Group membership is read at sign-in.** The device receives its groups from the sign-in token when it enrols or signs in again. Adding a user to a group does not change a device that is already signed in; run `netbird login --extend` (or sign out and in again) to get a fresh token. `netbird down` followed by `netbird up` reuses the existing session and does not refresh it.
+1. **Check that `kcp` is reachable through the Mesh.** The `kcp` host name from your kubeconfig is resolved by the Mesh. Verify before blaming `kubectl`:
+
+    ```bash
+    curl -s -o /dev/null -w '%{http_code}\n' https://<kcp host>/readyz
+    ```
+
+    `200` means the path works. `ping` is not a valid test: the Mesh rule allows `tcp/443` only.
+
+!!! warning
+    Another VPN that uses the `100.64.0.0/10` range, such as `Tailscale`, overlaps the Mesh address range. While it is connected, replies from Mesh peers are dropped and `kcp` appears unreachable. Disconnect it while you test.
+
+---
+
 ## Troubleshooting
 
 | Symptom | Likely cause | Fix |
@@ -92,6 +127,10 @@ With a device enrolled, the organisation's published services resolve and authen
 | Device enrolled as the wrong user | The browser reused an existing session | Re-enrol using the printed URL in a private window |
 | *Incorrect username or password* on a cluster console | Credentials typed into the cluster's native prompt instead of the organisation's identity provider button | Use the identity provider button; native prompts are for local cluster accounts |
 | Initial password rejected | It was already consumed by the forced first-login change | Use the password set at first login, or ask an administrator to reset |
+| `kcp` unreachable over the Mesh for a user who is in a group listed in `access` | The device signed in before the user was added to the group, so its token has no such group | Run `netbird login --extend`, then retry |
+| `kcp` unreachable for everyone except administrators | None of the groups in `access` exists, or the group is listed under `users` instead of `groups` | Create the group with an IAM Group claim and list it under `groups` |
+| Group members are missing after adding a new user | A username earlier in the list was not found, so later entries were not applied | Use full email addresses and add new members last; check the group claim status |
+| `kcp` times out only while another VPN is on | The other VPN uses an address range that overlaps the Mesh range | Disconnect the other VPN while using the Mesh |
 
 ## Related
 

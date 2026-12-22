@@ -31,11 +31,13 @@ oc get clusterversion version -o jsonpath='{.status.desired.version}{"\n"}'
 
 ### Which variant are you installing?
 
-The two supported variants make **opposite assumptions about storage and load balancing**, and getting this backwards is the most common cause of a failed installation.
+If you install SCO yourself, you are installing **`scobasic`**: it is the variant the distribution registry carries. **`hosting`** is installed by Stakater on Stakater-managed hubs and is not available from the distribution registry.
+
+The two variants make **opposite assumptions about storage and load balancing**, and getting this backwards is the most common cause of a failed installation.
 
 | | `hosting` | `scobasic` |
 |---|---|---|
-| Intended for | A cluster you dedicate to SCO, installed from scratch | An existing cluster of yours, which SCO joins |
+| Intended for | A Stakater-managed hub: a cluster dedicated to SCO, installed from scratch by Stakater | An existing cluster of yours, which SCO joins |
 | Storage | **SCO installs it** (ODF). Provide worker nodes with unused raw disks. | **You provide it.** SCO installs no storage layer — an RWO StorageClass must already work. |
 | Load balancing | Provided by the platform layer SCO installs | **You provide it.** On bare metal, install and configure MetalLB *before* installing SCO. |
 | Cluster management, Hypershift | Installed | Not installed |
@@ -54,19 +56,25 @@ considerably smaller):
 
 | Role | Count | vCPU | RAM |
 |------|-------|------|-----|
-| Control plane nodes | 3 | 4 | 16 GB |
+| Control plane nodes | 3 | 8 | 32 GB (48 GB recommended) |
 | Worker nodes | 6+ | 16 | 64 GB |
 
 Storage: 500 GB+ available across workers.
 
+The control plane nodes need more than Red Hat's minimum of 4 vCPU and 16 GB,
+because SCO adds load to the API server. See
+[Control-plane nodes](footprint.md#control-plane-nodes).
+
 ### What the `hosting` variant installs
 
-`hosting` is the **full greenfield deployment**. Starting from a base OpenShift cluster, `ksp up` brings up the **entire stack** — you do **not** pre-install these components yourself:
+This section describes Stakater-managed hubs. For your own cluster, see [`scobasic` Installation](scobasic.md).
+
+`hosting` is the **full greenfield deployment**. Starting from a base OpenShift cluster, `ksp up` brings up the **entire stack** — these components are **not** pre-installed:
 
 - **Platform foundation** — GitOps (OpenShift GitOps / Argo CD), Crossplane (operator, providers, functions), storage (ODF), cluster management (ACM), Hypershift, and the supporting identity and secrets services.
 - **SCO layer** — the Stakater Cloud control plane and all the user-facing cloud APIs (`*.cloud.stakater.com`) your tenants consume.
 
-The only things you provide up front are a base cluster with enough capacity (see above), wildcard DNS/TLS, and the `ksp` CLI plus registry credentials. `ksp up` installs and wires everything else.
+The only things provided up front are a base cluster with enough capacity (see above), wildcard DNS/TLS, and the `ksp` CLI plus registry credentials. `ksp up` installs and wires everything else.
 
 ## Tool Requirements
 
@@ -80,7 +88,9 @@ available from the customer distribution registry, so use a supported version:
 
 | `ksp` version | Customer install |
 |---|---|
-| **v2.9.5** (recommended), v2.9.0 – v2.9.4 | Supported for the brownfield (`scobasic`) variant. v2.9.0 or later is needed for a [private CA with certificate files](private-ca.md#option-2-certificate-files) |
+| **v2.13.0** (recommended) | Supported for the brownfield (`scobasic`) variant. Passes the OpenShift cluster-wide proxy to the platform, see [Installing Behind an HTTP Proxy](http-proxy.md) |
+| v2.12.1 | Supported for the brownfield (`scobasic`) variant. Installs the same platform release as v2.13.0, but does not pass a cluster-wide proxy to the platform |
+| v2.9.0 – v2.12.0 | Supported for the brownfield (`scobasic`) variant, but not recommended for new installs: they install older platform releases. v2.9.0 or later is needed for a [private CA with certificate files](private-ca.md#option-2-certificate-files) |
 | v2.8.0 – v2.8.13, v2.7.1 | Supported for the brownfield (`scobasic`) variant, but not recommended for new installs. See [Older v2.8 releases](#older-v28-releases) |
 | v2.6.0, v2.7.0 | **Not supported** — the platform release they install is not in the distribution registry, and `ksp up` fails partway through |
 | v2.5.0 and earlier | Install an older platform release. Use the recommended version for new installs |
@@ -109,7 +119,7 @@ Set `KSP_VERSION` to the recommended version from the table, then download the a
 for your platform, verify it, and put `ksp` on your `PATH`:
 
 ```bash
-KSP_VERSION=<recommended version from the table>   # for example v2.9.5
+KSP_VERSION=<recommended version from the table>   # for example v2.13.0
 BASE=https://kubestackspluscli.blob.core.windows.net/releases/$KSP_VERSION
 curl -fLO "$BASE/kubestackplus-cli_${KSP_VERSION#v}_checksums.txt"
 
@@ -147,8 +157,9 @@ oc whoami
 ## Network Requirements
 
 - **DNS**: Wildcard DNS configured for cluster ingress (e.g., `*.apps.cluster.example.com`)
-- **TLS**: A cert-manager `ClusterIssuer` that can issue certificates for your apps domain, including a wildcard (ACME DNS-01 or your own CA). With a private CA that only hands out certificates, you install one certificate as files instead — see [Private Certificate Authority](private-ca.md)
+- **TLS**: A way to issue certificates for your apps domain, including a wildcard: ACME with DNS-01 access to your DNS provider, or your own CA. You create a cert-manager `ClusterIssuer` from it after `ksp up` has run — see [Certificates and DNS](scobasic.md#certificates-and-dns). SCO installs cert-manager itself, so do not install it on the cluster yourself. With a private CA that only hands out certificates, you install one certificate as files instead — see [Private Certificate Authority](private-ca.md)
 - **Connectivity**: Outbound access to container registries (docker.io, Quay.io, ghcr.io)
+- **HTTP proxy**: If the cluster reaches the internet through a proxy, configure OpenShift's cluster-wide proxy before you run `ksp up`. See [Installing Behind an HTTP Proxy](http-proxy.md) for what `ksp up` sets and the destinations the proxy must allow
 
 ## Registry Access
 
@@ -186,7 +197,8 @@ See [OpenShift Installation](openshift.md) for example claim files.
 - [ ] `ksp` CLI installed and on PATH
 - [ ] `oc` authenticated to the cluster
 - [ ] Wildcard DNS configured
-- [ ] Certificate issuer (`ClusterIssuer`) ready for your apps domain, or, with a private CA, the [certificate installed as files](private-ca.md#option-2-certificate-files)
+- [ ] ACME DNS-01 credentials or a CA key pair ready for the certificate issuer (`ClusterIssuer`) you create after installing, or, with a private CA, the [certificate installed as files](private-ca.md#option-2-certificate-files)
+- [ ] No cert-manager installed on the cluster: SCO installs its own
 - [ ] Registry access granted to your GitHub account, and a `read:packages` token created
 - [ ] `KubeStackConfig` claim file prepared
 - [ ] `KubeStackPlus` claim file prepared

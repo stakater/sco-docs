@@ -142,9 +142,7 @@
   {
     "version": "docs-release-notes-next-eso-default",
     "title": "docs-release-notes-next-eso-default",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-private-ca-hosted-control-plane",
@@ -179,7 +177,9 @@
   {
     "version": "docs-openshift-node-pool-pages",
     "title": "docs-openshift-node-pool-pages",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-openshift-cluster-api-current",

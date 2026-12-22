@@ -107,7 +107,7 @@ Detail-page tags shadow the shared ones, so a field can look different on the fo
 
 `status` is the component to reach for when a field holds a phase or health value — it renders as a coloured badge.
 
-At the schema **root**, `x-sco-ui` adds a summary strip, extra tabs, and actions to the detail page. See [Schema-Level Extension](../../service-provider-guide/console/ui-extensions-reference.md#schema-level-extension-x-sco-ui) in the reference.
+At the schema **root**, `x-sco-ui` adds a summary strip and extra tabs to the detail page, and sets the columns of the list view. See [The `x-sco-ui` Object](../../service-provider-guide/console/ui-extensions-reference.md#the-x-sco-ui-object) in the reference.
 
 ## What's Next?
 

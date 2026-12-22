@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "next",
+  "version": null,
+  "status": "draft",
+  "date": null,
+  "notes": "next.html",
+  "upgradePaths": [],
+  "components": [],
+  "breakingChanges": [
+    {
+      "id": "eso-redhat-default-on-openshift",
+      "title": "On OpenShift, the Red Hat External Secrets Operator is the default",
+      "affects": "A KubeStackConfig on OpenShift (platform ocp, the default) that does not set externalSecrets.operator, on a cluster that runs the community External Secrets Operator.",
+      "impact": "The external-secrets-operator and external-secrets-instance charts switch to the versions that install the Red Hat operator, which cannot be installed over the community operator. External Secrets on the cluster can stop working.",
+      "before": [
+        "Check the operator the cluster runs: kubectl get csv -A | grep -i external-secrets.",
+        "If it is the community operator, set spec.parameters.externalSecrets.operator: community on the KubeStackConfig."
+      ],
+      "after": [
+        "kubectl get csv -A | grep -i external-secrets shows the same operator and version as before.",
+        "kubectl get clustersecretstores shows every store with READY True."
+      ],
+      "docs": "next.html#on-openshift-the-red-hat-external-secrets-operator-is-the-default"
+    }
+  ],
+  "interfaceChanges": [
+    {
+      "interface": "KubeStackConfig spec.parameters.externalSecrets.operator",
+      "type": "configuration",
+      "change": "changed",
+      "breaking": true,
+      "summary": "Unset now means redhat on OpenShift and community on any other platform. An explicit value works as before.",
+      "docs": "next.html#on-openshift-the-red-hat-external-secrets-operator-is-the-default"
+    }
+  ],
+  "features": [],
+  "fixes": [],
+  "knownIssues": []
+}

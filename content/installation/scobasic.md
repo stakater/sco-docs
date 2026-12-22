@@ -4,20 +4,21 @@ Install Stakater Cloud Orchestrator onto a cluster you already run.
 
 ## When to use this variant
 
-`scobasic` adds SCO to an **existing** OpenShift cluster. Unlike
-[`hosting`](openshift.md), it does not bring up the underlying platform layer —
-it expects your cluster to already provide storage and load balancing, and it
-installs a smaller set of components on top.
+`scobasic` adds SCO to an **existing** OpenShift cluster. It does not bring up
+the underlying platform layer — it expects your cluster to already provide
+storage and load balancing, and it installs a smaller set of components on top.
 
-Choose `scobasic` when the cluster is yours, already in use, and you want SCO
-alongside what is there. Choose `hosting` when you are dedicating a cluster to
-SCO and want it built from scratch.
+`scobasic` is the variant for installing SCO on your own cluster, and the one
+the distribution registry carries. The other variant, `hosting`, builds a
+dedicated cluster from scratch, including storage and the platform networking
+layer. Stakater installs it on Stakater-managed hubs; it is not available from
+the distribution registry.
 
 !!! warning "This variant installs neither storage nor load balancing"
-    The `hosting` variant deploys ODF and the platform networking layer for you.
-    **`scobasic` does neither.** A working RWO StorageClass and working
-    `LoadBalancer` Services must already exist before you begin. This is the
-    single most common reason a `scobasic` installation fails.
+    **`scobasic` deploys neither a storage layer nor load balancing.** A working
+    RWO StorageClass and working `LoadBalancer` Services must already exist
+    before you begin. This is the single most common reason a `scobasic`
+    installation fails.
 
 ## Prerequisites
 
@@ -177,15 +178,21 @@ OpenShift and your storage from Red Hat's documented requirements, then add the
 SCO figures and room for the hosted clusters and virtual machines you plan to
 offer.
 
+!!! warning "Red Hat's minimum control-plane size is too small for SCO"
+    SCO adds several GB of memory use to the API server on each control-plane
+    node. Give each control-plane node at least 8 vCPU and 32 GB; 48 GB is
+    recommended. See [Control-plane nodes](footprint.md#control-plane-nodes).
+
 If your storage is OpenShift Data Foundation on the same nodes, set its
 `resourceProfile` to `lean`: the default profile requests substantially more
 and will leave pods unscheduled on a three-node cluster.
 
 ## Preparing the claim files
 
-`ksp up` applies three files. The structure matches the
-[hosting installation](openshift.md#step-2-prepare-claim-files); the values
-below are what differ for `scobasic`.
+`ksp up` applies three files. The claim structure and the description of each
+field are on the [OpenShift Installation](openshift.md#step-2-prepare-claim-files)
+page, which shows them for the `hosting` variant; the values below are the ones
+for `scobasic`.
 
 ### KubeStackConfig claim
 

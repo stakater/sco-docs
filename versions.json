@@ -142,7 +142,9 @@
   {
     "version": "docs-release-notes-next-eso-default",
     "title": "docs-release-notes-next-eso-default",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-private-ca-hosted-control-plane",
@@ -222,9 +224,7 @@
   {
     "version": "docs-byo-dns-hosted-cluster-base-domain",
     "title": "docs-byo-dns-hosted-cluster-base-domain",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-branded-urls-admin-cidrs-exposure-legacy-issuer",

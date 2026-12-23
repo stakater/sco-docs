@@ -7224,8 +7224,8 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
 
 <h1 id="release-140">Release 1.4.0<a class="headerlink" href="#release-140" title="Permanent link">#</a></h1>
-<p>Released on 2026-12-21. This platform release is carried by the Crossplane packages <code>kubestack-config</code> 0.9.28 and <code>kubestack-plus</code> 0.1.6:</p>
-<div class="highlight"><pre><span></span><code>ghcr.io/stakater/compositions/xpackage/kubestack-config:0.9.28
+<p>Released on 2026-12-17. This platform release is carried by the Crossplane packages <code>kubestack-config</code> 0.9.26 and <code>kubestack-plus</code> 0.1.6:</p>
+<div class="highlight"><pre><span></span><code>ghcr.io/stakater/compositions/xpackage/kubestack-config:0.9.26
 ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.6
 </code></pre></div>
 <p>Machine-readable form: <a href="1.4.0.json"><code>1.4.0.json</code></a> (<code>status: released</code>).</p>
@@ -7256,7 +7256,7 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.6
 <tr>
 <td><code>kubestack-config</code></td>
 <td>Crossplane package</td>
-<td>0.9.28</td>
+<td>0.9.26</td>
 <td>Release defaults for every component below. Adds the parameters <code>kcpAdminAuth</code> and <code>quotaController</code> and two <code>certificate</code> fields</td>
 <td>all</td>
 </tr>
@@ -7329,18 +7329,6 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.6
 <td>all</td>
 </tr>
 <tr>
-<td><code>azuread-groups</code> (Crossplane package, installed by <code>crossplane-package-azuread-app</code>)</td>
-<td>0.0.9</td>
-<td>0.0.10</td>
-<td><code>hosting</code></td>
-</tr>
-<tr>
-<td><code>azuread-pim-flow</code> (Crossplane package, installed by <code>crossplane-package-azuread-app</code>)</td>
-<td>0.0.20</td>
-<td>0.0.21</td>
-<td><code>hosting</code></td>
-</tr>
-<tr>
 <td><code>cloud-orchestrator-console</code> (Container image, installed by <code>cloud-orchestrator-portal</code>)</td>
 <td>0.70.0</td>
 <td>0.74.0</td>
@@ -7371,22 +7359,10 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.6
 <td>all</td>
 </tr>
 <tr>
-<td><code>crossplane-function-kcl</code></td>
-<td>0.2.1</td>
-<td>0.2.2</td>
-<td>all</td>
-</tr>
-<tr>
 <td><code>crossplane-package-aws-backup-bucket</code></td>
 <td>1.0.29</td>
 <td>1.1.0</td>
 <td><code>hosting</code>, <code>scobasic</code></td>
-</tr>
-<tr>
-<td><code>crossplane-package-azuread-app</code></td>
-<td>0.0.20</td>
-<td>0.0.21</td>
-<td><code>hosting</code></td>
 </tr>
 <tr>
 <td><code>crossplane-package-kcp</code></td>
@@ -7694,7 +7670,7 @@ kubectl<span class="w"> </span>get<span class="w"> </span>configurations.pkg.cro
 kubectl<span class="w"> </span>get<span class="w"> </span>configurations.pkg.crossplane.io<span class="w"> </span>package-postgres-backup
 kubectl<span class="w"> </span>get<span class="w"> </span>xpostgresbackups<span class="w"> </span>-A
 </code></pre></div>
-<p>The packages show <code>kubestack-config:0.9.28</code> and <code>kubestack-plus:0.1.6</code>, installed and healthy. <code>package-postgres-backup</code> is installed and healthy, and every <code>XPostgresBackup</code> from before the upgrade is listed.</p>
+<p>The packages show <code>kubestack-config:0.9.26</code> and <code>kubestack-plus:0.1.6</code>, installed and healthy. <code>package-postgres-backup</code> is installed and healthy, and every <code>XPostgresBackup</code> from before the upgrade is listed.</p>
 <h2 id="breaking-changes">Breaking Changes<a class="headerlink" href="#breaking-changes" title="Permanent link">#</a></h2>
 <h3 id="the-postgres-backup-api-moves-to-its-own-chart">The Postgres backup API moves to its own chart<a class="headerlink" href="#the-postgres-backup-api-moves-to-its-own-chart" title="Permanent link">#</a></h3>
 <p><strong>What changes.</strong> The Crossplane package <code>postgres-backup</code> (Configuration <code>package-postgres-backup</code>, kind <code>XPostgresBackup</code>) is installed by the new chart <code>crossplane-package-postgres-backup</code> instead of <code>crossplane-package-aws-backup-bucket</code>. The Configuration keeps its name and version, and the new chart takes it over.</p>
@@ -7783,10 +7759,6 @@ kubectl<span class="w"> </span>get<span class="w"> </span>xpostgresbackups<span 
 <tr>
 <td><code>rh-rbac-permissions-operator-config</code>, <code>rh-rhacm-instance</code></td>
 <td>The Stakater team roles are created on the <code>hosting</code> variant only. On other variants they are deleted on upgrade; they were bound to groups that exist only on <code>hosting</code></td>
-</tr>
-<tr>
-<td><code>mesh-platform</code></td>
-<td>A new platform mesh database gets the PostgreSQL image of the chart. An existing database keeps the image it runs</td>
 </tr>
 <tr>
 <td><code>kcp-services</code> chart value <code>apiexports[].enabled</code></td>
@@ -7882,10 +7854,6 @@ kubectl<span class="w"> </span>get<span class="w"> </span>xpostgresbackups<span 
 <tr>
 <td><code>Group</code> API</td>
 <td>A group named <code>workspace-admins</code> from an earlier release can be deleted</td>
-</tr>
-<tr>
-<td><code>azuread-groups</code>, <code>azuread-pim-flow</code></td>
-<td>Groups keep their IDs when the provider restarts. <code>hosting</code> variant</td>
 </tr>
 </tbody>
 </table>

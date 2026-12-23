@@ -4222,13 +4222,41 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#breaking_title" class="md-nav__link">
+  <a href="#the-postgres-backup-api-moves-to-its-own-chart" class="md-nav__link">
     <span class="md-ellipsis">
       
-        {{BREAKING_TITLE}}
+        The Postgres backup API moves to its own chart
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="The Postgres backup API moves to its own chart">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#before-you-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you upgrade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#after-you-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After you upgrade
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -4311,10 +4339,43 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#feature_title" class="md-nav__link">
+  <a href="#administrator-sign-in-to-the-control-plane" class="md-nav__link">
     <span class="md-ellipsis">
       
-        {{FEATURE_TITLE}}
+        Administrator sign-in to the control plane
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-a-clusters-own-certificates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep a cluster's own certificates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kcp-quota-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KCP quota controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#console" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Console
       
     </span>
   </a>
@@ -6958,13 +7019,41 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#breaking_title" class="md-nav__link">
+  <a href="#the-postgres-backup-api-moves-to-its-own-chart" class="md-nav__link">
     <span class="md-ellipsis">
       
-        {{BREAKING_TITLE}}
+        The Postgres backup API moves to its own chart
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="The Postgres backup API moves to its own chart">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#before-you-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you upgrade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#after-you-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After you upgrade
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -7047,10 +7136,43 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#feature_title" class="md-nav__link">
+  <a href="#administrator-sign-in-to-the-control-plane" class="md-nav__link">
     <span class="md-ellipsis">
       
-        {{FEATURE_TITLE}}
+        Administrator sign-in to the control plane
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-a-clusters-own-certificates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep a cluster's own certificates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kcp-quota-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KCP quota controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#console" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Console
       
     </span>
   </a>
@@ -7102,14 +7224,21 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
 
 <h1 id="release-140">Release 1.4.0<a class="headerlink" href="#release-140" title="Permanent link">#</a></h1>
-<p>Released on {{RELEASE_DATE}}. This platform release is carried by the Crossplane packages <code>kubestack-config</code> 0.9.28 and <code>kubestack-plus</code> 0.1.6:</p>
+<p>Released on 2026-12-21. This platform release is carried by the Crossplane packages <code>kubestack-config</code> 0.9.28 and <code>kubestack-plus</code> 0.1.6:</p>
 <div class="highlight"><pre><span></span><code>ghcr.io/stakater/compositions/xpackage/kubestack-config:0.9.28
 ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.6
 </code></pre></div>
-<p>Machine-readable form: <a href="1.4.0.json"><code>1.4.0.json</code></a> (<code>status: {{STATUS}}</code>).</p>
+<p>Machine-readable form: <a href="1.4.0.json"><code>1.4.0.json</code></a> (<code>status: released</code>).</p>
 <h2 id="highlights">Highlights<a class="headerlink" href="#highlights" title="Permanent link">#</a></h2>
 <ul>
-<li>{{HIGHLIGHTS}}</li>
+<li><strong>Breaking: the Postgres backup API moves to its own chart.</strong> Check one annotation before you upgrade, or the upgrade deletes every <code>XPostgresBackup</code>. See <a href="#breaking-changes">Breaking Changes</a>.</li>
+<li><strong>New: administrator sign-in to the control plane</strong> with a personal identity from an OIDC provider (<code>kcpAdminAuth</code>), so the audit log names the person.</li>
+<li><strong>New: keep a cluster's own certificates.</strong> <code>certificate.patchDefaultIngress</code> and <code>certificate.patchApiServer</code> leave the default router and the API server certificates alone.</li>
+<li><strong>New: KCP quota controller</strong>, off by default, turned on with <code>quotaController.enabled</code>.</li>
+<li><strong>Branded mesh hostnames:</strong> <code>branding.authHostMesh</code> also serves the mesh under a domain derived from <code>authHost</code>.</li>
+<li><strong>Backups and storage:</strong> seven nightly cluster backups are kept instead of one, the log storage bucket expires objects after 7 days, and OpenShift Data Foundation gets higher memory limits.</li>
+<li><strong>Console 0.74.0:</strong> an Activity feed on the dashboard, more branding options, and logging out ends the identity provider session.</li>
+<li><strong>Upgrades:</strong> KCP 0.33.8 (<code>kcp-operator-config</code> 0.2.3).</li>
 </ul>
 <h2 id="component-versions">Component Versions<a class="headerlink" href="#component-versions" title="Permanent link">#</a></h2>
 <p>Versions are those of the <code>scobasic</code> variant, the base footprint of the platform. Where another variant has a different version, the version cell says so. The Variants column names the variants a component is part of.</p>
@@ -7128,55 +7257,55 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.6
 <td><code>kubestack-config</code></td>
 <td>Crossplane package</td>
 <td>0.9.28</td>
-<td>{{CHANGE:kubestack-config}}</td>
+<td>Release defaults for every component below. Adds the parameters <code>kcpAdminAuth</code> and <code>quotaController</code> and two <code>certificate</code> fields</td>
 <td>all</td>
 </tr>
 <tr>
 <td><code>kubestack-plus</code></td>
 <td>Crossplane package</td>
 <td>0.1.6</td>
-<td>{{CHANGE:kubestack-plus}}</td>
+<td>Installs <code>crossplane-package-postgres-backup</code>, and <code>kcp-quota-controller</code> when it is enabled</td>
 <td>all</td>
 </tr>
 <tr>
 <td><code>aws-cli</code> (installed by <code>rh-loki-operator-instance</code>)</td>
 <td>Container image</td>
 <td>2.37.4</td>
-<td>New. {{CHANGE:container-image/aws-cli}}</td>
+<td>New. Used by the job that sets the 7-day expiry on the log storage bucket</td>
 <td><code>hosting</code></td>
 </tr>
 <tr>
 <td><code>crossplane-package-postgres-backup</code></td>
 <td>Helm chart</td>
 <td>0.0.5</td>
-<td>New. {{CHANGE:helm-chart/crossplane-package-postgres-backup}}</td>
+<td>New. Installs <code>postgres-backup</code>, which <code>crossplane-package-aws-backup-bucket</code> installed before. See <a href="#breaking-changes">Breaking Changes</a></td>
 <td><code>hosting</code>, <code>scobasic</code></td>
 </tr>
 <tr>
 <td><code>kcp-quota-controller</code></td>
 <td>Helm chart</td>
 <td>0.0.3</td>
-<td>New. {{CHANGE:helm-chart/kcp-quota-controller}}</td>
+<td>New. Installed only when <code>quotaController.enabled</code> is <code>true</code>. Creates the controller's control plane identity and grant, and installs the chart below</td>
 <td>all</td>
 </tr>
 <tr>
 <td><code>kcp-quota-controller</code> (installed by <code>kcp-quota-controller</code>)</td>
 <td>Helm chart</td>
 <td>0.0.2</td>
-<td>New. {{CHANGE:helm-chart/kcp-quota-controller}}</td>
+<td>New. The KCP quota controller itself</td>
 <td>all</td>
 </tr>
 <tr>
 <td><code>postgres-backup</code> (installed by <code>crossplane-package-postgres-backup</code>)</td>
 <td>Crossplane package</td>
 <td>0.0.6</td>
-<td>New. {{CHANGE:crossplane-package/postgres-backup}}</td>
+<td>Same version as before, new installer</td>
 <td><code>hosting</code>, <code>scobasic</code></td>
 </tr>
 </tbody>
 </table>
 <h3 id="other-component-versions">Other Component Versions<a class="headerlink" href="#other-component-versions" title="Permanent link">#</a></h3>
-<p>{{OTHER_COMPONENTS_INTRO}}</p>
+<p>These components change version without a change you have to act on. Where their behaviour changes, it is listed under <a href="#configuration-and-api-changes">Configuration and API Changes</a> and <a href="#fixes">Fixes</a>.</p>
 <table>
 <thead>
 <tr>
@@ -7536,7 +7665,7 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.6
 <tbody>
 <tr>
 <td><code>postgres-backup</code> (Crossplane package, installed by <code>crossplane-package-aws-backup-bucket</code>)</td>
-<td>{{REMOVED:crossplane-package/postgres-backup}}</td>
+<td>Not removed from the platform: <code>crossplane-package-postgres-backup</code> now installs it, at the same version. See <a href="#breaking-changes">Breaking Changes</a></td>
 </tr>
 </tbody>
 </table>
@@ -7552,8 +7681,8 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.6
 <tbody>
 <tr>
 <td>The previous platform release (<code>kubestack-config</code> 0.8.28, <code>kubestack-plus</code> 0.1.2)</td>
-<td>{{UPGRADE_SUPPORTED}}</td>
-<td>{{UPGRADE_NOTES}}</td>
+<td>Supported</td>
+<td>Do the check before upgrading in <a href="#breaking-changes">Breaking Changes</a> first. Where it fails, upgrade to <code>kubestack-config</code> 0.8.30 first, then to this release</td>
 </tr>
 </tbody>
 </table>
@@ -7561,15 +7690,31 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.6
 <div class="highlight"><pre><span></span><code><span class="c1"># The two packages of this release</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>configurations.pkg.crossplane.io<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>kubestack
 
-<span class="o">{{</span>VERIFY_COMMANDS<span class="o">}}</span>
+<span class="c1"># The Postgres backup API and its objects</span>
+kubectl<span class="w"> </span>get<span class="w"> </span>configurations.pkg.crossplane.io<span class="w"> </span>package-postgres-backup
+kubectl<span class="w"> </span>get<span class="w"> </span>xpostgresbackups<span class="w"> </span>-A
 </code></pre></div>
-<p>The packages show <code>kubestack-config:0.9.28</code> and <code>kubestack-plus:0.1.6</code>, installed and healthy. {{VERIFY_RESULT}}</p>
+<p>The packages show <code>kubestack-config:0.9.28</code> and <code>kubestack-plus:0.1.6</code>, installed and healthy. <code>package-postgres-backup</code> is installed and healthy, and every <code>XPostgresBackup</code> from before the upgrade is listed.</p>
 <h2 id="breaking-changes">Breaking Changes<a class="headerlink" href="#breaking-changes" title="Permanent link">#</a></h2>
-<h3 id="breaking_title">{{BREAKING_TITLE}}<a class="headerlink" href="#breaking_title" title="Permanent link">#</a></h3>
-<p><strong>What changes.</strong> {{BREAKING_WHAT}}</p>
-<p><strong>Who is affected.</strong> {{BREAKING_WHO}}</p>
-<p><strong>Before you upgrade.</strong> {{BREAKING_BEFORE}}</p>
-<p><strong>After you upgrade.</strong> {{BREAKING_AFTER}}</p>
+<h3 id="the-postgres-backup-api-moves-to-its-own-chart">The Postgres backup API moves to its own chart<a class="headerlink" href="#the-postgres-backup-api-moves-to-its-own-chart" title="Permanent link">#</a></h3>
+<p><strong>What changes.</strong> The Crossplane package <code>postgres-backup</code> (Configuration <code>package-postgres-backup</code>, kind <code>XPostgresBackup</code>) is installed by the new chart <code>crossplane-package-postgres-backup</code> instead of <code>crossplane-package-aws-backup-bucket</code>. The Configuration keeps its name and version, and the new chart takes it over.</p>
+<p><strong>Who is affected.</strong> Clusters on the <code>hosting</code> and <code>scobasic</code> variants that upgrade from a <code>kubestack-config</code> older than 0.8.30. That includes the previous platform release (0.8.28). On such a cluster the Configuration lacks the annotation that stops Argo CD from pruning it. The upgrade then removes the Configuration, and with it the <code>XPostgresBackup</code> API and every <code>XPostgresBackup</code>. New installations are not affected.</p>
+<h4 id="before-you-upgrade">Before you upgrade<a class="headerlink" href="#before-you-upgrade" title="Permanent link">#</a></h4>
+<ol>
+<li>Note the objects you have: <code>kubectl get xpostgresbackups -A</code>.</li>
+<li>
+<p>Check the annotation:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>configurations.pkg.crossplane.io<span class="w"> </span>package-postgres-backup<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.metadata.annotations.argocd\.argoproj\.io/sync-options}'</span>
+</code></pre></div>
+</li>
+<li>
+<p>If it prints <code>Prune=false,Delete=false</code>, upgrade to this release.</p>
+</li>
+<li>If it prints nothing, upgrade to <code>kubestack-config</code> 0.8.30 first, and keep <code>kubestack-plus</code> at 0.1.2. Run the check again until it prints the value, then upgrade to this release.</li>
+</ol>
+<h4 id="after-you-upgrade">After you upgrade<a class="headerlink" href="#after-you-upgrade" title="Permanent link">#</a></h4>
+<p>Run the commands in <a href="#verify-the-upgrade">Verify the Upgrade</a>. The Configuration is installed and healthy, and the list of <code>XPostgresBackup</code> objects is the one you noted.</p>
 <h2 id="configuration-and-api-changes">Configuration and API Changes<a class="headerlink" href="#configuration-and-api-changes" title="Permanent link">#</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">#</a></h3>
 <table>
@@ -7581,8 +7726,24 @@ kubectl<span class="w"> </span>get<span class="w"> </span>configurations.pkg.cro
 </thead>
 <tbody>
 <tr>
-<td>{{ADDED_INTERFACE}}</td>
-<td>{{ADDED_DETAILS}}</td>
+<td><code>KubeStackConfig</code> <code>spec.parameters.kcpAdminAuth</code></td>
+<td>Administrator sign-in to the control plane through an OIDC provider. Required: <code>issuerURL</code>, <code>clientID</code>, <code>adminGroups</code>. Optional: <code>usernameClaim</code> (unset means <code>email</code>), <code>groupsClaim</code> (unset means <code>groups</code>), <code>clusterRealmClient</code> (unset means <code>false</code>). Omitted means off. Changing it restarts the control plane's front proxy. Not supported on the <code>dev</code> variant. See <a href="../installation/kcp-admin-sign-in.html">Administrator sign-in</a></td>
+</tr>
+<tr>
+<td><code>KubeStackConfig</code> <code>spec.parameters.certificate.patchDefaultIngress</code></td>
+<td><code>false</code> keeps the certificate the default <code>IngressController</code> already serves. Unset means the platform sets it, as before. <code>false</code> requires <code>certificate.type: byo</code></td>
+</tr>
+<tr>
+<td><code>KubeStackConfig</code> <code>spec.parameters.certificate.patchApiServer</code></td>
+<td><code>false</code> keeps the API server certificates the cluster already has. Unset means the platform adds its certificate, as before. <code>false</code> requires <code>certificate.type: byo</code>. Set <code>false</code> on a cluster that is itself a hosted cluster</td>
+</tr>
+<tr>
+<td><code>KubeStackConfig</code> <code>spec.parameters.quotaController.enabled</code></td>
+<td>Installs the KCP quota controller in the namespace <code>kcp-quota-controller</code>. Default <code>false</code></td>
+</tr>
+<tr>
+<td>Configuration <code>package-aws-service-dns-record</code></td>
+<td>Now installed by <code>crossplane-package-aws-service-dns-record</code> on clusters with <code>aws.enabled</code></td>
 </tr>
 </tbody>
 </table>
@@ -7596,26 +7757,53 @@ kubectl<span class="w"> </span>get<span class="w"> </span>configurations.pkg.cro
 </thead>
 <tbody>
 <tr>
-<td>{{CHANGED_INTERFACE}}</td>
-<td>{{CHANGED_DETAILS}}</td>
+<td><code>postgres-backup</code> installer</td>
+<td><strong>Breaking.</strong> See <a href="#breaking-changes">Breaking Changes</a></td>
+</tr>
+<tr>
+<td><code>KubeStackConfig</code> <code>spec.parameters.branding.authHostMesh</code></td>
+<td>Also gives each organization mesh, and the shared signal and relay, a second hostname under a mesh domain derived from <code>authHost</code> (<code>auth.example.com</code> gives <code>mesh.example.com</code>). The cluster-domain names keep working. Not with <code>exposure: none</code>. See <a href="../installation/branded-urls.html">Branded URLs</a></td>
+</tr>
+<tr>
+<td><code>KubeStackConfig</code> <code>spec.parameters.audit.enabled</code></td>
+<td><code>true</code> now turns audit on for every organization. Leave an organization out with <code>spec.parameters.audit.enabled: false</code> on its <code>Organization</code></td>
+</tr>
+<tr>
+<td>Nightly cluster backups</td>
+<td>Seven are kept instead of one</td>
+</tr>
+<tr>
+<td>Log storage bucket (<code>rh-loki-operator-instance</code>)</td>
+<td>Objects expire after 7 days. The first pass after the upgrade deletes the whole backlog older than that. <code>hosting</code> variant</td>
+</tr>
+<tr>
+<td>OpenShift Data Foundation (<code>odf-instance</code>)</td>
+<td>Memory limit of each Ceph <code>osd</code> raised from 6Gi to 12Gi; each Ceph <code>mon</code> gets 2Gi. <code>hosting</code> variant</td>
+</tr>
+<tr>
+<td><code>rh-rbac-permissions-operator-config</code>, <code>rh-rhacm-instance</code></td>
+<td>The Stakater team roles are created on the <code>hosting</code> variant only. On other variants they are deleted on upgrade; they were bound to groups that exist only on <code>hosting</code></td>
+</tr>
+<tr>
+<td><code>mesh-platform</code></td>
+<td>A new platform mesh database gets the PostgreSQL image of the chart. An existing database keeps the image it runs</td>
+</tr>
+<tr>
+<td><code>kcp-services</code> chart value <code>apiexports[].enabled</code></td>
+<td>An entry with <code>enabled: false</code> is skipped, so an override can drop an entry. Unset or <code>true</code> is as before</td>
+</tr>
+<tr>
+<td>VM snapshot price</td>
+<td>A snapshot is billed for every disk it copied, fixed when the snapshot is created</td>
+</tr>
+<tr>
+<td>Organization administrators</td>
+<td>Can read the credentials of a <code>TechnicalUser</code>. Access as administrator follows the <code>OrganizationAdministrator</code> claims</td>
 </tr>
 </tbody>
 </table>
 <h3 id="deprecated">Deprecated<a class="headerlink" href="#deprecated" title="Permanent link">#</a></h3>
-<table>
-<thead>
-<tr>
-<th>Interface</th>
-<th>Details</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>{{DEPRECATED_INTERFACE}}</td>
-<td>{{DEPRECATED_DETAILS}}</td>
-</tr>
-</tbody>
-</table>
+<p>None.</p>
 <h3 id="removed">Removed<a class="headerlink" href="#removed" title="Permanent link">#</a></h3>
 <table>
 <thead>
@@ -7626,14 +7814,30 @@ kubectl<span class="w"> </span>get<span class="w"> </span>configurations.pkg.cro
 </thead>
 <tbody>
 <tr>
-<td>{{REMOVED_INTERFACE}}</td>
-<td>{{REMOVED_DETAILS}}</td>
+<td><code>postgres-backup</code> entry of the <code>crossplane-package-aws-backup-bucket</code> chart</td>
+<td><strong>Breaking.</strong> Moved to <code>crossplane-package-postgres-backup</code>. See <a href="#breaking-changes">Breaking Changes</a></td>
 </tr>
 </tbody>
 </table>
 <h2 id="new-features">New Features<a class="headerlink" href="#new-features" title="Permanent link">#</a></h2>
-<h3 id="feature_title">{{FEATURE_TITLE}}<a class="headerlink" href="#feature_title" title="Permanent link">#</a></h3>
-<p>{{FEATURE_BODY}}</p>
+<h3 id="administrator-sign-in-to-the-control-plane">Administrator sign-in to the control plane<a class="headerlink" href="#administrator-sign-in-to-the-control-plane" title="Permanent link">#</a></h3>
+<p><code>spec.parameters.kcpAdminAuth</code> on the <code>KubeStackConfig</code> lets administrators sign in to the control plane with their own identity from an OIDC provider instead of a shared credential, so the audit log names the person. Members of <code>adminGroups</code> become administrators of the control plane and of every organization and project.</p>
+<p>It is off unless you set it. Changing it restarts the control plane's front proxy. To roll back, remove the <code>kcpAdminAuth</code> block. See <a href="../installation/kcp-admin-sign-in.html">Administrator sign-in</a>.</p>
+<h3 id="keep-a-clusters-own-certificates">Keep a cluster's own certificates<a class="headerlink" href="#keep-a-clusters-own-certificates" title="Permanent link">#</a></h3>
+<p>With <code>certificate.type: byo</code>, two fields under <code>spec.parameters.certificate</code> stop the platform from changing certificates the cluster already serves:</p>
+<ul>
+<li><code>patchDefaultIngress: false</code> keeps the default <code>IngressController</code>'s certificate. That IngressController must then present a certificate valid for the platform routes under <code>*.apps.&lt;base&gt;</code>.</li>
+<li><code>patchApiServer: false</code> keeps the API server certificates.</li>
+</ul>
+<p>Left unset, both behave as in earlier releases. See <a href="../installation/scobasic.html"><code>scobasic</code> installation</a>.</p>
+<h3 id="kcp-quota-controller">KCP quota controller<a class="headerlink" href="#kcp-quota-controller" title="Permanent link">#</a></h3>
+<p><code>spec.parameters.quotaController.enabled: true</code> on the <code>KubeStackConfig</code> installs one central quota controller for every organization and project, in the namespace <code>kcp-quota-controller</code>. Quotas are enforced only once you add <code>KCPQuotaMapping</code> and <code>KCPQuota</code> objects in that namespace.</p>
+<h3 id="console">Console<a class="headerlink" href="#console" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Branding:</strong> the login page, a wide header logo, the tab title and the tab icon can be branded. Terms and privacy texts open in a dialog.</li>
+<li><strong>Dashboard:</strong> an Activity feed shows the current state of virtual machines and clusters, with links to them.</li>
+<li><strong>Log out</strong> also ends the session at the identity provider.</li>
+</ul>
 <h2 id="fixes">Fixes<a class="headerlink" href="#fixes" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -7644,8 +7848,44 @@ kubectl<span class="w"> </span>get<span class="w"> </span>configurations.pkg.cro
 </thead>
 <tbody>
 <tr>
-<td>{{FIX_COMPONENT}}</td>
-<td>{{FIX}}</td>
+<td>Crossplane on a cluster with a cluster-wide proxy</td>
+<td>Calls from Crossplane to its functions no longer go through the proxy. Before, with a <code>noProxy</code> that lacked <code>.crossplane-system</code>, every composite resource stopped at its first step</td>
+</tr>
+<tr>
+<td><code>User</code> and <code>Group</code> APIs</td>
+<td>On a new installation, <code>User</code> and <code>Group</code> claims no longer stay not ready with <code>not found</code></td>
+</tr>
+<tr>
+<td>Platform mesh</td>
+<td>Peers receive the relay address, so a client behind NAT can connect</td>
+</tr>
+<tr>
+<td>Mesh routers (<code>netbird-router</code>, <code>platform-mesh-router</code>)</td>
+<td>The TCP segment size is limited, which fixes connections that stalled on large packets</td>
+</tr>
+<tr>
+<td>Organization mesh</td>
+<td><code>MachineAccess</code> and <code>MeshPolicy</code> create their groups and policies in the organization mesh. A setup key is delivered where the author of the claim can read it</td>
+</tr>
+<tr>
+<td>Organization Vault</td>
+<td>Can reach the platform Vault on a public route, and accepts the Red Hat External Secrets Operator</td>
+</tr>
+<tr>
+<td>Virtual machines</td>
+<td>Backup, snapshot and snapshot restore work for a stopped VM. A backup schedule pauses when its VM is deleted. A restore that does not bring back the VM reports an error</td>
+</tr>
+<tr>
+<td>OpenShift clusters</td>
+<td><code>certificate.enabled: false</code> serves OpenShift's own certificates. A changed custom pull secret reaches the worker nodes</td>
+</tr>
+<tr>
+<td><code>Group</code> API</td>
+<td>A group named <code>workspace-admins</code> from an earlier release can be deleted</td>
+</tr>
+<tr>
+<td><code>azuread-groups</code>, <code>azuread-pim-flow</code></td>
+<td>Groups keep their IDs when the provider restarts. <code>hosting</code> variant</td>
 </tr>
 </tbody>
 </table>
@@ -7659,8 +7899,16 @@ kubectl<span class="w"> </span>get<span class="w"> </span>configurations.pkg.cro
 </thead>
 <tbody>
 <tr>
-<td>{{ISSUE}}</td>
-<td>{{ISSUE_WORKAROUND}}</td>
+<td>Turning <code>quotaController.enabled</code> off while <code>KCPQuotaMapping</code> objects exist leaves their webhooks in the control plane, which then deny creates and updates of the mapped APIs</td>
+<td>Delete every <code>KCPQuotaMapping</code> and wait until they are gone before you turn it off</td>
+</tr>
+<tr>
+<td><code>certificate.patchDefaultIngress: false</code> and <code>patchApiServer: false</code> do not change an <code>IngressController</code> or <code>APIServer</code> the platform already configured</td>
+<td>Set them when the cluster is installed, or restore the earlier certificate setting yourself</td>
+</tr>
+<tr>
+<td>Backing out of <code>branding.authHostMesh</code> is not tested</td>
+<td>Turn it on only after the checks in <a href="../installation/branded-urls.html">Branded URLs</a></td>
 </tr>
 </tbody>
 </table>

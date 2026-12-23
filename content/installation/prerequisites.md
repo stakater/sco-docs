@@ -94,8 +94,9 @@ name releases by that number, for example "`ksp-system` 0.0.60 or later".
 
 | `ksp` version | Installs `ksp-system` | Customer install |
 |---|---|---|
-| **v3.0.0** (recommended) | 0.0.60 | Supported for the brownfield (`scobasic`) variant. Installs the newest supported platform release. The distribution registry is the default, so the registry-secret file needs no `profile` line. `ksp up` also stops before it changes anything when the claim's `variant` or a registry address in your files does not fit that registry. See [Prepare Registry Credentials](openshift.md#step-3-prepare-registry-credentials) |
-| v2.14.1 – v2.14.3 | 0.0.60 | Supported for the brownfield (`scobasic`) variant. They install the same platform release as v3.0.0. The registry-secret file needs the `profile: distribution` line |
+| **v3.0.3** (recommended) | 0.0.61 | Supported for the brownfield (`scobasic`) variant. Installs the newest supported platform release. The distribution registry is the default, so the registry-secret file needs no `profile` line. `ksp up` also stops before it changes anything when the claim's `variant` or a registry address in your files does not fit that registry. See [Prepare Registry Credentials](openshift.md#step-3-prepare-registry-credentials) |
+| v3.0.0 – v3.0.2 | 0.0.60 | Supported for the brownfield (`scobasic`) variant, but not recommended for new installs: they install an older platform release. Like v3.0.3, they use the distribution registry by default and check your files against it before they change anything |
+| v2.14.1 – v2.14.3 | 0.0.60 | Supported for the brownfield (`scobasic`) variant, but not recommended for new installs: they install an older platform release, the same as v3.0.0 – v3.0.2. The registry-secret file needs the `profile: distribution` line |
 | v2.14.0 | 0.0.57 | Supported for the brownfield (`scobasic`) variant, but not recommended for new installs: it installs an older platform release. First version with a Linux arm64 build |
 | v2.13.0 | 0.0.57 | Supported for the brownfield (`scobasic`) variant, but not recommended for new installs: it installs an older platform release. First version that passes the OpenShift cluster-wide proxy to the platform, see [Installing Behind an HTTP Proxy](http-proxy.md) |
 | v2.12.1 | 0.0.57 | Supported for the brownfield (`scobasic`) variant. Installs the same platform release as v2.13.0, but does not pass a cluster-wide proxy to the platform |
@@ -154,7 +155,7 @@ Set `KSP_VERSION` to the recommended version from the table, then download the a
 for your platform, verify it, and put `ksp` on your `PATH`:
 
 ```bash
-KSP_VERSION=<recommended version from the table>   # for example v3.0.0
+KSP_VERSION=<recommended version from the table>   # for example v3.0.3
 BASE=https://kubestackspluscli.blob.core.windows.net/releases/$KSP_VERSION
 curl -fLO "$BASE/kubestackplus-cli_${KSP_VERSION#v}_checksums.txt"
 

@@ -225,11 +225,18 @@ spec:
 
     dns:
       type: byo                # <- required on your own domain
+
+    openshiftCluster:
+      internal:
+        baseDomain: <hosted-cluster-domain>   # <- required with dns.type: byo
 ```
 
 Keep the `certificate` and `dns` blocks. Without them the platform tries to
 issue certificates and create DNS records through Stakater's own DNS, which
-cannot work on your domain. See [Certificates and DNS](#certificates-and-dns).
+cannot work on your domain. With `dns.type: byo` the claim must also name the
+domain for hosted OpenShift clusters, `openshiftCluster.internal.baseDomain`,
+even if you do not plan to create any. See
+[Certificates and DNS](#certificates-and-dns).
 
 ### KubeStackPlus claim
 
@@ -339,6 +346,7 @@ organization.
 | `<pod-cidr>` | `oc get network.config cluster -o jsonpath='{.spec.clusterNetwork[*].cidr}'` |
 | `<service-cidr>` | `oc get network.config cluster -o jsonpath='{.spec.serviceNetwork[*]}'` |
 | `<cluster-issuer>` | The name of the cert-manager `ClusterIssuer` you create — see [Certificates and DNS](#certificates-and-dns). With a private CA and certificate files, leave `clusterIssuer` out — see [Private Certificate Authority](private-ca.md) |
+| `<hosted-cluster-domain>` | A domain whose DNS records you can create. Hosted OpenShift clusters get their names under it. The cluster domain without its `apps.` prefix works — see [Certificates and DNS](#certificates-and-dns) |
 | `<your-storage-class>` | `oc get storageclass` — an RWO class |
 | `<range-start>` / `<range-end>` | A free address range you own |
 
@@ -383,6 +391,30 @@ domain. It uses one certificate issuer that you provide.
     [Private Certificate Authority](private-ca.md) for the full list of names
     and records.
 
+1. Set `openshiftCluster.internal.baseDomain` to a domain whose DNS records you
+   can create. Every hosted OpenShift cluster gets its names under that domain:
+   `api.<cluster>.<hosted-cluster-domain>` and
+   `*.apps.<cluster>.<hosted-cluster-domain>`. You create those two records for
+   each cluster, see [DNS records](private-ca.md#dns-records). The cluster
+   domain without its `apps.` prefix is a good choice: for `apps.example.com`
+   that is `example.com`.
+
+    ```yaml
+    openshiftCluster:
+      internal:
+        baseDomain: <hosted-cluster-domain>
+    ```
+
+    The field is required with `dns.type: byo`, also on a cluster where nobody
+    creates hosted clusters. From `ksp-system` 0.0.53 on, the platform does not
+    accept a claim that has `dns.type: byo` and no base domain, see
+    [Troubleshooting](#the-claim-reports-dnstype-is-byo). Earlier releases
+    accept the claim, but give hosted clusters names under a domain that is
+    not yours, so you cannot create their records.
+
+    Choose the domain before the first hosted cluster exists. It is part of the
+    name of every hosted cluster on this cluster.
+
 1. Once `ksp up` has run, create the `ClusterIssuer`. The platform installs
    cert-manager during the installation, so on a new cluster you cannot create
    the issuer earlier. Wait until cert-manager is running, then apply your
@@ -412,7 +444,8 @@ certificate needs and the DNS records you create.
 !!! tip "Already installed without these blocks?"
     If `oc get clusterissuer letsencrypt` reports a missing `aws-dns-creds` secret,
     the claim is still on the default mode. Create your `ClusterIssuer`, add the
-    `certificate` and `dns` blocks to `kubestack-config-claim.yaml`, and re-apply
+    `certificate` and `dns` blocks and `openshiftCluster.internal.baseDomain` to
+    `kubestack-config-claim.yaml`, and re-apply
     it with `oc apply -f kubestack-config-claim.yaml`. You do not need to run
     `ksp up` again, and you do not need AWS credentials.
 
@@ -670,7 +703,7 @@ Check this table before promising a capability to a tenant.
 | API | On `scobasic` | What it needs |
 |---|---|---|
 | `Organization`, `Project`, `User`, `Group` | Works | Nothing extra |
-| `Mesh` | Works once the platform mesh is on | `meshPlatform.enabled: true` on the `KubeStackConfig` claim. It is off by default on `scobasic` |
+| `Mesh` | Works once the platform mesh is on | `meshPlatform.enabled: true` on the `KubeStackConfig` claim. It is off by default on `scobasic`. With `dns.type: byo`, also create its [DNS records](private-ca.md#records-for-the-platform-mesh) |
 | `OpenShiftCluster` | Works | OpenShift Virtualization and the hosted control plane operator (multicluster engine) on the cluster. `scobasic` installs neither |
 | `VirtualMachine` | Works | OpenShift Virtualization on the cluster. `scobasic` does not install it |
 | `Postgres` | Works | See below |
@@ -724,6 +757,36 @@ the cluster, or do not offer this API to tenants on a `scobasic` install.
 
 The [OpenShift installation troubleshooting](openshift.md#troubleshooting)
 section applies here too. These failure modes are specific to `scobasic`:
+
+### The claim reports `dns.type is byo`
+
+```bash
+oc describe kubestackconfig <cluster-name> -n ksp-system
+```
+
+The conditions or events of the claim show an error that contains:
+
+```text
+dns.type is byo: set openshiftCluster.internal.baseDomain to a domain whose DNS this hub's owner publishes
+```
+
+The claim has `dns.type: byo` but does not name the domain for hosted OpenShift
+clusters. From `ksp-system` 0.0.53 on, the platform stops there: it applies
+nothing from the claim until the field is set. You see this on a new
+installation, and after an upgrade of a cluster whose claim never had the
+field.
+
+Add the field to `kubestack-config-claim.yaml`, as described under
+[Certificates and DNS](#certificates-and-dns), and apply the claim again:
+
+```bash
+oc apply -f kubestack-config-claim.yaml
+```
+
+!!! warning "Hosted clusters already exist?"
+    The field decides the DNS names of every hosted OpenShift cluster on this
+    cluster. If hosted clusters were created before the field was set, contact
+    us before you set it.
 
 ### LoadBalancer Services stay pending
 
@@ -1003,6 +1066,19 @@ you and the mesh is the narrow part.
 it reports the cluster as complete and changes nothing. Upgrade the `ksp-system`
 release with Helm instead. You need Helm v3.14 or later, logged in to the
 registry with the same token you installed with.
+
+1. If the claim has `dns.type: byo`, check that it names the domain for hosted
+   OpenShift clusters. From `ksp-system` 0.0.53 on the platform requires it:
+
+    ```bash
+    oc get kubestackconfig -A -o custom-columns='NAME:.metadata.name,DNS:.spec.parameters.dns.type,HOSTED-CLUSTER-DOMAIN:.spec.parameters.openshiftCluster.internal.baseDomain'
+    ```
+
+    If `DNS` is `byo` and `HOSTED-CLUSTER-DOMAIN` is `<none>`, add
+    `openshiftCluster.internal.baseDomain` to the claim before you upgrade, see
+    [Certificates and DNS](#certificates-and-dns). Otherwise, the platform stops
+    applying the claim after the upgrade, see
+    [Troubleshooting](#the-claim-reports-dnstype-is-byo).
 
 1. Check that you can read the version we gave you:
 

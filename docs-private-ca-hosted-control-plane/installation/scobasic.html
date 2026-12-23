@@ -4176,6 +4176,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#the-claim-reports-dnstype-is-byo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The claim reports dns.type is byo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#loadbalancer-services-stay-pending" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7462,6 +7473,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#the-claim-reports-dnstype-is-byo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The claim reports dns.type is byo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#loadbalancer-services-stay-pending" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7844,10 +7866,17 @@ for <code>scobasic</code>.</p>
 
 <span class="w">    </span><span class="nt">dns</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">byo</span><span class="w">                </span><span class="c1"># &lt;- required on your own domain</span>
+
+<span class="w">    </span><span class="nt">openshiftCluster</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">internal</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">baseDomain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;hosted-cluster-domain&gt;</span><span class="w">   </span><span class="c1"># &lt;- required with dns.type: byo</span>
 </code></pre></div>
 <p>Keep the <code>certificate</code> and <code>dns</code> blocks. Without them the platform tries to
 issue certificates and create DNS records through Stakater's own DNS, which
-cannot work on your domain. See <a href="#certificates-and-dns">Certificates and DNS</a>.</p>
+cannot work on your domain. With <code>dns.type: byo</code> the claim must also name the
+domain for hosted OpenShift clusters, <code>openshiftCluster.internal.baseDomain</code>,
+even if you do not plan to create any. See
+<a href="#certificates-and-dns">Certificates and DNS</a>.</p>
 <h3 id="kubestackplus-claim">KubeStackPlus claim<a class="headerlink" href="#kubestackplus-claim" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cloud.stakater.com/v1alpha1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KubeStackPlus</span>
@@ -7962,6 +7991,10 @@ organization.</p>
 <td>The name of the cert-manager <code>ClusterIssuer</code> you create — see <a href="#certificates-and-dns">Certificates and DNS</a>. With a private CA and certificate files, leave <code>clusterIssuer</code> out — see <a href="private-ca.html">Private Certificate Authority</a></td>
 </tr>
 <tr>
+<td><code>&lt;hosted-cluster-domain&gt;</code></td>
+<td>A domain whose DNS records you can create. Hosted OpenShift clusters get their names under it. The cluster domain without its <code>apps.</code> prefix works — see <a href="#certificates-and-dns">Certificates and DNS</a></td>
+</tr>
+<tr>
 <td><code>&lt;your-storage-class&gt;</code></td>
 <td><code>oc get storageclass</code> — an RWO class</td>
 </tr>
@@ -8012,6 +8045,27 @@ load. <code>*.public</code> does not mean the router faces the internet; see
 and records.</p>
 </li>
 <li>
+<p>Set <code>openshiftCluster.internal.baseDomain</code> to a domain whose DNS records you
+   can create. Every hosted OpenShift cluster gets its names under that domain:
+   <code>api.&lt;cluster&gt;.&lt;hosted-cluster-domain&gt;</code> and
+   <code>*.apps.&lt;cluster&gt;.&lt;hosted-cluster-domain&gt;</code>. You create those two records for
+   each cluster, see <a href="private-ca.html#dns-records">DNS records</a>. The cluster
+   domain without its <code>apps.</code> prefix is a good choice: for <code>apps.example.com</code>
+   that is <code>example.com</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">openshiftCluster</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">internal</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">baseDomain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;hosted-cluster-domain&gt;</span>
+</code></pre></div>
+<p>The field is required with <code>dns.type: byo</code>, also on a cluster where nobody
+creates hosted clusters. From <code>ksp-system</code> 0.0.53 on, the platform does not
+accept a claim that has <code>dns.type: byo</code> and no base domain, see
+<a href="#the-claim-reports-dnstype-is-byo">Troubleshooting</a>. Earlier releases
+accept the claim, but give hosted clusters names under a domain that is
+not yours, so you cannot create their records.</p>
+<p>Choose the domain before the first hosted cluster exists. It is part of the
+name of every hosted cluster on this cluster.</p>
+</li>
+<li>
 <p>Once <code>ksp up</code> has run, create the <code>ClusterIssuer</code>. The platform installs
    cert-manager during the installation, so on a new cluster you cannot create
    the issuer earlier. Wait until cert-manager is running, then apply your
@@ -8038,7 +8092,8 @@ certificate needs and the DNS records you create.</p>
 <p class="admonition-title">Already installed without these blocks?</p>
 <p>If <code>oc get clusterissuer letsencrypt</code> reports a missing <code>aws-dns-creds</code> secret,
 the claim is still on the default mode. Create your <code>ClusterIssuer</code>, add the
-<code>certificate</code> and <code>dns</code> blocks to <code>kubestack-config-claim.yaml</code>, and re-apply
+<code>certificate</code> and <code>dns</code> blocks and <code>openshiftCluster.internal.baseDomain</code> to
+<code>kubestack-config-claim.yaml</code>, and re-apply
 it with <code>oc apply -f kubestack-config-claim.yaml</code>. You do not need to run
 <code>ksp up</code> again, and you do not need AWS credentials.</p>
 </div>
@@ -8345,7 +8400,7 @@ Check this table before promising a capability to a tenant.</p>
 <tr>
 <td><code>Mesh</code></td>
 <td>Works once the platform mesh is on</td>
-<td><code>meshPlatform.enabled: true</code> on the <code>KubeStackConfig</code> claim. It is off by default on <code>scobasic</code></td>
+<td><code>meshPlatform.enabled: true</code> on the <code>KubeStackConfig</code> claim. It is off by default on <code>scobasic</code>. With <code>dns.type: byo</code>, also create its <a href="private-ca.html#records-for-the-platform-mesh">DNS records</a></td>
 </tr>
 <tr>
 <td><code>OpenShiftCluster</code></td>
@@ -8410,6 +8465,27 @@ the cluster, or do not offer this API to tenants on a <code>scobasic</code> inst
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">#</a></h2>
 <p>The <a href="openshift.html#troubleshooting">OpenShift installation troubleshooting</a>
 section applies here too. These failure modes are specific to <code>scobasic</code>:</p>
+<h3 id="the-claim-reports-dnstype-is-byo">The claim reports <code>dns.type is byo</code><a class="headerlink" href="#the-claim-reports-dnstype-is-byo" title="Permanent link">#</a></h3>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>describe<span class="w"> </span>kubestackconfig<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>ksp-system
+</code></pre></div>
+<p>The conditions or events of the claim show an error that contains:</p>
+<div class="highlight"><pre><span></span><code>dns.type is byo: set openshiftCluster.internal.baseDomain to a domain whose DNS this hub's owner publishes
+</code></pre></div>
+<p>The claim has <code>dns.type: byo</code> but does not name the domain for hosted OpenShift
+clusters. From <code>ksp-system</code> 0.0.53 on, the platform stops there: it applies
+nothing from the claim until the field is set. You see this on a new
+installation, and after an upgrade of a cluster whose claim never had the
+field.</p>
+<p>Add the field to <code>kubestack-config-claim.yaml</code>, as described under
+<a href="#certificates-and-dns">Certificates and DNS</a>, and apply the claim again:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>kubestack-config-claim.yaml
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Hosted clusters already exist?</p>
+<p>The field decides the DNS names of every hosted OpenShift cluster on this
+cluster. If hosted clusters were created before the field was set, contact
+us before you set it.</p>
+</div>
 <h3 id="loadbalancer-services-stay-pending">LoadBalancer Services stay pending<a class="headerlink" href="#loadbalancer-services-stay-pending" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>-A<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>pending
 </code></pre></div>
@@ -8614,6 +8690,17 @@ it reports the cluster as complete and changes nothing. Upgrade the <code>ksp-sy
 release with Helm instead. You need Helm v3.14 or later, logged in to the
 registry with the same token you installed with.</p>
 <ol>
+<li>
+<p>If the claim has <code>dns.type: byo</code>, check that it names the domain for hosted
+   OpenShift clusters. From <code>ksp-system</code> 0.0.53 on the platform requires it:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>kubestackconfig<span class="w"> </span>-A<span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span><span class="s1">'NAME:.metadata.name,DNS:.spec.parameters.dns.type,HOSTED-CLUSTER-DOMAIN:.spec.parameters.openshiftCluster.internal.baseDomain'</span>
+</code></pre></div>
+<p>If <code>DNS</code> is <code>byo</code> and <code>HOSTED-CLUSTER-DOMAIN</code> is <code>&lt;none&gt;</code>, add
+<code>openshiftCluster.internal.baseDomain</code> to the claim before you upgrade, see
+<a href="#certificates-and-dns">Certificates and DNS</a>. Otherwise, the platform stops
+applying the claim after the upgrade, see
+<a href="#the-claim-reports-dnstype-is-byo">Troubleshooting</a>.</p>
+</li>
 <li>
 <p>Check that you can read the version we gave you:</p>
 <div class="highlight"><pre><span></span><code>helm<span class="w"> </span>show<span class="w"> </span>chart<span class="w"> </span>oci://ghcr.io/stakater/registry/charts/crossplane-package-ksp-system<span class="w"> </span>--version<span class="w"> </span>&lt;version&gt;

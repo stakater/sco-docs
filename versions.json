@@ -127,7 +127,9 @@
   {
     "version": "docs-scobasic-upgrade-which-release",
     "title": "docs-scobasic-upgrade-which-release",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-sa-9358-admin-sign-in",
@@ -217,9 +219,7 @@
   {
     "version": "docs-dns-and-certificates-reference",
     "title": "docs-dns-and-certificates-reference",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-clusterissuer-after-install",

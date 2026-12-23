@@ -8,7 +8,7 @@ Release notes are keyed by the **platform release version**. This documentation 
 
 | Release | Status | Date | Notes | Data |
 |---------|--------|------|-------|------|
-| 1.4.0 | Released | 2026-12-21 | [Release 1.4.0](1.4.0.md) | [`1.4.0.json`](1.4.0.json) |
+| 1.4.0 | Released | 2026-12-17 | [Release 1.4.0](1.4.0.md) | [`1.4.0.json`](1.4.0.json) |
 | 1.3.0 | Released | 2026-11-30 | [Release 1.3.0](1.3.0.md) | [`1.3.0.json`](1.3.0.json) |
 
 A release marked *Draft* describes changes that are merged but not yet released. Do not plan an upgrade from it: its content and its component versions can still change. When the version is assigned, the page and its JSON file are renamed to that version.

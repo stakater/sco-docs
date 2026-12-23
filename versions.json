@@ -42,7 +42,9 @@
   {
     "version": "renovate-main-node-26.x",
     "title": "renovate-main-node-26.x",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "renovate-main-node-24.x-lockfile",
@@ -147,9 +149,7 @@
   {
     "version": "docs-private-ca-hosted-control-plane",
     "title": "docs-private-ca-hosted-control-plane",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-prereq-no-preinstalled-eso",

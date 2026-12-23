@@ -8114,6 +8114,10 @@ fields to the <code>certificate</code> block when you set <code>certificate.type
 <ul>
 <li>Each field works on its own. Leave a field out, or set it to <code>true</code>, and the
   platform configures that part as before.</li>
+<li>On a cluster with a hosted control plane, set <code>patchApiServer: false</code>. The
+  API server certificate of such a cluster is set on its <code>HostedCluster</code> on the
+  hosting cluster, and the cluster rejects the change from inside. See
+  <a href="private-ca.html#on-a-cluster-with-a-hosted-control-plane">Private Certificate Authority</a>.</li>
 <li>Both fields need <code>certificate.type: byo</code>.</li>
 <li>The router that serves the platform's addresses under <code>*.apps.&lt;base&gt;</code> must
   then present a certificate that is valid for them.</li>

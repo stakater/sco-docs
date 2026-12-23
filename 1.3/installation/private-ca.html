@@ -3821,6 +3821,23 @@ This documentation is either for an old version, or for the unreleased 'main' ve
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Trust your CA">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-a-cluster-with-a-hosted-control-plane" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On a cluster with a hosted control plane
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -6746,6 +6763,23 @@ This documentation is either for an old version, or for the unreleased 'main' ve
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Trust your CA">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-a-cluster-with-a-hosted-control-plane" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On a cluster with a hosted control plane
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -7005,6 +7039,43 @@ private CA they reach it in one of two ways:</p>
 <li>The file holds one or more root certificates in PEM format. It must not hold a private key.</li>
 <li><code>ksp up</code> adds them to the cluster's trusted CA bundle. The nodes pick up the bundle without rebooting.</li>
 </ul>
+<h3 id="on-a-cluster-with-a-hosted-control-plane">On a cluster with a hosted control plane<a class="headerlink" href="#on-a-cluster-with-a-hosted-control-plane" title="Permanent link">#</a></h3>
+<p>If the cluster you install on is itself a hosted cluster, its control plane runs
+on another cluster, the hosting cluster. Check with:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>infrastructure<span class="w"> </span>cluster<span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span>CONTROL-PLANE:.status.controlPlaneTopology
+</code></pre></div>
+<p><code>External</code> means a hosted control plane. The trust of such a cluster cannot be
+changed from inside it: its proxy configuration is read-only, and its trusted CA
+bundle is copied from the <code>HostedCluster</code> on the hosting cluster. From <code>ksp</code>
+v2.11.1 on, <code>ksp up</code> detects this before it installs anything. It writes
+nothing, and stops with a message that names the steps below.</p>
+<p>Set the trust on the hosting cluster <strong>before</strong> you run <code>ksp up</code>. If you do not
+administer the hosting cluster, ask whoever does.</p>
+<ol>
+<li>
+<p>In the namespace of the <code>HostedCluster</code>, create a ConfigMap whose key
+   <code>ca-bundle.crt</code> holds your root CA:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>create<span class="w"> </span>configmap<span class="w"> </span>&lt;trust-bundle&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;hostedcluster-namespace&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-file<span class="o">=</span>ca-bundle.crt<span class="o">=</span>root-ca.pem
+</code></pre></div>
+<p>If the <code>HostedCluster</code> already names a ConfigMap in
+<code>.spec.additionalTrustBundle</code>, add your root CA to that ConfigMap instead,
+under the same key.</p>
+</li>
+<li>
+<p>Set <code>.spec.additionalTrustBundle.name</code> of the <code>HostedCluster</code> to the
+   ConfigMap. The nodes then trust your CA. This replaces the worker nodes.</p>
+</li>
+<li>Set <code>.spec.configuration.proxy.trustedCA.name</code> of the <code>HostedCluster</code> to the
+   same ConfigMap. The hosted cluster's proxy configuration then points at it,
+   and the ConfigMap is copied into <code>openshift-config</code> of the hosted cluster.</li>
+<li>When the worker nodes are back, run <code>ksp up</code> with the same <code>--trusted-ca</code>.
+   It finds your CA in the bundle and goes on.</li>
+</ol>
+<p>The API server certificate of such a cluster is also set on the
+<code>HostedCluster</code>, and the cluster rejects a change from inside. Add
+<code>patchApiServer: false</code> to the <code>certificate</code> block of the claim, see
+<a href="scobasic.html#keeping-the-default-router-and-api-server-certificates">Keeping the default router and API server certificates</a>.</p>
 <h2 id="option-1-a-clusterissuer">Option 1: a <code>ClusterIssuer</code><a class="headerlink" href="#option-1-a-clusterissuer" title="Permanent link">#</a></h2>
 <ol>
 <li>Choose a cert-manager <code>ClusterIssuer</code> backed by your CA. Either:<ul>

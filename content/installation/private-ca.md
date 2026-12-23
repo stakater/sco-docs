@@ -49,6 +49,9 @@ ksp up ... --trusted-ca root-ca.pem
       clusterIssuer: <cluster-issuer>
     dns:
       type: byo
+    openshiftCluster:
+      internal:
+        baseDomain: <base>   # required with dns.type: byo, see DNS records
     ```
 
 1. Create the `ClusterIssuer` once `ksp up` has run. The platform installs cert-manager itself, so on a new cluster you cannot create the issuer earlier, and you must not install cert-manager yourself. `ksp up` warns that the issuer was not found; on a new cluster that is expected. See [Certificates and DNS](scobasic.md#certificates-and-dns) for the commands.
@@ -109,6 +112,9 @@ certificate:
   privateCA: true      # no clusterIssuer: the certificate comes from the Secrets
 dns:
   type: byo
+openshiftCluster:
+  internal:
+    baseDomain: <base>   # required with dns.type: byo, see DNS records
 ```
 
 ### What `ksp up` checks
@@ -170,7 +176,20 @@ Find the second router's address with:
 oc get svc -n openshift-ingress | grep LoadBalancer
 ```
 
-Each hosted cluster needs two more records, `api.<cluster>.<base>` and
+!!! tip "Put records where the name is served"
+    - If `<base>` is a delegated zone, create the records **in that zone**. Records in its parent zone are ignored.
+    - Many DNS consoles add the zone name for you. There, enter only the prefix, such as `api.mycluster`, not the full name.
+
+### Records for hosted clusters
+
+With `dns.type: byo` the claim must name the domain for hosted OpenShift
+clusters, in `openshiftCluster.internal.baseDomain`. It is a domain whose
+records you can create; `<base>` works. The platform does not accept the claim
+without it, see
+[`scobasic` Installation](scobasic.md#the-claim-reports-dnstype-is-byo).
+
+Each hosted cluster needs two more records under that domain. With
+`baseDomain: <base>` they are `api.<cluster>.<base>` and
 `*.apps.<cluster>.<base>`. The platform lists them, with their addresses, in
 `status.dns` of the cluster's infrastructure resource on the management cluster.
 A platform administrator reads them there; the project user's view of the cluster
@@ -181,9 +200,74 @@ oc get openshiftclusters.infrastructure.stakater.com -A \
   -o custom-columns=CLUSTER:.metadata.name,RECORDS:.status.dns.records
 ```
 
-!!! tip "Put records where the name is served"
-    - If `<base>` is a delegated zone, create the records **in that zone**. Records in its parent zone are ignored.
-    - Many DNS consoles add the zone name for you. There, enter only the prefix, such as `api.mycluster`, not the full name.
+#### Switch hosted clusters to your DNS
+
+`dns.type` and `aws.enabled` of the claim apply to the platform itself. They do
+not reach the settings for hosted OpenShift clusters, which create their DNS
+records in Amazon Route 53 and back up their control plane to Amazon S3 by
+default. On a cluster with `dns.type: byo`, switch both off with an override
+before the first hosted cluster is created:
+
+```yaml
+apiVersion: apiextensions.crossplane.io/v1beta1
+kind: EnvironmentConfig
+metadata:
+  name: <cluster-name>-crossplane-package-openshift-cluster-public-addon-env-override
+  labels:
+    kubestack.stakater.com/config-scope: addon
+    kubestack.stakater.com/addon-name: crossplane-package-openshift-cluster-public
+data:
+  SCOBASIC-OCP-VALUES: |
+    openshiftPublicClusterConfig:
+      dns:
+        type: byo
+      etcdBackup:
+        enabled: false
+```
+
+- `<cluster-name>` is `spec.parameters.name` of the `KubeStackConfig` claim.
+- `dns.type: byo` makes each hosted cluster list its records in `status.dns`
+  instead of creating them in Route 53.
+- `etcdBackup.enabled: false` turns off the backup of each hosted cluster's
+  control plane to S3. Hosted clusters then have no such backup. Leave this
+  line out only if the cluster has `aws.enabled: true` and AWS credentials.
+- Do not add a version key to this override. It would hold the package back.
+
+Apply it, then check that the setting arrived:
+
+```bash
+oc apply -f hosted-cluster-dns-override.yaml
+oc get environmentconfig openshift-public-cluster-config -o jsonpath='{.data.dns}{"\n"}'
+```
+
+The output must show `"type":"byo"`.
+
+### Records for the platform mesh
+
+The platform mesh is off by default on `scobasic`. If you turn it on with
+`meshPlatform.enabled: true`, four of its names need a record of their own.
+Each points to the `LoadBalancer` address of its own Service, not to the second
+router:
+
+| Record | Points to the `LoadBalancer` address of |
+|---|---|
+| `mesh-signal-grpc-platform.public.<base>` | Service `mesh-platform-signal-lb` in `stakater-mesh-platform` |
+| `mesh-relay.public.<base>` | Service `mesh-platform-relay-lb` in `stakater-mesh-platform` |
+| `mesh-mgmt-grpc-platform.public.<base>` | Service `mesh-platform-lb` in `stakater-mesh-platform` |
+| `stunner.public.<base>` | Service `stunner` in `stakater-stunner` |
+
+Find the addresses with:
+
+```bash
+oc get svc -n stakater-mesh-platform mesh-platform-signal-lb mesh-platform-relay-lb mesh-platform-lb
+oc get svc -n stakater-stunner stunner
+```
+
+These names are more specific than `*.public.<base>`, so they take precedence
+over the wildcard. Without them the wildcard sends mesh traffic to the second
+router, which cannot serve it: machines cannot join a private network, although
+the mesh components on the cluster look healthy. If a Service is created again
+and gets a different address, change its record.
 
 ## Clients
 

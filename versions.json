@@ -147,7 +147,9 @@
   {
     "version": "docs-private-ca-hosted-control-plane",
     "title": "docs-private-ca-hosted-control-plane",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-prereq-no-preinstalled-eso",
@@ -222,9 +224,7 @@
   {
     "version": "docs-branded-urls-admin-cidrs-exposure-legacy-issuer",
     "title": "docs-branded-urls-admin-cidrs-exposure-legacy-issuer",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-argocd-technical-user",

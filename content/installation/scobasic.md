@@ -472,6 +472,10 @@ certificate:
 
 - Each field works on its own. Leave a field out, or set it to `true`, and the
   platform configures that part as before.
+- On a cluster with a hosted control plane, set `patchApiServer: false`. The
+  API server certificate of such a cluster is set on its `HostedCluster` on the
+  hosting cluster, and the cluster rejects the change from inside. See
+  [Private Certificate Authority](private-ca.md#on-a-cluster-with-a-hosted-control-plane).
 - Both fields need `certificate.type: byo`.
 - The router that serves the platform's addresses under `*.apps.<base>` must
   then present a certificate that is valid for them.

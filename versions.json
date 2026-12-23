@@ -220,11 +220,6 @@
     "aliases": []
   },
   {
-    "version": "docs-byo-dns-hosted-cluster-base-domain",
-    "title": "docs-byo-dns-hosted-cluster-base-domain",
-    "aliases": []
-  },
-  {
     "version": "docs-branded-urls-admin-cidrs-exposure-legacy-issuer",
     "title": "docs-branded-urls-admin-cidrs-exposure-legacy-issuer",
     "aliases": [

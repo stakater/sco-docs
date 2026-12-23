@@ -1085,7 +1085,8 @@ The `CHART` column shows it, for example
 
 | `ksp-system` | `kubestack-config` | `kubestack-plus` | Status |
 |---|---|---|---|
-| 0.0.60 | 0.9.16 | 0.1.5 | Supported. **Upgrade to this release** |
+| 0.0.61 | 0.9.26 | 0.1.6 | Supported. **Upgrade to this release** |
+| 0.0.60 | 0.9.16 | 0.1.5 | Supported |
 | 0.0.59 | 0.9.9 | 0.1.5 | **Not supported.** Do not install it, and do not upgrade to it |
 | 0.0.58 | 0.9.7 | 0.1.5 | **Not supported.** Do not install it, and do not upgrade to it |
 | 0.0.57 | 0.8.28 | 0.1.1 | Supported |
@@ -1140,6 +1141,7 @@ registry:
 | 0.0.56 | 0.0.57 | [From 0.0.56 to 0.0.57](#from-0056-to-0057) |
 | 0.0.57 | 0.0.60 | [From 0.0.57 to 0.0.60](#from-0057-to-0060) |
 | 0.0.59 | 0.0.60 | [If the cluster already runs 0.0.58 or 0.0.59](#if-the-cluster-already-runs-0058-or-0059) |
+| 0.0.60 | 0.0.61 | [From 0.0.60 to 0.0.61](#from-0060-to-0061) |
 
 To cross several releases, take these jumps one after the other, and check the
 result after each one. For a jump that is not in the table, for example from
@@ -1352,10 +1354,25 @@ After the upgrade:
     organization and its Vault are ready all the same. This is not new in
     0.0.60, and there is nothing to do.
 
+#### From 0.0.60 to 0.0.61
+
+This jump needs no extra step before the upgrade.
+
+During the upgrade, an organization can show `READY` `False` for about a
+minute while its packages change. Its Vault pods are not restarted by the
+upgrade.
+
+After the upgrade:
+
+- No Application is new, and none is gone.
+- A cluster that runs the community External Secrets operator keeps it, at the
+  same version.
+
 ### If the cluster already runs 0.0.58 or 0.0.59
 
-Move the cluster to 0.0.60. What you do first depends on the `aws.enabled`
-setting of the `KubeStackConfig` claim:
+Move the cluster to 0.0.60 first, then to 0.0.61 as a jump of its own. What
+you do first depends on the `aws.enabled` setting of the `KubeStackConfig`
+claim:
 
 ```bash
 oc get kubestackconfig -A -o custom-columns='NAME:.metadata.name,AWS:.spec.parameters.aws.enabled'
@@ -1429,6 +1446,9 @@ Repair in this order. The order was tested on a cluster that ran 0.0.59.
     The objects from the first step are back too, with `SYNCED` `False`. That
     is expected on a cluster without AWS, see
     [From 0.0.57 to 0.0.60](#from-0057-to-0060).
+
+When the checks pass, continue with
+[From 0.0.60 to 0.0.61](#from-0060-to-0061).
 
 If the cluster had Postgres backups set up before it moved to 0.0.58 or
 0.0.59, check that they exist. The jump into these releases deleted the

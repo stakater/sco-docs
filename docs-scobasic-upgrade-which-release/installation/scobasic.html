@@ -11,7 +11,7 @@
         <link rel="prev" href="openshift.html">
       
       
-        <link rel="next" href="private-ca.html">
+        <link rel="next" href="dns-and-certificates.html">
       
       
         
@@ -4314,10 +4314,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#which-release-to-upgrade-to" class="md-nav__link">
+  <a href="#which-version-to-upgrade-to" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Which release to upgrade to
+        Which version to upgrade to
       
     </span>
   </a>
@@ -4438,6 +4438,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="dns-and-certificates.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS and Certificates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -7722,10 +7750,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#which-release-to-upgrade-to" class="md-nav__link">
+  <a href="#which-version-to-upgrade-to" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Which release to upgrade to
+        Which version to upgrade to
       
     </span>
   </a>
@@ -8235,6 +8263,8 @@ reports an error.</p>
 <h2 id="certificates-and-dns">Certificates and DNS<a class="headerlink" href="#certificates-and-dns" title="Permanent link">#</a></h2>
 <p>The platform does not bring a certificate authority or DNS provider for your
 domain. It uses one certificate issuer that you provide.</p>
+<p>For an overview of every setting and every case, see
+<a href="dns-and-certificates.html">DNS and Certificates</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Do not install cert-manager yourself</p>
 <p>The platform installs and manages cert-manager. A second cert-manager on the
@@ -8911,12 +8941,14 @@ you and the mesh is the narrow part.</p>
 it reports the cluster as complete and changes nothing. Upgrade the <code>ksp-system</code>
 release with Helm instead. You need Helm v3.14 or later, logged in to the
 registry with the same token you installed with.</p>
-<p>Choose the release first, read what your jump needs, then follow the
+<p>Choose the version first, read what your jump needs, then follow the
 <a href="#upgrade-steps">upgrade steps</a>.</p>
-<h3 id="which-release-to-upgrade-to">Which release to upgrade to<a class="headerlink" href="#which-release-to-upgrade-to" title="Permanent link">#</a></h3>
+<h3 id="which-version-to-upgrade-to">Which version to upgrade to<a class="headerlink" href="#which-version-to-upgrade-to" title="Permanent link">#</a></h3>
 <p>What you upgrade is the Helm chart <code>crossplane-package-ksp-system</code>. This page
-calls a version of it a <code>ksp-system</code> release. Each release installs one fixed
-pair of platform packages. See which release the cluster runs:</p>
+calls a version of it a <code>ksp-system</code> version. Each version installs one fixed
+pair of platform packages. Some versions carry a platform release, which has
+its own <a href="../release-notes/index.html">release notes</a>. See which version the
+cluster runs:</p>
 <div class="highlight"><pre><span></span><code>helm<span class="w"> </span>list<span class="w"> </span>-n<span class="w"> </span>ksp-system
 </code></pre></div>
 <p>The <code>CHART</code> column shows it, for example
@@ -8925,6 +8957,7 @@ pair of platform packages. See which release the cluster runs:</p>
 <thead>
 <tr>
 <th><code>ksp-system</code></th>
+<th>Platform release</th>
 <th><code>kubestack-config</code></th>
 <th><code>kubestack-plus</code></th>
 <th>Status</th>
@@ -8933,78 +8966,91 @@ pair of platform packages. See which release the cluster runs:</p>
 <tbody>
 <tr>
 <td>0.0.61</td>
+<td>1.4.0</td>
 <td>0.9.26</td>
 <td>0.1.6</td>
-<td>Supported. <strong>Upgrade to this release</strong></td>
+<td>Supported. <strong>Upgrade to this version</strong></td>
 </tr>
 <tr>
 <td>0.0.60</td>
+<td></td>
 <td>0.9.16</td>
 <td>0.1.5</td>
 <td>Supported</td>
 </tr>
 <tr>
 <td>0.0.59</td>
+<td></td>
 <td>0.9.9</td>
 <td>0.1.5</td>
 <td><strong>Not supported.</strong> Do not install it, and do not upgrade to it</td>
 </tr>
 <tr>
 <td>0.0.58</td>
+<td></td>
 <td>0.9.7</td>
 <td>0.1.5</td>
 <td><strong>Not supported.</strong> Do not install it, and do not upgrade to it</td>
 </tr>
 <tr>
 <td>0.0.57</td>
+<td><a href="../release-notes/1.3.0.html">1.3.0</a></td>
 <td>0.8.28</td>
 <td>0.1.1</td>
 <td>Supported</td>
 </tr>
 <tr>
 <td>0.0.56</td>
+<td></td>
 <td>0.8.10</td>
 <td>0.1.1</td>
 <td>Supported</td>
 </tr>
 <tr>
 <td>0.0.55</td>
+<td></td>
 <td>0.8.5</td>
 <td>0.1.1</td>
 <td>Supported</td>
 </tr>
 <tr>
 <td>0.0.53</td>
+<td></td>
 <td>0.7.5</td>
 <td>0.0.73</td>
 <td>Supported</td>
 </tr>
 <tr>
 <td>0.0.49</td>
+<td></td>
 <td>0.4.34</td>
 <td>0.0.70</td>
 <td>Supported</td>
 </tr>
 <tr>
 <td>0.0.45</td>
+<td></td>
 <td>0.4.6</td>
 <td>0.0.68</td>
 <td>Supported</td>
 </tr>
 <tr>
 <td>0.0.43</td>
+<td></td>
 <td>0.3.44</td>
 <td>0.0.65</td>
 <td>Supported</td>
 </tr>
 <tr>
 <td>0.0.40</td>
+<td></td>
 <td>0.3.15</td>
 <td>0.0.59</td>
 <td>Supported</td>
 </tr>
 <tr>
 <td>0.0.39</td>
+<td></td>
 <td>0.3.8</td>
 <td>0.0.59</td>
 <td>Supported</td>
@@ -9020,7 +9066,7 @@ pair of platform packages. See which release the cluster runs:</p>
 <li><strong>A version is not supported only because the registry has it.</strong> The
   registry also holds versions that are not in this table. Do not install a
   version, and do not upgrade to it, unless it is listed as supported.</li>
-<li><strong>A supported release can have a gap that a later release closes</strong>, so do
+<li><strong>A supported version can have a gap that a later version closes</strong>, so do
   not stop below 0.0.60:<ul>
 <li>On 0.0.53 and earlier, a new organization with default settings does
   not become ready, because a chart it installs cannot be pulled. See
@@ -9031,7 +9077,7 @@ pair of platform packages. See which release the cluster runs:</p>
 </ul>
 </li>
 </ul>
-<p>The list of supported releases is the file <code>supported.yaml</code> in the GitHub
+<p>The list of supported versions is the file <code>supported.yaml</code> in the GitHub
 repository <code>stakater/registry</code>. The GitHub account that has registry access can
 read that repository. Sign in to GitHub with it and open
 <code>https://github.com/stakater/registry/blob/main/supported.yaml</code>:</p>
@@ -9043,7 +9089,7 @@ read that repository. Sign in to GitHub with it and open
 </ul>
 <p>If that file and the table above differ, the file is right.</p>
 <h3 id="tested-jumps">Tested jumps<a class="headerlink" href="#tested-jumps" title="Permanent link">#</a></h3>
-<p>An upgrade is tested as a jump from one release to another. These jumps were
+<p>An upgrade is tested as a jump from one version to another. These jumps were
 tested in place, on <code>scobasic</code> clusters that install from the distribution
 registry:</p>
 <table>
@@ -9062,11 +9108,11 @@ registry:</p>
 </tr>
 <tr>
 <td>0.0.56</td>
-<td>0.0.57</td>
+<td>0.0.57 (release 1.3.0)</td>
 <td><a href="#from-0056-to-0057">From 0.0.56 to 0.0.57</a></td>
 </tr>
 <tr>
-<td>0.0.57</td>
+<td>0.0.57 (release 1.3.0)</td>
 <td>0.0.60</td>
 <td><a href="#from-0057-to-0060">From 0.0.57 to 0.0.60</a></td>
 </tr>
@@ -9077,12 +9123,12 @@ registry:</p>
 </tr>
 <tr>
 <td>0.0.60</td>
-<td>0.0.61</td>
+<td>0.0.61 (release 1.4.0)</td>
 <td><a href="#from-0060-to-0061">From 0.0.60 to 0.0.61</a></td>
 </tr>
 </tbody>
 </table>
-<p>To cross several releases, take these jumps one after the other, and check the
+<p>To cross several versions, take these jumps one after the other, and check the
 result after each one. For a jump that is not in the table, for example from
 0.0.55, or from 0.0.49 or earlier, contact us before you upgrade.</p>
 <p>The test clusters had <code>aws.enabled: false</code> in the <code>KubeStackConfig</code> claim and
@@ -9101,7 +9147,7 @@ applying the claim after the upgrade, see
 <a href="#the-claim-reports-dnstype-is-byo">Troubleshooting</a>.</p>
 </li>
 <li>
-<p>If the cluster runs a release below 0.0.57, read the
+<p>If the cluster runs a version below 0.0.57, read the
    <a href="../release-notes/1.3.0.html#breaking-changes">Breaking Changes of Release 1.3.0</a>
    and do what they list under "Before you upgrade". <code>ksp-system</code> 0.0.57
    carries the <code>kubestack-config</code> of that release, 0.8.28, and <code>kubestack-plus</code>
@@ -9126,8 +9172,8 @@ oc<span class="w"> </span>get<span class="w"> </span>organizations.infrastructur
 </code></pre></div>
 <p>If it prints only the header line, you have no overrides. An override
 stays in force across the upgrade. A component whose version or values an
-override sets keeps them, and does not follow the new release. For each
-object in the list, decide whether the new release still needs it. To
+override sets keeps them, and does not follow the new version. For each
+object in the list, decide whether the new version still needs it. To
 remove an override, delete the object. To put it back, apply your file
 again.</p>
 </li>
@@ -9151,7 +9197,7 @@ again.</p>
 old package versions, so nothing changes.</p>
 <p>Check that Helm has the new version: <code>helm list -n ksp-system</code> shows
 <code>crossplane-package-ksp-system-&lt;version&gt;</code> with the status <code>deployed</code>.</p>
-<p>Treat the upgrade as one-way. Going back to an earlier release, with
+<p>Treat the upgrade as one-way. Going back to an earlier version, with
 <code>helm rollback</code> or with a lower <code>--version</code>, is not tested.</p>
 </li>
 <li>
@@ -9218,29 +9264,25 @@ An organization uses the Tenant that has its name. Do not delete <code>alpha</co
 <code>constellation</code> while an organization of that name exists. Contact us if you
 want the four objects removed.</p>
 <h4 id="from-0057-to-0060">From 0.0.57 to 0.0.60<a class="headerlink" href="#from-0057-to-0060" title="Permanent link">#</a></h4>
-<p>Before the upgrade, protect the Postgres backup package. Run this directly
-before the <code>helm upgrade</code> command:</p>
-<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>annotate<span class="w"> </span>configurations.pkg.crossplane.io<span class="w"> </span>package-postgres-backup<span class="w"> </span><span class="se">\</span>
+<p>This jump carries the breaking change of platform release 1.4.0, see its
+<a href="../release-notes/index.html">release notes</a>: the Postgres backup package moves
+to an Application of its own. Unprotected, the move deletes the Configuration
+<code>package-postgres-backup</code> with its definition, and with the definition every
+Postgres backup object (<code>xpostgresbackups.infrastructure.stakater.com</code>) on the
+cluster. On an installation from the registry, protect the package by hand.
+Run this directly before the <code>helm upgrade</code> command:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>xpostgresbackups.infrastructure.stakater.com<span class="w"> </span>-A
+oc<span class="w"> </span>annotate<span class="w"> </span>configurations.pkg.crossplane.io<span class="w"> </span>package-postgres-backup<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>argocd.argoproj.io/sync-options<span class="o">=</span><span class="nv">Prune</span><span class="o">=</span>false,Delete<span class="o">=</span><span class="nb">false</span>
-oc<span class="w"> </span>get<span class="w"> </span>configurations.pkg.crossplane.io<span class="w"> </span>package-postgres-backup<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.metadata.uid}{" "}{.metadata.annotations.argocd\.argoproj\.io/sync-options}{"\n"}'</span>
 </code></pre></div>
-<p>The second command prints the UID of the package and
-<code>Prune=false,Delete=false</code>. Keep the UID.</p>
-<p>0.0.60 moves this package to an Application of its own. Without the
-annotation, the jump deletes the Configuration <code>package-postgres-backup</code> with
-its definition and installs both again. Every Postgres backup object
-(<code>xpostgresbackups.infrastructure.stakater.com</code>) on the cluster is deleted
-with the definition. With the annotation, Argo CD leaves the package in place
-during the move.</p>
-<p>You do not remove the annotation afterwards: from 0.0.60 on, the platform sets
-it itself. If you decide not to upgrade, remove it with
-<code>oc annotate configurations.pkg.crossplane.io package-postgres-backup argocd.argoproj.io/sync-options-</code>.</p>
+<p>Keep the list the first command prints. Leave the annotation in place after
+the upgrade: from 0.0.60 on, the platform sets it itself.</p>
 <p>After the upgrade:</p>
 <ul>
-<li>Run the second command again. It prints the same UID as before.</li>
+<li><code>oc get xpostgresbackups.infrastructure.stakater.com -A</code> lists the same
+  objects as before.</li>
 <li>The Application <code>crossplane-package-postgres-backup</code> is new, and the
-  Application <code>operator-catalogs</code> is gone. Both belong to the release.</li>
+  Application <code>operator-catalogs</code> is gone. Both belong to the new version.</li>
 <li>The claim accepts <code>certificate.patchDefaultIngress</code> and
   <code>certificate.patchApiServer</code>, see
   <a href="#keeping-the-default-router-and-api-server-certificates">Keeping the default router and API server certificates</a>.</li>
@@ -9276,7 +9318,7 @@ claim:</p>
 <li><code>AWS</code> shows <code>true</code> or <code>&lt;none&gt;</code>: follow the <a href="#upgrade-steps">upgrade steps</a>.</li>
 <li><code>AWS</code> shows <code>false</code>: repair the cluster as described below, then upgrade.</li>
 </ul>
-<p>With <code>aws.enabled: false</code>, these two releases remove a part of the platform
+<p>With <code>aws.enabled: false</code>, these two versions remove a part of the platform
 that the Vault of every organization needs. You see two things:</p>
 <div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>organizations.infrastructure.stakater.com<span class="w"> </span>-A
 oc<span class="w"> </span>get<span class="w"> </span>applications.argoproj.io<span class="w"> </span>-A<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>crossplane-package-aws-backup-bucket
@@ -9334,7 +9376,7 @@ is expected on a cluster without AWS, see
 <p>When the checks pass, continue with
 <a href="#from-0060-to-0061">From 0.0.60 to 0.0.61</a>.</p>
 <p>If the cluster had Postgres backups set up before it moved to 0.0.58 or
-0.0.59, check that they exist. The jump into these releases deleted the
+0.0.59, check that they exist. The jump into these versions deleted the
 Postgres backup package and installed it again, as described under
 <a href="#from-0057-to-0060">From 0.0.57 to 0.0.60</a>:</p>
 <div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>xpostgresbackups.infrastructure.stakater.com<span class="w"> </span>-A

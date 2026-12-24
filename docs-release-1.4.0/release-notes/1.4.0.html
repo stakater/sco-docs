@@ -3795,6 +3795,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../installation/dns-and-certificates.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS and Certificates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../installation/private-ca.html" class="md-nav__link">
         
   
@@ -7228,6 +7256,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <div class="highlight"><pre><span></span><code>ghcr.io/stakater/compositions/xpackage/kubestack-config:0.9.26
 ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.6
 </code></pre></div>
+<p>On an installation from the distribution registry, this release is version 0.0.61 of the Helm chart <code>crossplane-package-ksp-system</code>, which installs these two packages.</p>
 <p>Machine-readable form: <a href="1.4.0.json"><code>1.4.0.json</code></a> (<code>status: released</code>).</p>
 <h2 id="highlights">Highlights<a class="headerlink" href="#highlights" title="Permanent link">#</a></h2>
 <ul>
@@ -7660,6 +7689,11 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.6
 <td>Supported</td>
 <td>Do the check before upgrading in <a href="#breaking-changes">Breaking Changes</a> first. Where it fails, upgrade to <code>kubestack-config</code> 0.8.30 first, then to this release</td>
 </tr>
+<tr>
+<td>Release 1.3.0 on an installation from the distribution registry (<code>crossplane-package-ksp-system</code> 0.0.57)</td>
+<td>Supported</td>
+<td>Upgrade the chart to 0.0.60 first, then to 0.0.61. This is the path that was tested. Before the step to 0.0.60, do the check in <a href="#breaking-changes">Breaking Changes</a>, and set the annotation by hand where it fails. For the commands, see <a href="../installation/scobasic.html#upgrading-the-platform">Upgrading the platform</a></td>
+</tr>
 </tbody>
 </table>
 <h3 id="verify-the-upgrade">Verify the Upgrade<a class="headerlink" href="#verify-the-upgrade" title="Permanent link">#</a></h3>
@@ -7688,6 +7722,13 @@ kubectl<span class="w"> </span>get<span class="w"> </span>xpostgresbackups<span 
 <p>If it prints <code>Prune=false,Delete=false</code>, upgrade to this release.</p>
 </li>
 <li>If it prints nothing, upgrade to <code>kubestack-config</code> 0.8.30 first, and keep <code>kubestack-plus</code> at 0.1.2. Run the check again until it prints the value, then upgrade to this release.</li>
+<li>
+<p>On an installation from the distribution registry, no version of <code>crossplane-package-ksp-system</code> carries <code>kubestack-config</code> 0.8.30. If the check prints nothing there, set the annotation yourself, directly before you upgrade the chart:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>annotate<span class="w"> </span>configurations.pkg.crossplane.io<span class="w"> </span>package-postgres-backup<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>argocd.argoproj.io/sync-options<span class="o">=</span><span class="nv">Prune</span><span class="o">=</span>false,Delete<span class="o">=</span><span class="nb">false</span>
+</code></pre></div>
+<p>Run the check again. It prints <code>Prune=false,Delete=false</code>. Then upgrade. You do not remove the annotation afterwards: from this release on, the platform sets it itself. If you decide not to upgrade, remove it with <code>kubectl annotate configurations.pkg.crossplane.io package-postgres-backup argocd.argoproj.io/sync-options-</code>.</p>
+</li>
 </ol>
 <h4 id="after-you-upgrade">After you upgrade<a class="headerlink" href="#after-you-upgrade" title="Permanent link">#</a></h4>
 <p>Run the commands in <a href="#verify-the-upgrade">Verify the Upgrade</a>. The Configuration is installed and healthy, and the list of <code>XPostgresBackup</code> objects is the one you noted.</p>

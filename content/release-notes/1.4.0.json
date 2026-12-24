@@ -1,0 +1,781 @@
+{
+  "schemaVersion": 1,
+  "id": "1.4.0",
+  "version": "1.4.0",
+  "status": "released",
+  "date": "2026-12-17",
+  "notes": "1.4.0.html",
+  "upgradePaths": [
+    {
+      "from": null,
+      "supported": true,
+      "notes": "From the previous platform release: kubestack-config 0.8.28 and kubestack-plus 0.1.2. Do the check in breakingChanges[].before first. Where it fails, upgrade to kubestack-config 0.8.30 first, then to this release. On an installation from the distribution registry, this release is crossplane-package-ksp-system 0.0.61: from 0.0.57 (release 1.3.0), upgrade the chart to 0.0.60 first, then to 0.0.61, and where the check fails set the annotation by hand before the step to 0.0.60 (see breakingChanges[].before)."
+    }
+  ],
+  "components": [
+    {
+      "name": "audit-vector",
+      "type": "helm-chart",
+      "version": "0.2.1",
+      "change": "changed",
+      "summary": "Version 0.0.1 to 0.2.1."
+    },
+    {
+      "name": "aws-cli",
+      "type": "container-image",
+      "version": "2.39.3",
+      "change": "changed",
+      "summary": "Version 2.27.50 to 2.39.3. Source: docker.io/amazon/aws-cli.",
+      "installedBy": [
+        "sco-audit-platform"
+      ]
+    },
+    {
+      "name": "cloud-orchestrator-console",
+      "type": "container-image",
+      "version": "0.74.0",
+      "change": "changed",
+      "summary": "Version 0.70.0 to 0.74.0. Source: ghcr.io/stakater/cloud-orchestrator-console.",
+      "installedBy": [
+        "cloud-orchestrator-portal"
+      ]
+    },
+    {
+      "name": "cloud-orchestrator-console",
+      "type": "helm-chart",
+      "version": "0.5.1",
+      "change": "changed",
+      "summary": "Version 0.3.3 to 0.5.1. Source: oci://ghcr.io/stakater/charts.",
+      "installedBy": [
+        "cloud-orchestrator-portal"
+      ]
+    },
+    {
+      "name": "cloud-orchestrator-gateway",
+      "type": "helm-chart",
+      "version": "0.1.0",
+      "change": "changed",
+      "summary": "Version 0.0.44 to 0.1.0. Source: oci://ghcr.io/stakater/charts.",
+      "installedBy": [
+        "cloud-orchestrator-portal"
+      ]
+    },
+    {
+      "name": "cloud-orchestrator-portal",
+      "type": "helm-chart",
+      "version": "0.0.48",
+      "change": "changed",
+      "summary": "Version 0.0.45 to 0.0.48."
+    },
+    {
+      "name": "crossplane",
+      "type": "helm-chart",
+      "version": "1.0.33",
+      "change": "changed",
+      "summary": "Version 1.0.31 to 1.0.33."
+    },
+    {
+      "name": "crossplane-package-aws-backup-bucket",
+      "type": "helm-chart",
+      "version": "1.1.0",
+      "change": "changed",
+      "summary": "Version 1.0.29 to 1.1.0.",
+      "variants": [
+        "hosting",
+        "scobasic"
+      ]
+    },
+    {
+      "name": "crossplane-package-kcp",
+      "type": "helm-chart",
+      "version": "0.1.27",
+      "change": "changed",
+      "summary": "Version 0.1.20 to 0.1.27."
+    },
+    {
+      "name": "crossplane-provider-ansible-config",
+      "type": "helm-chart",
+      "version": "1.0.6",
+      "change": "changed",
+      "summary": "Version 1.0.5 to 1.0.6.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "crossplane-provider-keycloak-config-public",
+      "type": "helm-chart",
+      "version": "0.0.12",
+      "change": "changed",
+      "summary": "Version 0.0.11 to 0.0.12."
+    },
+    {
+      "name": "crossplane-provider-vault",
+      "type": "helm-chart",
+      "version": "1.2.0",
+      "change": "changed",
+      "summary": "Version 1.1.0 to 1.2.0.",
+      "variants": [
+        "hosting",
+        "scobasic"
+      ]
+    },
+    {
+      "name": "iam-group",
+      "type": "crossplane-package",
+      "version": "0.0.19",
+      "change": "changed",
+      "summary": "Version 0.0.18 to 0.0.19.",
+      "installedBy": [
+        "sco-package-iam"
+      ]
+    },
+    {
+      "name": "identity-provider",
+      "type": "crossplane-package",
+      "version": "0.1.2",
+      "change": "changed",
+      "summary": "Version 0.1.1 to 0.1.2.",
+      "installedBy": [
+        "sco-package-iam"
+      ]
+    },
+    {
+      "name": "kcp-observability",
+      "type": "helm-chart",
+      "version": "0.0.7",
+      "change": "changed",
+      "summary": "Version 0.0.5 to 0.0.7.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "kcp-operator-config",
+      "type": "helm-chart",
+      "version": "0.2.3",
+      "change": "changed",
+      "summary": "Version 0.2.0 to 0.2.3."
+    },
+    {
+      "name": "kcp-services",
+      "type": "helm-chart",
+      "version": "0.1.0",
+      "change": "changed",
+      "summary": "Version 0.0.7 to 0.1.0."
+    },
+    {
+      "name": "kubestack-config",
+      "type": "crossplane-package",
+      "version": "0.9.26",
+      "change": "changed",
+      "summary": "Version 0.8.28 to 0.9.26. Release defaults for every component. Adds the parameters kcpAdminAuth and quotaController and the fields certificate.patchDefaultIngress and certificate.patchApiServer."
+    },
+    {
+      "name": "kubestack-plus",
+      "type": "crossplane-package",
+      "version": "0.1.6",
+      "change": "changed",
+      "summary": "Version 0.1.2 to 0.1.6. Installs crossplane-package-postgres-backup, and kcp-quota-controller when it is enabled."
+    },
+    {
+      "name": "mesh",
+      "type": "crossplane-package",
+      "version": "0.0.53",
+      "change": "changed",
+      "summary": "Version 0.0.51 to 0.0.53.",
+      "installedBy": [
+        "sco-package-network"
+      ]
+    },
+    {
+      "name": "mesh-platform",
+      "type": "helm-chart",
+      "version": "0.2.0",
+      "change": "changed",
+      "summary": "Version 0.1.1 to 0.2.0.",
+      "variants": [
+        "dev",
+        "hosting"
+      ]
+    },
+    {
+      "name": "metrics-relay",
+      "type": "helm-chart",
+      "version": "0.0.3",
+      "change": "changed",
+      "summary": "Version 0.0.2 to 0.0.3."
+    },
+    {
+      "name": "metrics-relay",
+      "type": "helm-chart",
+      "version": "0.0.3",
+      "change": "changed",
+      "summary": "Version 0.0.2 to 0.0.3. Source: oci://ghcr.io/stakater/charts.",
+      "installedBy": [
+        "metrics-relay"
+      ]
+    },
+    {
+      "name": "multi-tenant-operator-config",
+      "type": "helm-chart",
+      "version": "1.0.31",
+      "change": "changed",
+      "summary": "Version 1.0.30 to 1.0.31."
+    },
+    {
+      "name": "netbird",
+      "type": "crossplane-package",
+      "version": "0.0.17",
+      "change": "changed",
+      "summary": "Version 0.0.15 to 0.0.17.",
+      "installedBy": [
+        "sco-package-network"
+      ]
+    },
+    {
+      "name": "netbird-router",
+      "type": "crossplane-package",
+      "version": "0.0.16",
+      "change": "changed",
+      "summary": "Version 0.0.14 to 0.0.16.",
+      "installedBy": [
+        "sco-package-network"
+      ]
+    },
+    {
+      "name": "odf-instance",
+      "type": "helm-chart",
+      "version": "1.1.0",
+      "change": "changed",
+      "summary": "Version 1.0.25 to 1.1.0.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "openbao",
+      "type": "crossplane-package",
+      "version": "0.5.15",
+      "change": "changed",
+      "summary": "Version 0.5.9 to 0.5.15.",
+      "installedBy": [
+        "sco-package-secrets"
+      ]
+    },
+    {
+      "name": "openbao",
+      "type": "helm-chart",
+      "version": "0.0.77",
+      "change": "changed",
+      "summary": "Version 0.0.75 to 0.0.77.",
+      "variants": [
+        "hosting",
+        "scobasic"
+      ]
+    },
+    {
+      "name": "openshift-hosted-cluster",
+      "type": "crossplane-package",
+      "version": "0.0.71",
+      "change": "changed",
+      "summary": "Version 0.0.66 to 0.0.71.",
+      "installedBy": [
+        "crossplane-package-openshift-cluster"
+      ]
+    },
+    {
+      "name": "openshift-monitoring",
+      "type": "helm-chart",
+      "version": "1.0.29",
+      "change": "changed",
+      "summary": "Version 1.0.28 to 1.0.29.",
+      "variants": [
+        "hosting",
+        "scobasic"
+      ]
+    },
+    {
+      "name": "organization",
+      "type": "crossplane-package",
+      "version": "0.3.16",
+      "change": "changed",
+      "summary": "Version 0.3.2 to 0.3.16.",
+      "installedBy": [
+        "crossplane-package-kcp"
+      ]
+    },
+    {
+      "name": "platform-mesh-router",
+      "type": "crossplane-package",
+      "version": "0.0.7",
+      "change": "changed",
+      "summary": "Version 0.0.6 to 0.0.7.",
+      "installedBy": [
+        "sco-package-network"
+      ]
+    },
+    {
+      "name": "postgres-database",
+      "type": "crossplane-package",
+      "version": "0.0.22",
+      "change": "changed",
+      "summary": "Version 0.0.21 to 0.0.22.",
+      "installedBy": [
+        "sco-package-database"
+      ]
+    },
+    {
+      "name": "rh-loki-operator-instance",
+      "type": "helm-chart",
+      "version": "1.1.0",
+      "change": "changed",
+      "summary": "Version 1.0.10 to 1.1.0.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "rh-openshift-gitops-instance",
+      "type": "helm-chart",
+      "version": "1.1.0",
+      "change": "changed",
+      "summary": "Version 1.0.62 to 1.1.0."
+    },
+    {
+      "name": "rh-rbac-permissions-operator-config",
+      "type": "helm-chart",
+      "version": "1.1.0",
+      "change": "changed",
+      "summary": "Version 1.0.14 to 1.1.0.",
+      "variants": [
+        "hosting",
+        "scobasic"
+      ]
+    },
+    {
+      "name": "rh-rhacm-instance",
+      "type": "helm-chart",
+      "version": "1.1.0",
+      "change": "changed",
+      "summary": "Version 1.0.5 to 1.1.0.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "s3-storage",
+      "type": "crossplane-package",
+      "version": "0.0.13",
+      "change": "changed",
+      "summary": "Version 0.0.12 to 0.0.13.",
+      "installedBy": [
+        "sco-package-storage"
+      ]
+    },
+    {
+      "name": "sco-audit-platform",
+      "type": "helm-chart",
+      "version": "0.0.2",
+      "change": "changed",
+      "summary": "Version 0.0.1 to 0.0.2."
+    },
+    {
+      "name": "sco-package-database",
+      "type": "helm-chart",
+      "version": "0.0.14",
+      "change": "changed",
+      "summary": "Version 0.0.12 to 0.0.14."
+    },
+    {
+      "name": "sco-package-iam",
+      "type": "helm-chart",
+      "version": "0.0.20",
+      "change": "changed",
+      "summary": "Version 0.0.18 to 0.0.20."
+    },
+    {
+      "name": "sco-package-network",
+      "type": "helm-chart",
+      "version": "0.0.18",
+      "change": "changed",
+      "summary": "Version 0.0.11 to 0.0.18."
+    },
+    {
+      "name": "sco-package-secrets",
+      "type": "helm-chart",
+      "version": "0.0.23",
+      "change": "changed",
+      "summary": "Version 0.0.18 to 0.0.23."
+    },
+    {
+      "name": "sco-package-storage",
+      "type": "helm-chart",
+      "version": "0.0.10",
+      "change": "changed",
+      "summary": "Version 0.0.9 to 0.0.10."
+    },
+    {
+      "name": "sco-package-vm",
+      "type": "helm-chart",
+      "version": "0.0.38",
+      "change": "changed",
+      "summary": "Version 0.0.34 to 0.0.38."
+    },
+    {
+      "name": "stunner",
+      "type": "helm-chart",
+      "version": "0.0.3",
+      "change": "changed",
+      "summary": "Version 0.0.2 to 0.0.3.",
+      "variants": [
+        "hosting",
+        "scobasic"
+      ]
+    },
+    {
+      "name": "support-translation",
+      "type": "helm-chart",
+      "version": "0.0.4",
+      "change": "changed",
+      "summary": "Version 0.0.3 to 0.0.4.",
+      "variants": [
+        "hosting"
+      ]
+    },
+    {
+      "name": "template-operator-v2",
+      "type": "helm-chart",
+      "version": "0.0.7",
+      "change": "changed",
+      "summary": "Version 0.0.6 to 0.0.7."
+    },
+    {
+      "name": "vector",
+      "type": "container-image",
+      "version": "0.61.0-distroless-libc",
+      "change": "changed",
+      "summary": "Version 0.49.0-distroless-libc to 0.61.0-distroless-libc. Source: docker.io/timberio/vector.",
+      "installedBy": [
+        "audit-vector"
+      ]
+    },
+    {
+      "name": "vm-backup",
+      "type": "crossplane-package",
+      "version": "0.2.9",
+      "change": "changed",
+      "summary": "Version 0.2.6 to 0.2.9.",
+      "installedBy": [
+        "sco-package-vm"
+      ]
+    },
+    {
+      "name": "vm-compute",
+      "type": "crossplane-package",
+      "version": "0.6.1",
+      "change": "changed",
+      "summary": "Version 0.6.0 to 0.6.1.",
+      "installedBy": [
+        "sco-package-vm"
+      ]
+    },
+    {
+      "name": "vm-snapshot",
+      "type": "crossplane-package",
+      "version": "0.2.1",
+      "change": "changed",
+      "summary": "Version 0.1.4 to 0.2.1.",
+      "installedBy": [
+        "sco-package-vm"
+      ]
+    },
+    {
+      "name": "vm-win-compute",
+      "type": "crossplane-package",
+      "version": "0.6.4",
+      "change": "changed",
+      "summary": "Version 0.6.2 to 0.6.4.",
+      "installedBy": [
+        "sco-package-vm"
+      ]
+    },
+    {
+      "name": "aws-cli",
+      "type": "container-image",
+      "version": "2.37.4",
+      "change": "added",
+      "summary": "New. Used by the job that sets the 7-day expiry on the log storage bucket. Source: public.ecr.aws/aws-cli/aws-cli.",
+      "variants": [
+        "hosting"
+      ],
+      "installedBy": [
+        "rh-loki-operator-instance"
+      ]
+    },
+    {
+      "name": "crossplane-package-postgres-backup",
+      "type": "helm-chart",
+      "version": "0.0.5",
+      "change": "added",
+      "summary": "New. Installs postgres-backup, which crossplane-package-aws-backup-bucket installed before. See breakingChanges.",
+      "variants": [
+        "hosting",
+        "scobasic"
+      ]
+    },
+    {
+      "name": "kcp-quota-controller",
+      "type": "helm-chart",
+      "version": "0.0.3",
+      "change": "added",
+      "summary": "New. Installed only when quotaController.enabled is true. Creates the controller's control plane identity and grant, and installs the kcp-quota-controller chart 0.0.2."
+    },
+    {
+      "name": "kcp-quota-controller",
+      "type": "helm-chart",
+      "version": "0.0.2",
+      "change": "added",
+      "summary": "New. The KCP quota controller itself. Source: oci://ghcr.io/stakater/charts.",
+      "installedBy": [
+        "kcp-quota-controller"
+      ]
+    },
+    {
+      "name": "postgres-backup",
+      "type": "crossplane-package",
+      "version": "0.0.6",
+      "change": "added",
+      "summary": "Same version as before, new installer: crossplane-package-postgres-backup.",
+      "variants": [
+        "hosting",
+        "scobasic"
+      ],
+      "installedBy": [
+        "crossplane-package-postgres-backup"
+      ]
+    },
+    {
+      "name": "postgres-backup",
+      "type": "crossplane-package",
+      "version": null,
+      "change": "removed",
+      "summary": "Not removed from the platform: crossplane-package-postgres-backup now installs it, at the same version 0.0.6. See breakingChanges.",
+      "installedBy": [
+        "crossplane-package-aws-backup-bucket"
+      ]
+    }
+  ],
+  "breakingChanges": [
+    {
+      "id": "postgres-backup-own-chart",
+      "title": "The Postgres backup API moves to its own chart",
+      "affects": "Clusters on the hosting and scobasic variants that upgrade from a kubestack-config older than 0.8.30, which includes the previous platform release (0.8.28). New installations are not affected.",
+      "impact": "Where the Configuration package-postgres-backup lacks the annotation argocd.argoproj.io/sync-options: Prune=false,Delete=false, the upgrade removes the Configuration, the XPostgresBackup API and every XPostgresBackup.",
+      "before": [
+        "Note the objects you have: kubectl get xpostgresbackups -A.",
+        "kubectl get configurations.pkg.crossplane.io package-postgres-backup -o jsonpath='{.metadata.annotations.argocd\\.argoproj\\.io/sync-options}'",
+        "If it prints Prune=false,Delete=false, upgrade to this release.",
+        "If it prints nothing, upgrade to kubestack-config 0.8.30 first and keep kubestack-plus at 0.1.2, run the check again until it prints the value, then upgrade to this release.",
+        "On an installation from the distribution registry, no version of crossplane-package-ksp-system carries kubestack-config 0.8.30. If the check prints nothing there, set the annotation directly before you upgrade the chart: kubectl annotate configurations.pkg.crossplane.io package-postgres-backup argocd.argoproj.io/sync-options=Prune=false,Delete=false. Run the check again: it prints Prune=false,Delete=false. Do not remove the annotation afterwards; from this release on, the platform sets it itself."
+      ],
+      "after": [
+        "kubectl get configurations.pkg.crossplane.io package-postgres-backup shows it installed and healthy.",
+        "kubectl get xpostgresbackups -A lists every object you noted before the upgrade."
+      ],
+      "docs": "1.4.0.html#the-postgres-backup-api-moves-to-its-own-chart"
+    }
+  ],
+  "interfaceChanges": [
+    {
+      "interface": "KubeStackConfig spec.parameters.kcpAdminAuth",
+      "type": "configuration",
+      "change": "added",
+      "breaking": false,
+      "summary": "Administrator sign-in to the control plane through an OIDC provider. Required: issuerURL, clientID, adminGroups. Optional: usernameClaim (unset means email), groupsClaim (unset means groups), clusterRealmClient (unset means false). Omitted means off. Changing it restarts the control plane's front proxy. Not supported on the dev variant.",
+      "docs": "../installation/kcp-admin-sign-in.html"
+    },
+    {
+      "interface": "KubeStackConfig spec.parameters.certificate.patchDefaultIngress",
+      "type": "configuration",
+      "change": "added",
+      "breaking": false,
+      "summary": "false keeps the certificate the default IngressController already serves. Unset means the platform sets it, as before. false requires certificate.type byo.",
+      "docs": "../installation/scobasic.html"
+    },
+    {
+      "interface": "KubeStackConfig spec.parameters.certificate.patchApiServer",
+      "type": "configuration",
+      "change": "added",
+      "breaking": false,
+      "summary": "false keeps the API server certificates the cluster already has. Unset means the platform adds its certificate, as before. false requires certificate.type byo. Set false on a cluster that is itself a hosted cluster.",
+      "docs": "../installation/scobasic.html"
+    },
+    {
+      "interface": "KubeStackConfig spec.parameters.quotaController.enabled",
+      "type": "configuration",
+      "change": "added",
+      "breaking": false,
+      "summary": "Installs the KCP quota controller in the namespace kcp-quota-controller. Default false."
+    },
+    {
+      "interface": "Configuration package-aws-service-dns-record",
+      "type": "api",
+      "change": "added",
+      "breaking": false,
+      "summary": "Now installed by crossplane-package-aws-service-dns-record on clusters with aws.enabled."
+    },
+    {
+      "interface": "postgres-backup installer",
+      "type": "configuration",
+      "change": "changed",
+      "breaking": true,
+      "summary": "Installed by crossplane-package-postgres-backup instead of crossplane-package-aws-backup-bucket. See breakingChanges.",
+      "docs": "1.4.0.html#the-postgres-backup-api-moves-to-its-own-chart"
+    },
+    {
+      "interface": "KubeStackConfig spec.parameters.branding.authHostMesh",
+      "type": "configuration",
+      "change": "changed",
+      "breaking": false,
+      "summary": "Also gives each organization mesh, and the shared signal and relay, a second hostname under a mesh domain derived from authHost (auth.example.com gives mesh.example.com). The cluster-domain names keep working. Not with exposure none.",
+      "docs": "../installation/branded-urls.html"
+    },
+    {
+      "interface": "KubeStackConfig spec.parameters.audit.enabled",
+      "type": "configuration",
+      "change": "changed",
+      "breaking": false,
+      "summary": "true now turns audit on for every organization. Leave an organization out with spec.parameters.audit.enabled: false on its Organization."
+    },
+    {
+      "interface": "Nightly cluster backups",
+      "type": "configuration",
+      "change": "changed",
+      "breaking": false,
+      "summary": "Seven are kept instead of one."
+    },
+    {
+      "interface": "Log storage bucket (rh-loki-operator-instance)",
+      "type": "configuration",
+      "change": "changed",
+      "breaking": false,
+      "summary": "Objects expire after 7 days. The first pass after the upgrade deletes the whole backlog older than that. hosting variant."
+    },
+    {
+      "interface": "OpenShift Data Foundation (odf-instance)",
+      "type": "configuration",
+      "change": "changed",
+      "breaking": false,
+      "summary": "Memory limit of each Ceph osd raised from 6Gi to 12Gi; each Ceph mon gets 2Gi. hosting variant."
+    },
+    {
+      "interface": "rh-rbac-permissions-operator-config, rh-rhacm-instance",
+      "type": "rbac",
+      "change": "changed",
+      "breaking": false,
+      "summary": "The Stakater team roles are created on the hosting variant only. On other variants they are deleted on upgrade; they were bound to groups that exist only on hosting."
+    },
+    {
+      "interface": "kcp-services chart value apiexports[].enabled",
+      "type": "configuration",
+      "change": "changed",
+      "breaking": false,
+      "summary": "An entry with enabled: false is skipped, so an override can drop an entry. Unset or true is as before."
+    },
+    {
+      "interface": "VM snapshot price",
+      "type": "api",
+      "change": "changed",
+      "breaking": false,
+      "summary": "A snapshot is billed for every disk it copied, fixed when the snapshot is created."
+    },
+    {
+      "interface": "Organization administrators",
+      "type": "rbac",
+      "change": "changed",
+      "breaking": false,
+      "summary": "Can read the credentials of a TechnicalUser. Access as administrator follows the OrganizationAdministrator claims."
+    },
+    {
+      "interface": "crossplane-package-aws-backup-bucket chart, postgres-backup entry",
+      "type": "configuration",
+      "change": "removed",
+      "breaking": true,
+      "summary": "Moved to crossplane-package-postgres-backup. See breakingChanges.",
+      "docs": "1.4.0.html#the-postgres-backup-api-moves-to-its-own-chart"
+    }
+  ],
+  "features": [
+    {
+      "title": "Administrator sign-in to the control plane",
+      "summary": "kcpAdminAuth on the KubeStackConfig lets administrators sign in to the control plane with their own identity from an OIDC provider, so the audit log names the person. Members of adminGroups become administrators of the control plane and of every organization and project. Off unless set. To roll back, remove the kcpAdminAuth block.",
+      "docs": "../installation/kcp-admin-sign-in.html"
+    },
+    {
+      "title": "Keep a cluster's own certificates",
+      "summary": "With certificate.type byo, certificate.patchDefaultIngress: false keeps the default IngressController's certificate and certificate.patchApiServer: false keeps the API server certificates. Left unset, both behave as before.",
+      "docs": "../installation/scobasic.html"
+    },
+    {
+      "title": "KCP quota controller",
+      "summary": "quotaController.enabled: true installs one central quota controller for every organization and project, in the namespace kcp-quota-controller. Quotas are enforced only once you add KCPQuotaMapping and KCPQuota objects in that namespace."
+    },
+    {
+      "title": "Console",
+      "summary": "Console 0.74.0: the login page, a wide header logo, the tab title and the tab icon can be branded; terms and privacy texts open in a dialog; the dashboard has an Activity feed for virtual machines and clusters; logging out also ends the session at the identity provider."
+    }
+  ],
+  "fixes": [
+    {
+      "component": "crossplane",
+      "summary": "On a cluster with a cluster-wide proxy, calls from Crossplane to its functions no longer go through the proxy. Before, with a noProxy that lacked .crossplane-system, every composite resource stopped at its first step."
+    },
+    {
+      "component": "crossplane-provider-keycloak-config-public",
+      "summary": "On a new installation, User and Group claims no longer stay not ready with not found."
+    },
+    {
+      "component": "mesh-platform",
+      "summary": "Platform mesh peers receive the relay address, so a client behind NAT can connect."
+    },
+    {
+      "component": "netbird-router, platform-mesh-router",
+      "summary": "The TCP segment size is limited, which fixes connections that stalled on large packets."
+    },
+    {
+      "component": "netbird",
+      "summary": "MachineAccess and MeshPolicy create their groups and policies in the organization mesh. A setup key is delivered where the author of the claim can read it."
+    },
+    {
+      "component": "openbao",
+      "summary": "The organization Vault can reach the platform Vault on a public route, and accepts the Red Hat External Secrets Operator."
+    },
+    {
+      "component": "vm-backup, vm-snapshot",
+      "summary": "Backup, snapshot and snapshot restore work for a stopped VM. A backup schedule pauses when its VM is deleted. A restore that does not bring back the VM reports an error."
+    },
+    {
+      "component": "openshift-hosted-cluster",
+      "summary": "certificate.enabled: false serves OpenShift's own certificates. A changed custom pull secret reaches the worker nodes."
+    },
+    {
+      "component": "iam-group",
+      "summary": "A group named workspace-admins from an earlier release can be deleted."
+    }
+  ],
+  "knownIssues": [
+    {
+      "summary": "Turning quotaController.enabled off while KCPQuotaMapping objects exist leaves their webhooks in the control plane, which then deny creates and updates of the mapped APIs.",
+      "workaround": "Delete every KCPQuotaMapping and wait until they are gone before you turn it off."
+    },
+    {
+      "summary": "certificate.patchDefaultIngress: false and patchApiServer: false do not change an IngressController or APIServer the platform already configured.",
+      "workaround": "Set them when the cluster is installed, or restore the earlier certificate setting yourself."
+    },
+    {
+      "summary": "Backing out of branding.authHostMesh is not tested.",
+      "workaround": "Turn it on only after the checks in ../installation/branded-urls.html."
+    }
+  ]
+}

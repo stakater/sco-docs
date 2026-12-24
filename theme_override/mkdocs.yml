@@ -94,6 +94,7 @@ nav:
           - installation/platform-backups.md
       - Release Notes:
           - release-notes/index.md
+          - release-notes/1.4.0.md
           - release-notes/1.3.0.md
           - release-notes/versioning.md
           - release-notes/release-data.md

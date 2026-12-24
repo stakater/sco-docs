@@ -127,7 +127,9 @@
   {
     "version": "docs-scobasic-upgrade-which-release",
     "title": "docs-scobasic-upgrade-which-release",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-sa-9358-admin-sign-in",
@@ -137,9 +139,7 @@
   {
     "version": "docs-release-1.4.0",
     "title": "docs-release-1.4.0",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-release-notes-1.3.0-customer-install",

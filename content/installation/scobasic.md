@@ -1070,14 +1070,16 @@ it reports the cluster as complete and changes nothing. Upgrade the `ksp-system`
 release with Helm instead. You need Helm v3.14 or later, logged in to the
 registry with the same token you installed with.
 
-Choose the release first, read what your jump needs, then follow the
+Choose the version first, read what your jump needs, then follow the
 [upgrade steps](#upgrade-steps).
 
-### Which release to upgrade to
+### Which version to upgrade to
 
 What you upgrade is the Helm chart `crossplane-package-ksp-system`. This page
-calls a version of it a `ksp-system` release. Each release installs one fixed
-pair of platform packages. See which release the cluster runs:
+calls a version of it a `ksp-system` version. Each version installs one fixed
+pair of platform packages. Some versions carry a platform release, which has
+its own [release notes](../release-notes/index.md). See which version the
+cluster runs:
 
 ```bash
 helm list -n ksp-system
@@ -1086,21 +1088,21 @@ helm list -n ksp-system
 The `CHART` column shows it, for example
 `crossplane-package-ksp-system-0.0.57`.
 
-| `ksp-system` | `kubestack-config` | `kubestack-plus` | Status |
-|---|---|---|---|
-| 0.0.61 | 0.9.26 | 0.1.6 | Supported. **Upgrade to this release** |
-| 0.0.60 | 0.9.16 | 0.1.5 | Supported |
-| 0.0.59 | 0.9.9 | 0.1.5 | **Not supported.** Do not install it, and do not upgrade to it |
-| 0.0.58 | 0.9.7 | 0.1.5 | **Not supported.** Do not install it, and do not upgrade to it |
-| 0.0.57 | 0.8.28 | 0.1.1 | Supported |
-| 0.0.56 | 0.8.10 | 0.1.1 | Supported |
-| 0.0.55 | 0.8.5 | 0.1.1 | Supported |
-| 0.0.53 | 0.7.5 | 0.0.73 | Supported |
-| 0.0.49 | 0.4.34 | 0.0.70 | Supported |
-| 0.0.45 | 0.4.6 | 0.0.68 | Supported |
-| 0.0.43 | 0.3.44 | 0.0.65 | Supported |
-| 0.0.40 | 0.3.15 | 0.0.59 | Supported |
-| 0.0.39 | 0.3.8 | 0.0.59 | Supported |
+| `ksp-system` | Platform release | `kubestack-config` | `kubestack-plus` | Status |
+|---|---|---|---|---|
+| 0.0.61 | 1.4.0 | 0.9.26 | 0.1.6 | Supported. **Upgrade to this version** |
+| 0.0.60 | | 0.9.16 | 0.1.5 | Supported |
+| 0.0.59 | | 0.9.9 | 0.1.5 | **Not supported.** Do not install it, and do not upgrade to it |
+| 0.0.58 | | 0.9.7 | 0.1.5 | **Not supported.** Do not install it, and do not upgrade to it |
+| 0.0.57 | [1.3.0](../release-notes/1.3.0.md) | 0.8.28 | 0.1.1 | Supported |
+| 0.0.56 | | 0.8.10 | 0.1.1 | Supported |
+| 0.0.55 | | 0.8.5 | 0.1.1 | Supported |
+| 0.0.53 | | 0.7.5 | 0.0.73 | Supported |
+| 0.0.49 | | 0.4.34 | 0.0.70 | Supported |
+| 0.0.45 | | 0.4.6 | 0.0.68 | Supported |
+| 0.0.43 | | 0.3.44 | 0.0.65 | Supported |
+| 0.0.40 | | 0.3.15 | 0.0.59 | Supported |
+| 0.0.39 | | 0.3.8 | 0.0.59 | Supported |
 
 Three things to know about this table:
 
@@ -1111,7 +1113,7 @@ Three things to know about this table:
 - **A version is not supported only because the registry has it.** The
   registry also holds versions that are not in this table. Do not install a
   version, and do not upgrade to it, unless it is listed as supported.
-- **A supported release can have a gap that a later release closes**, so do
+- **A supported version can have a gap that a later version closes**, so do
   not stop below 0.0.60:
     - On 0.0.53 and earlier, a new organization with default settings does
       not become ready, because a chart it installs cannot be pulled. See
@@ -1120,7 +1122,7 @@ Three things to know about this table:
       cluster where `openbao.<apps-domain>` resolves to a public address. The
       organization then stays not ready. 0.0.60 closes this gap.
 
-The list of supported releases is the file `supported.yaml` in the GitHub
+The list of supported versions is the file `supported.yaml` in the GitHub
 repository `stakater/registry`. The GitHub account that has registry access can
 read that repository. Sign in to GitHub with it and open
 `https://github.com/stakater/registry/blob/main/supported.yaml`:
@@ -1134,19 +1136,19 @@ If that file and the table above differ, the file is right.
 
 ### Tested jumps
 
-An upgrade is tested as a jump from one release to another. These jumps were
+An upgrade is tested as a jump from one version to another. These jumps were
 tested in place, on `scobasic` clusters that install from the distribution
 registry:
 
 | From | To | Read first |
 |---|---|---|
 | 0.0.53 | 0.0.56 | [From 0.0.53 to 0.0.56](#from-0053-to-0056) |
-| 0.0.56 | 0.0.57 | [From 0.0.56 to 0.0.57](#from-0056-to-0057) |
-| 0.0.57 | 0.0.60 | [From 0.0.57 to 0.0.60](#from-0057-to-0060) |
+| 0.0.56 | 0.0.57 (release 1.3.0) | [From 0.0.56 to 0.0.57](#from-0056-to-0057) |
+| 0.0.57 (release 1.3.0) | 0.0.60 | [From 0.0.57 to 0.0.60](#from-0057-to-0060) |
 | 0.0.59 | 0.0.60 | [If the cluster already runs 0.0.58 or 0.0.59](#if-the-cluster-already-runs-0058-or-0059) |
-| 0.0.60 | 0.0.61 | [From 0.0.60 to 0.0.61](#from-0060-to-0061) |
+| 0.0.60 | 0.0.61 (release 1.4.0) | [From 0.0.60 to 0.0.61](#from-0060-to-0061) |
 
-To cross several releases, take these jumps one after the other, and check the
+To cross several versions, take these jumps one after the other, and check the
 result after each one. For a jump that is not in the table, for example from
 0.0.55, or from 0.0.49 or earlier, contact us before you upgrade.
 
@@ -1168,7 +1170,7 @@ the platform mesh off. Organization meshes were not part of the tests.
     applying the claim after the upgrade, see
     [Troubleshooting](#the-claim-reports-dnstype-is-byo).
 
-1. If the cluster runs a release below 0.0.57, read the
+1. If the cluster runs a version below 0.0.57, read the
    [Breaking Changes of Release 1.3.0](../release-notes/1.3.0.md#breaking-changes)
    and do what they list under "Before you upgrade". `ksp-system` 0.0.57
    carries the `kubestack-config` of that release, 0.8.28, and `kubestack-plus`
@@ -1196,8 +1198,8 @@ the platform mesh off. Organization meshes were not part of the tests.
 
     If it prints only the header line, you have no overrides. An override
     stays in force across the upgrade. A component whose version or values an
-    override sets keeps them, and does not follow the new release. For each
-    object in the list, decide whether the new release still needs it. To
+    override sets keeps them, and does not follow the new version. For each
+    object in the list, decide whether the new version still needs it. To
     remove an override, delete the object. To put it back, apply your file
     again.
 
@@ -1226,7 +1228,7 @@ the platform mesh off. Organization meshes were not part of the tests.
     Check that Helm has the new version: `helm list -n ksp-system` shows
     `crossplane-package-ksp-system-<version>` with the status `deployed`.
 
-    Treat the upgrade as one-way. Going back to an earlier release, with
+    Treat the upgrade as one-way. Going back to an earlier version, with
     `helm rollback` or with a lower `--version`, is not tested.
 
 1. After a few minutes, check the platform packages moved and are healthy, and
@@ -1313,35 +1315,29 @@ want the four objects removed.
 
 #### From 0.0.57 to 0.0.60
 
-Before the upgrade, protect the Postgres backup package. Run this directly
-before the `helm upgrade` command:
+This jump carries the breaking change of platform release 1.4.0, see its
+[release notes](../release-notes/index.md): the Postgres backup package moves
+to an Application of its own. Unprotected, the move deletes the Configuration
+`package-postgres-backup` with its definition, and with the definition every
+Postgres backup object (`xpostgresbackups.infrastructure.stakater.com`) on the
+cluster. On an installation from the registry, protect the package by hand.
+Run this directly before the `helm upgrade` command:
 
 ```bash
+oc get xpostgresbackups.infrastructure.stakater.com -A
 oc annotate configurations.pkg.crossplane.io package-postgres-backup \
   argocd.argoproj.io/sync-options=Prune=false,Delete=false
-oc get configurations.pkg.crossplane.io package-postgres-backup \
-  -o jsonpath='{.metadata.uid}{" "}{.metadata.annotations.argocd\.argoproj\.io/sync-options}{"\n"}'
 ```
 
-The second command prints the UID of the package and
-`Prune=false,Delete=false`. Keep the UID.
-
-0.0.60 moves this package to an Application of its own. Without the
-annotation, the jump deletes the Configuration `package-postgres-backup` with
-its definition and installs both again. Every Postgres backup object
-(`xpostgresbackups.infrastructure.stakater.com`) on the cluster is deleted
-with the definition. With the annotation, Argo CD leaves the package in place
-during the move.
-
-You do not remove the annotation afterwards: from 0.0.60 on, the platform sets
-it itself. If you decide not to upgrade, remove it with
-`oc annotate configurations.pkg.crossplane.io package-postgres-backup argocd.argoproj.io/sync-options-`.
+Keep the list the first command prints. Leave the annotation in place after
+the upgrade: from 0.0.60 on, the platform sets it itself.
 
 After the upgrade:
 
-- Run the second command again. It prints the same UID as before.
+- `oc get xpostgresbackups.infrastructure.stakater.com -A` lists the same
+  objects as before.
 - The Application `crossplane-package-postgres-backup` is new, and the
-  Application `operator-catalogs` is gone. Both belong to the release.
+  Application `operator-catalogs` is gone. Both belong to the new version.
 - The claim accepts `certificate.patchDefaultIngress` and
   `certificate.patchApiServer`, see
   [Keeping the default router and API server certificates](#keeping-the-default-router-and-api-server-certificates).
@@ -1384,7 +1380,7 @@ oc get kubestackconfig -A -o custom-columns='NAME:.metadata.name,AWS:.spec.param
 - `AWS` shows `true` or `<none>`: follow the [upgrade steps](#upgrade-steps).
 - `AWS` shows `false`: repair the cluster as described below, then upgrade.
 
-With `aws.enabled: false`, these two releases remove a part of the platform
+With `aws.enabled: false`, these two versions remove a part of the platform
 that the Vault of every organization needs. You see two things:
 
 ```bash
@@ -1454,7 +1450,7 @@ When the checks pass, continue with
 [From 0.0.60 to 0.0.61](#from-0060-to-0061).
 
 If the cluster had Postgres backups set up before it moved to 0.0.58 or
-0.0.59, check that they exist. The jump into these releases deleted the
+0.0.59, check that they exist. The jump into these versions deleted the
 Postgres backup package and installed it again, as described under
 [From 0.0.57 to 0.0.60](#from-0057-to-0060):
 

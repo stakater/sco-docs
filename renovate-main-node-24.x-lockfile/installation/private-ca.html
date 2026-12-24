@@ -8,7 +8,7 @@
         <link rel="canonical" href="https://docs.stakater.com/stakater-cloud-orchestrator/renovate-main-node-24.x-lockfile/installation/private-ca.html">
       
       
-        <link rel="prev" href="scobasic.html">
+        <link rel="prev" href="dns-and-certificates.html">
       
       
         <link rel="next" href="http-proxy.html">
@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.svg">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.3">
     
     
       
@@ -50,7 +50,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -59,7 +59,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-TTH1YYW5TX"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-TTH1YYW5TX",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-TTH1YYW5TX",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-TTH1YYW5TX"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-TTH1YYW5TX",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-TTH1YYW5TX",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>if("undefined"!=typeof __md_analytics){var consent=__md_get("__consent");consent&&consent.analytics&&__md_analytics()}</script>
   
@@ -3794,6 +3794,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="dns-and-certificates.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS and Certificates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -3877,6 +3905,23 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Trust your CA">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-a-cluster-with-a-hosted-control-plane" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On a cluster with a hosted control plane
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3993,6 +4038,51 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="DNS records">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#records-for-hosted-clusters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Records for hosted clusters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Records for hosted clusters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#switch-hosted-clusters-to-your-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switch hosted clusters to your DNS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#records-for-the-platform-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Records for the platform mesh
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -6814,6 +6904,23 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Trust your CA">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-a-cluster-with-a-hosted-control-plane" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On a cluster with a hosted control plane
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -6930,6 +7037,51 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="DNS records">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#records-for-hosted-clusters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Records for hosted clusters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Records for hosted clusters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#switch-hosted-clusters-to-your-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switch hosted clusters to your DNS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#records-for-the-platform-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Records for the platform mesh
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -6976,6 +7128,8 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 authority (CA): for example an internal PKI that your users and systems trust,
 but the public internet does not.</p>
 <p>Decide this <strong>before</strong> installing. Private-CA mode cannot be turned on later.</p>
+<p>For an overview of every certificate and DNS setting, with or without a private
+CA, see <a href="dns-and-certificates.html">DNS and Certificates</a>.</p>
 <h2 id="choose-how-certificates-reach-the-platform">Choose how certificates reach the platform<a class="headerlink" href="#choose-how-certificates-reach-the-platform" title="Permanent link">#</a></h2>
 <p>The platform needs certificates for its routers and its API server. With a
 private CA they reach it in one of two ways:</p>
@@ -7028,6 +7182,43 @@ private CA they reach it in one of two ways:</p>
 <li>The file holds one or more root certificates in PEM format. It must not hold a private key.</li>
 <li><code>ksp up</code> adds them to the cluster's trusted CA bundle. The nodes pick up the bundle without rebooting.</li>
 </ul>
+<h3 id="on-a-cluster-with-a-hosted-control-plane">On a cluster with a hosted control plane<a class="headerlink" href="#on-a-cluster-with-a-hosted-control-plane" title="Permanent link">#</a></h3>
+<p>If the cluster you install on is itself a hosted cluster, its control plane runs
+on another cluster, the hosting cluster. Check with:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>infrastructure<span class="w"> </span>cluster<span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span>CONTROL-PLANE:.status.controlPlaneTopology
+</code></pre></div>
+<p><code>External</code> means a hosted control plane. The trust of such a cluster cannot be
+changed from inside it: its proxy configuration is read-only, and its trusted CA
+bundle is copied from the <code>HostedCluster</code> on the hosting cluster. From <code>ksp</code>
+v2.11.1 on, <code>ksp up</code> detects this before it installs anything. It writes
+nothing, and stops with a message that names the steps below.</p>
+<p>Set the trust on the hosting cluster <strong>before</strong> you run <code>ksp up</code>. If you do not
+administer the hosting cluster, ask whoever does.</p>
+<ol>
+<li>
+<p>In the namespace of the <code>HostedCluster</code>, create a ConfigMap whose key
+   <code>ca-bundle.crt</code> holds your root CA:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>create<span class="w"> </span>configmap<span class="w"> </span>&lt;trust-bundle&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;hostedcluster-namespace&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-file<span class="o">=</span>ca-bundle.crt<span class="o">=</span>root-ca.pem
+</code></pre></div>
+<p>If the <code>HostedCluster</code> already names a ConfigMap in
+<code>.spec.additionalTrustBundle</code>, add your root CA to that ConfigMap instead,
+under the same key.</p>
+</li>
+<li>
+<p>Set <code>.spec.additionalTrustBundle.name</code> of the <code>HostedCluster</code> to the
+   ConfigMap. The nodes then trust your CA. This replaces the worker nodes.</p>
+</li>
+<li>Set <code>.spec.configuration.proxy.trustedCA.name</code> of the <code>HostedCluster</code> to the
+   same ConfigMap. The hosted cluster's proxy configuration then points at it,
+   and the ConfigMap is copied into <code>openshift-config</code> of the hosted cluster.</li>
+<li>When the worker nodes are back, run <code>ksp up</code> with the same <code>--trusted-ca</code>.
+   It finds your CA in the bundle and goes on.</li>
+</ol>
+<p>The API server certificate of such a cluster is also set on the
+<code>HostedCluster</code>, and the cluster rejects a change from inside. Add
+<code>patchApiServer: false</code> to the <code>certificate</code> block of the claim, see
+<a href="scobasic.html#keeping-the-default-router-and-api-server-certificates">Keeping the default router and API server certificates</a>.</p>
 <h2 id="option-1-a-clusterissuer">Option 1: a <code>ClusterIssuer</code><a class="headerlink" href="#option-1-a-clusterissuer" title="Permanent link">#</a></h2>
 <ol>
 <li>Choose a cert-manager <code>ClusterIssuer</code> backed by your CA. Either:<ul>
@@ -7043,6 +7234,9 @@ private CA they reach it in one of two ways:</p>
 <span class="w">  </span><span class="nt">clusterIssuer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;cluster-issuer&gt;</span>
 <span class="nt">dns</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">byo</span>
+<span class="nt">openshiftCluster</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">internal</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">baseDomain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;base&gt;</span><span class="w">   </span><span class="c1"># required with dns.type: byo, see DNS records</span>
 </code></pre></div>
 </li>
 <li>
@@ -7109,6 +7303,9 @@ intermediate CA certificates, without the root) and its private key.</p>
 <span class="w">  </span><span class="nt">privateCA</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">      </span><span class="c1"># no clusterIssuer: the certificate comes from the Secrets</span>
 <span class="nt">dns</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">byo</span>
+<span class="nt">openshiftCluster</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">internal</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">baseDomain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;base&gt;</span><span class="w">   </span><span class="c1"># required with dns.type: byo, see DNS records</span>
 </code></pre></div>
 <h3 id="what-ksp-up-checks">What <code>ksp up</code> checks<a class="headerlink" href="#what-ksp-up-checks" title="Permanent link">#</a></h3>
 <p>Before it applies the claims, <code>ksp up</code> checks both Secrets:</p>
@@ -7173,14 +7370,6 @@ a minute, without restarting.</p>
 <p>Find the second router's address with:</p>
 <div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>-n<span class="w"> </span>openshift-ingress<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>LoadBalancer
 </code></pre></div>
-<p>Each hosted cluster needs two more records, <code>api.&lt;cluster&gt;.&lt;base&gt;</code> and
-<code>*.apps.&lt;cluster&gt;.&lt;base&gt;</code>. The platform lists them, with their addresses, in
-<code>status.dns</code> of the cluster's infrastructure resource on the management cluster.
-A platform administrator reads them there; the project user's view of the cluster
-does not show them:</p>
-<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>openshiftclusters.infrastructure.stakater.com<span class="w"> </span>-A<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-o<span class="w"> </span>custom-columns<span class="o">=</span>CLUSTER:.metadata.name,RECORDS:.status.dns.records
-</code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Put records where the name is served</p>
 <ul>
@@ -7188,6 +7377,96 @@ does not show them:</p>
 <li>Many DNS consoles add the zone name for you. There, enter only the prefix, such as <code>api.mycluster</code>, not the full name.</li>
 </ul>
 </div>
+<h3 id="records-for-hosted-clusters">Records for hosted clusters<a class="headerlink" href="#records-for-hosted-clusters" title="Permanent link">#</a></h3>
+<p>With <code>dns.type: byo</code> the claim must name the domain for hosted OpenShift
+clusters, in <code>openshiftCluster.internal.baseDomain</code>. It is a domain whose
+records you can create; <code>&lt;base&gt;</code> works. The platform does not accept the claim
+without it, see
+<a href="scobasic.html#the-claim-reports-dnstype-is-byo"><code>scobasic</code> Installation</a>.</p>
+<p>Each hosted cluster needs two more records under that domain. With
+<code>baseDomain: &lt;base&gt;</code> they are <code>api.&lt;cluster&gt;.&lt;base&gt;</code> and
+<code>*.apps.&lt;cluster&gt;.&lt;base&gt;</code>. The platform lists them, with their addresses, in
+<code>status.dns</code> of the cluster's infrastructure resource on the management cluster.
+A platform administrator reads them there; the project user's view of the cluster
+does not show them:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>openshiftclusters.infrastructure.stakater.com<span class="w"> </span>-A<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>custom-columns<span class="o">=</span>CLUSTER:.metadata.name,RECORDS:.status.dns.records
+</code></pre></div>
+<h4 id="switch-hosted-clusters-to-your-dns">Switch hosted clusters to your DNS<a class="headerlink" href="#switch-hosted-clusters-to-your-dns" title="Permanent link">#</a></h4>
+<p><code>dns.type</code> and <code>aws.enabled</code> of the claim apply to the platform itself. They do
+not reach the settings for hosted OpenShift clusters, which create their DNS
+records in Amazon Route 53 and back up their control plane to Amazon S3 by
+default. On a cluster with <code>dns.type: byo</code>, switch both off with an override
+before the first hosted cluster is created:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apiextensions.crossplane.io/v1beta1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnvironmentConfig</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;cluster-name&gt;-crossplane-package-openshift-cluster-public-addon-env-override</span>
+<span class="w">  </span><span class="nt">labels</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">kubestack.stakater.com/config-scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">addon</span>
+<span class="w">    </span><span class="nt">kubestack.stakater.com/addon-name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crossplane-package-openshift-cluster-public</span>
+<span class="nt">data</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">SCOBASIC-OCP-VALUES</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">openshiftPublicClusterConfig:</span>
+<span class="w">      </span><span class="no">dns:</span>
+<span class="w">        </span><span class="no">type: byo</span>
+<span class="w">      </span><span class="no">etcdBackup:</span>
+<span class="w">        </span><span class="no">enabled: false</span>
+</code></pre></div>
+<ul>
+<li><code>&lt;cluster-name&gt;</code> is <code>spec.parameters.name</code> of the <code>KubeStackConfig</code> claim.</li>
+<li><code>dns.type: byo</code> makes each hosted cluster list its records in <code>status.dns</code>
+  instead of creating them in Route 53.</li>
+<li><code>etcdBackup.enabled: false</code> turns off the backup of each hosted cluster's
+  control plane to S3. Hosted clusters then have no such backup. Leave this
+  line out only if the cluster has <code>aws.enabled: true</code> and AWS credentials.</li>
+<li>Do not add a version key to this override. It would hold the package back.</li>
+</ul>
+<p>Apply it, then check that the setting arrived:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>hosted-cluster-dns-override.yaml
+oc<span class="w"> </span>get<span class="w"> </span>environmentconfig<span class="w"> </span>openshift-public-cluster-config<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.dns}{"\n"}'</span>
+</code></pre></div>
+<p>The output must show <code>"type":"byo"</code>.</p>
+<h3 id="records-for-the-platform-mesh">Records for the platform mesh<a class="headerlink" href="#records-for-the-platform-mesh" title="Permanent link">#</a></h3>
+<p>The platform mesh is off by default on <code>scobasic</code>. If you turn it on with
+<code>meshPlatform.enabled: true</code>, four of its names need a record of their own.
+Each points to the <code>LoadBalancer</code> address of its own Service, not to the second
+router:</p>
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Points to the <code>LoadBalancer</code> address of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mesh-signal-grpc-platform.public.&lt;base&gt;</code></td>
+<td>Service <code>mesh-platform-signal-lb</code> in <code>stakater-mesh-platform</code></td>
+</tr>
+<tr>
+<td><code>mesh-relay.public.&lt;base&gt;</code></td>
+<td>Service <code>mesh-platform-relay-lb</code> in <code>stakater-mesh-platform</code></td>
+</tr>
+<tr>
+<td><code>mesh-mgmt-grpc-platform.public.&lt;base&gt;</code></td>
+<td>Service <code>mesh-platform-lb</code> in <code>stakater-mesh-platform</code></td>
+</tr>
+<tr>
+<td><code>stunner.public.&lt;base&gt;</code></td>
+<td>Service <code>stunner</code> in <code>stakater-stunner</code></td>
+</tr>
+</tbody>
+</table>
+<p>Find the addresses with:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>-n<span class="w"> </span>stakater-mesh-platform<span class="w"> </span>mesh-platform-signal-lb<span class="w"> </span>mesh-platform-relay-lb<span class="w"> </span>mesh-platform-lb
+oc<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>-n<span class="w"> </span>stakater-stunner<span class="w"> </span>stunner
+</code></pre></div>
+<p>These names are more specific than <code>*.public.&lt;base&gt;</code>, so they take precedence
+over the wildcard. Without them the wildcard sends mesh traffic to the second
+router, which cannot serve it: machines cannot join a private network, although
+the mesh components on the cluster look healthy. If a Service is created again
+and gets a different address, change its record.</p>
 <h2 id="clients">Clients<a class="headerlink" href="#clients" title="Permanent link">#</a></h2>
 <p>Clients that talk to the cluster must trust your root CA:</p>
 <ul>
@@ -7883,7 +8162,7 @@ does not show them:</p>
           </form>
         </aside>
       </div>
-      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout(function(){document.querySelector("[data-md-component=consent]").hidden=!1},250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map(function(e){return[e,!0]}))),location.hash="",location.reload()})</script>
     
     
       

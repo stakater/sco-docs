@@ -23,11 +23,15 @@ Check the version your cluster runs with:
 oc get clusterversion version -o jsonpath='{.status.desired.version}{"\n"}'
 ```
 
-!!! warning "`ksp up` currently checks for 4.21 or 4.22 on every variant"
-    The recommended `ksp` version (see [KubeStack+ CLI](#kubestack-cli-ksp)) stops
-    with an `OpenShift Version Mismatch` error on any other minor, including for
-    `scobasic`. On a `scobasic` cluster running an earlier supported version, add
-    `--skip-openshift-version-check` to `ksp up`.
+Before it applies the claims, `ksp up` compares the cluster's OpenShift minor
+with the minors the platform release declares support for (4.21 and 4.22). What
+happens on another minor depends on the variant:
+
+- **`hosting`**: `ksp up` stops with an `OpenShift Version Mismatch` error.
+- **`scobasic`**: `ksp` v2.8.5 and later print a warning and continue, because
+  this variant installs neither ODF nor OpenShift Virtualization. v2.7.1 to
+  v2.8.4 stop here as well: with those versions, add
+  `--skip-openshift-version-check` to `ksp up`.
 
 ### Which variant are you installing?
 
@@ -81,22 +85,54 @@ The only things provided up front are a base cluster with enough capacity (see a
 ### KubeStack+ CLI (`ksp`)
 
 The `ksp` CLI is publicly downloadable. Builds are available for **Linux x86_64**,
-**macOS arm64** (Apple Silicon), and **Windows x86_64**.
+**Linux arm64** (from v2.14.0), **macOS arm64** (Apple Silicon), and **Windows x86_64**.
 
 Each `ksp` release installs one specific platform release, and only some of those are
-available from the customer distribution registry, so use a supported version:
+available from the customer distribution registry, so use a supported version. A
+platform release is a version of the `ksp-system` chart. The other installation pages
+name releases by that number, for example "`ksp-system` 0.0.60 or later".
 
-| `ksp` version | Customer install |
-|---|---|
-| **v2.13.0** (recommended) | Supported for the brownfield (`scobasic`) variant. Passes the OpenShift cluster-wide proxy to the platform, see [Installing Behind an HTTP Proxy](http-proxy.md) |
-| v2.12.1 | Supported for the brownfield (`scobasic`) variant. Installs the same platform release as v2.13.0, but does not pass a cluster-wide proxy to the platform |
-| v2.9.0 – v2.12.0 | Supported for the brownfield (`scobasic`) variant, but not recommended for new installs: they install older platform releases. v2.9.0 or later is needed for a [private CA with certificate files](private-ca.md#option-2-certificate-files) |
-| v2.8.0 – v2.8.13, v2.7.1 | Supported for the brownfield (`scobasic`) variant, but not recommended for new installs. See [Older v2.8 releases](#older-v28-releases) |
-| v2.6.0, v2.7.0 | **Not supported** — the platform release they install is not in the distribution registry, and `ksp up` fails partway through |
-| v2.5.0 and earlier | Install an older platform release. Use the recommended version for new installs |
+| `ksp` version | Installs `ksp-system` | Customer install |
+|---|---|---|
+| **v3.0.3** (recommended) | 0.0.61 | Supported for the brownfield (`scobasic`) variant. Installs the newest supported platform release. The distribution registry is the default, so the registry-secret file needs no `profile` line. `ksp up` also stops before it changes anything when the claim's `variant` or a registry address in your files does not fit that registry. See [Prepare Registry Credentials](openshift.md#step-3-prepare-registry-credentials) |
+| v3.0.0 – v3.0.2 | 0.0.60 | Supported for the brownfield (`scobasic`) variant, but not recommended for new installs: they install an older platform release. Like v3.0.3, they use the distribution registry by default and check your files against it before they change anything |
+| v2.14.1 – v2.14.3 | 0.0.60 | Supported for the brownfield (`scobasic`) variant, but not recommended for new installs: they install an older platform release, the same as v3.0.0 – v3.0.2. The registry-secret file needs the `profile: distribution` line |
+| v2.14.0 | 0.0.57 | Supported for the brownfield (`scobasic`) variant, but not recommended for new installs: it installs an older platform release. First version with a Linux arm64 build |
+| v2.13.0 | 0.0.57 | Supported for the brownfield (`scobasic`) variant, but not recommended for new installs: it installs an older platform release. First version that passes the OpenShift cluster-wide proxy to the platform, see [Installing Behind an HTTP Proxy](http-proxy.md) |
+| v2.12.1 | 0.0.57 | Supported for the brownfield (`scobasic`) variant. Installs the same platform release as v2.13.0, but does not pass a cluster-wide proxy to the platform |
+| v2.9.0 – v2.12.0 | 0.0.53 (v2.9.0 – v2.9.8), 0.0.55 (v2.9.9), 0.0.56 (v2.9.10 – v2.12.0) | Supported for the brownfield (`scobasic`) variant, but not recommended for new installs: they install older platform releases. v2.9.0 or later is needed for a [private CA with certificate files](private-ca.md#option-2-certificate-files). See [Older v2.9 releases](#older-v29-releases) |
+| v2.8.0 – v2.8.13, v2.7.1 | 0.0.43 (v2.7.1 – v2.8.2), 0.0.45 (v2.8.3 – v2.8.7), 0.0.49 (v2.8.8 – v2.8.13) | Supported for the brownfield (`scobasic`) variant, but not recommended for new installs. See [Older v2.8 releases](#older-v28-releases) |
+| v2.6.0, v2.7.0 | 0.0.42 | **Not supported** — the platform release they install is not in the distribution registry, and `ksp up` fails partway through |
+| v2.5.0 and earlier | 0.0.40 or older | Install an older platform release. Use the recommended version for new installs |
 
 A newer `ksp` is not automatically supported: check this table, or ask Stakater, before
 you upgrade the CLI.
+
+`ksp update` only replaces the `ksp` binary on your machine with a release you
+choose. It does not upgrade the platform on a cluster: for that, see
+[Upgrading the platform](scobasic.md#upgrading-the-platform).
+
+To see which platform release a cluster runs, list the `ksp-system` Helm release.
+The `CHART` column shows `crossplane-package-ksp-system-<version>`:
+
+```bash
+helm list -n ksp-system
+```
+
+#### Older v2.9 releases
+
+These releases still install a supported platform release, but on two of those
+platform releases a new organization does not become ready. `ksp-system` 0.0.56
+and later have neither problem:
+
+- **v2.9.0 – v2.9.8** install `ksp-system` 0.0.53. The organization stays
+  `READY False` because a chart pull fails with `403`. See
+  [Verify the Organization](../service-provider-guide/organizations/creating-organizations.md#step-2-verify-the-organization).
+- **v2.9.9** installs `ksp-system` 0.0.55. An organization becomes ready only
+  with `bao.enabled: false`, that is, without a Vault of its own.
+
+If an existing installation runs one of these, upgrade the platform. See
+[Upgrading the platform](scobasic.md#upgrading-the-platform).
 
 #### Older v2.8 releases
 
@@ -119,7 +155,7 @@ Set `KSP_VERSION` to the recommended version from the table, then download the a
 for your platform, verify it, and put `ksp` on your `PATH`:
 
 ```bash
-KSP_VERSION=<recommended version from the table>   # for example v2.13.0
+KSP_VERSION=<recommended version from the table>   # for example v3.0.3
 BASE=https://kubestackspluscli.blob.core.windows.net/releases/$KSP_VERSION
 curl -fLO "$BASE/kubestackplus-cli_${KSP_VERSION#v}_checksums.txt"
 
@@ -128,6 +164,12 @@ curl -fLO "$BASE/ksp_linux_x86_64.tar.gz"
 sha256sum --ignore-missing -c "kubestackplus-cli_${KSP_VERSION#v}_checksums.txt"
 tar -xzf ksp_linux_x86_64.tar.gz
 sudo mv bin/linux_amd64/ksp /usr/local/bin/ksp
+
+# Linux (arm64), v2.14.0 or later
+curl -fLO "$BASE/ksp_linux_arm64.tar.gz"
+sha256sum --ignore-missing -c "kubestackplus-cli_${KSP_VERSION#v}_checksums.txt"
+tar -xzf ksp_linux_arm64.tar.gz
+sudo mv bin/linux_arm64/ksp /usr/local/bin/ksp
 
 # macOS (Apple Silicon)
 curl -fLO "$BASE/ksp_darwin_arm64.tar.gz"
@@ -143,8 +185,9 @@ ksp version
 On Windows, download `$BASE/ksp_windows_x86_64.zip`, extract it, and add the
 `bin\windows_amd64` folder containing `ksp.exe` to your `PATH`.
 
-The same Linux binary is also published as a container image,
+The Linux x86_64 binary is also published as a container image,
 `ghcr.io/stakater/kubestackplus-cli:<version>`, with `ksp` at `/usr/local/bin/ksp`.
+The image holds `ksp` only, not the tools below.
 
 ### oc / kubectl
 
@@ -153,6 +196,26 @@ The same Linux binary is also published as a container image,
 oc version
 oc whoami
 ```
+
+`ksp up` calls `kubectl`, not `oc`, so `kubectl` must be on your `PATH` as well:
+
+```bash
+kubectl version --client
+```
+
+### Helm
+
+`ksp up` runs `helm` on your machine to install the first charts, and you use
+it again to [upgrade the platform](scobasic.md#upgrading-the-platform). Install
+Helm 3, version 3.18 or later:
+
+```bash
+helm version --short
+```
+
+From v2.10.0, `ksp up` checks the Helm version before it changes anything and
+stops on an older one, because older versions cannot pull the platform's
+charts. See [Pre-flight checks](openshift.md#pre-flight-checks).
 
 ## Network Requirements
 
@@ -195,6 +258,7 @@ See [OpenShift Installation](openshift.md) for example claim files.
 - [ ] OpenShift cluster on bare metal at a [supported version](#openshift-version) for your variant
 - [ ] Cluster administrator access
 - [ ] `ksp` CLI installed and on PATH
+- [ ] `kubectl` and [Helm](#helm) 3.18 or later installed and on PATH
 - [ ] `oc` authenticated to the cluster
 - [ ] Wildcard DNS configured
 - [ ] ACME DNS-01 credentials or a CA key pair ready for the certificate issuer (`ClusterIssuer`) you create after installing, or, with a private CA, the [certificate installed as files](private-ca.md#option-2-certificate-files)
@@ -203,6 +267,7 @@ See [OpenShift Installation](openshift.md) for example claim files.
 - [ ] `KubeStackConfig` claim file prepared
 - [ ] `KubeStackPlus` claim file prepared
 - [ ] Minimum compute and storage capacity available
+- [ ] For `scobasic`: a default StorageClass on the cluster, see [Storage](scobasic.md#storage)
 
 ## What's Next?
 

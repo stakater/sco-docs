@@ -217,11 +217,6 @@
     "aliases": []
   },
   {
-    "version": "docs-dns-and-certificates-reference",
-    "title": "docs-dns-and-certificates-reference",
-    "aliases": []
-  },
-  {
     "version": "docs-clusterissuer-after-install",
     "title": "docs-clusterissuer-after-install",
     "aliases": []

@@ -82,6 +82,7 @@ nav:
           - installation/footprint.md
           - installation/openshift.md
           - installation/scobasic.md
+          - installation/dns-and-certificates.md
           - installation/private-ca.md
           - installation/http-proxy.md
           - installation/branded-urls.md

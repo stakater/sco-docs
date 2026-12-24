@@ -9,7 +9,7 @@
     {
       "from": null,
       "supported": true,
-      "notes": "From the previous platform release: kubestack-config 0.8.28 and kubestack-plus 0.1.2. Do the check in breakingChanges[].before first. Where it fails, upgrade to kubestack-config 0.8.30 first, then to this release."
+      "notes": "From the previous platform release: kubestack-config 0.8.28 and kubestack-plus 0.1.2. Do the check in breakingChanges[].before first. Where it fails, upgrade to kubestack-config 0.8.30 first, then to this release. On an installation from the distribution registry, this release is crossplane-package-ksp-system 0.0.61: from 0.0.57 (release 1.3.0), upgrade the chart to 0.0.60 first, then to 0.0.61, and where the check fails set the annotation by hand before the step to 0.0.60 (see breakingChanges[].before)."
     }
   ],
   "components": [
@@ -576,7 +576,8 @@
         "Note the objects you have: kubectl get xpostgresbackups -A.",
         "kubectl get configurations.pkg.crossplane.io package-postgres-backup -o jsonpath='{.metadata.annotations.argocd\\.argoproj\\.io/sync-options}'",
         "If it prints Prune=false,Delete=false, upgrade to this release.",
-        "If it prints nothing, upgrade to kubestack-config 0.8.30 first and keep kubestack-plus at 0.1.2, run the check again until it prints the value, then upgrade to this release."
+        "If it prints nothing, upgrade to kubestack-config 0.8.30 first and keep kubestack-plus at 0.1.2, run the check again until it prints the value, then upgrade to this release.",
+        "On an installation from the distribution registry, no version of crossplane-package-ksp-system carries kubestack-config 0.8.30. If the check prints nothing there, set the annotation directly before you upgrade the chart: kubectl annotate configurations.pkg.crossplane.io package-postgres-backup argocd.argoproj.io/sync-options=Prune=false,Delete=false. Run the check again: it prints Prune=false,Delete=false. Do not remove the annotation afterwards; from this release on, the platform sets it itself."
       ],
       "after": [
         "kubectl get configurations.pkg.crossplane.io package-postgres-backup shows it installed and healthy.",

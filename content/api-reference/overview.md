@@ -16,6 +16,7 @@ User-facing APIs designed for cloud users — developers, team leads, and organi
 | [IAM User](public-apis/iam-user.md) | `iam.cloud.stakater.com/v1` | `User` | Organisation user identity |
 | [IAM Group](public-apis/iam-group.md) | `iam.cloud.stakater.com/v1` | `Group` | Organisation group with optional membership management |
 | [OpenShift Cluster](public-apis/openshift-cluster.md) | `kubernetes.cloud.stakater.com/v1` | `OpenShiftCluster` | Managed OpenShift hosted cluster |
+| [OpenShift Node Pool](public-apis/openshift-node-pool.md) | `kubernetes.cloud.stakater.com/v1` | `OpenShiftNodePool` | Additional pool of worker nodes for an OpenShift cluster |
 | [Virtual Machine](public-apis/virtual-machine.md) | `compute.cloud.stakater.com/v1` | `VirtualMachine` | Virtual machine with predefined flavours and instance types |
 | [S3 Bucket](public-apis/s3-bucket.md) | `storage.cloud.stakater.com/v1` | `S3Bucket` | S3-compatible object storage bucket backed by NooBaa |
 | [Postgres](public-apis/postgres.md) | `database.cloud.stakater.com/v1` | `Postgres` | PostgreSQL database backed by CloudNativePG |

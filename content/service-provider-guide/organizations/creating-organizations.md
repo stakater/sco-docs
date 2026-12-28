@@ -170,6 +170,7 @@ kubectl describe organizations.infrastructure.stakater.com -n kcp-sco-orgs acme-
 
 ## What's Next?
 
-- [Keycloak Realms](keycloak-realms.md) — Configure SSO and identity federation for the organization
+- [Settings and Responsibilities](organization-settings.md) — What each setting does and what you stay responsible for
+- [Organization Identity](keycloak-realms.md) — How the organization's sign-in is isolated, and how its administrators connect a company identity provider
 - [Project Architecture](../projects/project-architecture.md) — How projects are structured within an organization
 - [Create Project](../../how-to-guides/user/create-project.md) — Create projects for organization users

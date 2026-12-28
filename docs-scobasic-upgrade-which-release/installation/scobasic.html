@@ -8788,17 +8788,6 @@ Read that page first, then follow the steps below.</p>
 <h3 id="upgrade-steps">Upgrade steps<a class="headerlink" href="#upgrade-steps" title="Permanent link">#</a></h3>
 <ol>
 <li>
-<p>If the claim has <code>dns.type: byo</code>, check that it names the domain for hosted
-   OpenShift clusters. From <code>ksp-system</code> 0.0.53 on the platform requires it:</p>
-<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>kubestackconfig<span class="w"> </span>-A<span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span><span class="s1">'NAME:.metadata.name,DNS:.spec.parameters.dns.type,HOSTED-CLUSTER-DOMAIN:.spec.parameters.openshiftCluster.internal.baseDomain'</span>
-</code></pre></div>
-<p>If <code>DNS</code> is <code>byo</code> and <code>HOSTED-CLUSTER-DOMAIN</code> is <code>&lt;none&gt;</code>, add
-<code>openshiftCluster.internal.baseDomain</code> to the claim before you upgrade, see
-<a href="#certificates-and-dns">Certificates and DNS</a>. Otherwise, the platform stops
-applying the claim after the upgrade, see
-<a href="#the-claim-reports-dnstype-is-byo">Troubleshooting</a>.</p>
-</li>
-<li>
 <p>Save the state before the upgrade, so that you can compare afterward:</p>
 <div class="highlight"><pre><span></span><code>helm<span class="w"> </span>list<span class="w"> </span>-n<span class="w"> </span>ksp-system
 oc<span class="w"> </span>get<span class="w"> </span>configurations.pkg.crossplane.io<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>ksp-system

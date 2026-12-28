@@ -4228,6 +4228,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#before-every-jump" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before every jump
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#from-0053-to-0056" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6819,6 +6830,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#before-every-jump" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before every jump
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#from-0053-to-0056" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7090,6 +7112,16 @@ result after each one. For a jump that is not in the table, for example from
 <p>The test clusters had <code>aws.enabled: false</code> in the <code>KubeStackConfig</code> claim and
 the platform mesh off. Organization meshes were not part of the tests.</p>
 <h2 id="what-each-jump-needs">What each jump needs<a class="headerlink" href="#what-each-jump-needs" title="Permanent link">#</a></h2>
+<h3 id="before-every-jump">Before every jump<a class="headerlink" href="#before-every-jump" title="Permanent link">#</a></h3>
+<p>If the claim has <code>dns.type: byo</code>, check that it names the domain for hosted
+OpenShift clusters. From <code>ksp-system</code> 0.0.53 on the platform requires it:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>kubestackconfig<span class="w"> </span>-A<span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span><span class="s1">'NAME:.metadata.name,DNS:.spec.parameters.dns.type,HOSTED-CLUSTER-DOMAIN:.spec.parameters.openshiftCluster.internal.baseDomain'</span>
+</code></pre></div>
+<p>If <code>DNS</code> is <code>byo</code> and <code>HOSTED-CLUSTER-DOMAIN</code> is <code>&lt;none&gt;</code>, add
+<code>openshiftCluster.internal.baseDomain</code> to the claim before you upgrade, see
+<a href="../installation/scobasic.html#certificates-and-dns">Certificates and DNS</a>.
+Otherwise, the platform stops applying the claim after the upgrade, see
+<a href="../installation/scobasic.html#the-claim-reports-dnstype-is-byo">Troubleshooting</a>.</p>
 <p>If the cluster runs a version below 0.0.57, first read the
 <a href="1.3.0.html#breaking-changes">Breaking Changes of Release 1.3.0</a> and do what they
 list under "Before you upgrade". <code>ksp-system</code> 0.0.57 carries the

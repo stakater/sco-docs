@@ -122,7 +122,9 @@
   {
     "version": "docs-scobasic-upgrade-which-release",
     "title": "docs-scobasic-upgrade-which-release",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-sa-9358-admin-sign-in",
@@ -212,9 +214,7 @@
   {
     "version": "docs-handover-batch",
     "title": "docs-handover-batch",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-footprint-headroom-rule",

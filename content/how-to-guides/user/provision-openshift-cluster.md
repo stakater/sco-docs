@@ -344,3 +344,4 @@ If `ip` stays empty in the status, the platform has not assigned a public addres
 - [Create a Project](create-project.md) - Create projects for teams on the new cluster
 - [Create an IAM Group](create-iam-group.md) - Set up group-based access to the cluster
 - [Provision a Virtual Machine](provision-virtual-machine.md) - Deploy VMs alongside your cluster
+- [Add a Node Pool to an OpenShift Cluster](add-openshift-node-pool.md) - Add nodes of another size, or scale a node pool

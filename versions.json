@@ -122,9 +122,7 @@
   {
     "version": "docs-scobasic-verify-and-troubleshooting",
     "title": "docs-scobasic-verify-and-troubleshooting",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-scobasic-upgrade-which-release",
@@ -144,7 +142,9 @@
   {
     "version": "docs-release-notes-1.3.0-customer-install",
     "title": "docs-release-notes-1.3.0-customer-install",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-release-notes-next-eso-default",

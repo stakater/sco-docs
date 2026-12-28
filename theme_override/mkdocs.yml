@@ -95,6 +95,7 @@ nav:
       - Release Notes:
           - release-notes/index.md
           - release-notes/1.3.0.md
+          - release-notes/scobasic-upgrades.md
           - release-notes/versioning.md
           - release-notes/release-data.md
       - Platform Configuration APIs:

@@ -10,6 +10,7 @@ The documentation site has its own version; the URLs below point to the latest. 
 - [Release index (JSON)](https://docs.stakater.com/stakater-cloud-orchestrator/latest/release-notes/index.json): machine-readable list of releases; each entry links its release file
 - [Release 1.3.0](https://docs.stakater.com/stakater-cloud-orchestrator/latest/release-notes/1.3.0.html): released 2026-11-30, carried by kubestack-config 0.8.28 and kubestack-plus 0.1.2
 - [Release 1.3.0 (JSON)](https://docs.stakater.com/stakater-cloud-orchestrator/latest/release-notes/1.3.0.json): the same content, status released
+- [Upgrading scobasic between versions](https://docs.stakater.com/stakater-cloud-orchestrator/latest/release-notes/scobasic-upgrades.html): which version to upgrade to, tested upgrades and what each one needs
 - [Release data format](https://docs.stakater.com/stakater-cloud-orchestrator/latest/release-notes/release-data.html): fields of the JSON files, with JSON Schemas
 - [Versioning policy](https://docs.stakater.com/stakater-cloud-orchestrator/latest/release-notes/versioning.html): how platform and package versions move, and what counts as breaking
 

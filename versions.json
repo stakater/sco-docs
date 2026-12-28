@@ -152,9 +152,7 @@
   {
     "version": "docs-provider-identity-pages-match-api",
     "title": "docs-provider-identity-pages-match-api",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-prereq-no-preinstalled-eso",
@@ -219,7 +217,9 @@
   {
     "version": "docs-handover-batch",
     "title": "docs-handover-batch",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-footprint-headroom-rule",

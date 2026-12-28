@@ -100,11 +100,6 @@
     "aliases": []
   },
   {
-    "version": "docs-vm-cloud-init-vault",
-    "title": "docs-vm-cloud-init-vault",
-    "aliases": []
-  },
-  {
     "version": "docs-versioning-and-upgrades",
     "title": "docs-versioning-and-upgrades",
     "aliases": []

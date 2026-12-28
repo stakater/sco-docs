@@ -122,7 +122,9 @@
   {
     "version": "docs-scobasic-verify-and-troubleshooting",
     "title": "docs-scobasic-verify-and-troubleshooting",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-scobasic-upgrade-which-release",
@@ -197,9 +199,7 @@
   {
     "version": "docs-installer-versions-and-preflight",
     "title": "docs-installer-versions-and-preflight",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-installation",

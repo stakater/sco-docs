@@ -62,7 +62,10 @@ spec:
 | `parameters.storageSize` | `medium` (30 Gi) | Storage size: `small` (10 Gi), `medium` (30 Gi), `large` (50 Gi), `xlarge` (100 Gi) |
 | `parameters.connection` | `private` | Network access: `private` (no external IP) or `public` (LoadBalancer Service) |
 | `parameters.sshPublicKey.data` | — | Base64-encoded SSH public key for VM access |
-| `parameters.cloudInit.userData` | — | Cloud-init `userData` script injected into the VM |
+| `parameters.cloudInit.userData` | — | Cloud-init `userData` script injected into the VM. Stored in the claim as plain text |
+| `parameters.cloudInit.secretPath` | — | Path to cloud-init user data stored in your organisation's Vault, under your project's folder (requires a Vault). See [Keep the User Data in Your Vault](#keep-the-user-data-in-your-vault) |
+
+`cloudInit.userData` and `cloudInit.secretPath` are mutually exclusive.
 
 ### Step 3: Add SSH Key and Network Options
 
@@ -122,6 +125,96 @@ spec:
         runcmd:
           - systemctl enable --now sshd
 ```
+
+!!! warning
+    Anything you put in `cloudInit.userData` is stored in the claim and is **readable by anyone who can read the claim**. If the user data holds a password, a token or a private key, store it in your Vault and use `cloudInit.secretPath` instead. See [Keep the User Data in Your Vault](#keep-the-user-data-in-your-vault).
+
+#### Keep the User Data in Your Vault
+
+Use this route whenever the user data holds a password, a token or a key. The user data lives in your project's folder in the Vault, and the claim names only its location. It never appears in the claim.
+
+**Where it goes.** The claim's `cloudInit.secretPath` is always **relative to your project folder**:
+
+| You write in the claim | The platform reads |
+|------------------------|--------------------|
+| `secretPath: linux/web` | `stakater/projects/acme-my-project/linux/web` |
+
+- The mount is `stakater` and the project folder is `projects/<organisation>-<project>`. The project page shows it as the **Vault folder**.
+- The entry must have a property named exactly `userdata`. Its value is the whole cloud-init file as **plain text**, not base64. An entry without that property makes the claim report that the user data did not load.
+- Each segment of a path starts with a letter or a digit and may contain letters, digits, `.`, `_` and `-`. Segments are separated by `/`. A path cannot start with `/` or contain `..` or empty segments, and it can be at most 256 characters. A claim with any other path is rejected, so a path outside your project folder cannot be named.
+- `cloudInit.secretPath` and `cloudInit.userData` are mutually exclusive. A claim that sets both is rejected.
+- This route requires a Vault on your organisation.
+
+**1. Prepare the cloud-init file.** Save it as `cloud-init.yaml`. It starts with `#cloud-config`, as inline user data does:
+
+```yaml
+#cloud-config
+write_files:
+  - path: /etc/myapp/api-token
+    permissions: "0600"
+    content: |
+      <your-api-token>
+runcmd:
+  - systemctl enable --now sshd
+```
+
+**2. Sign in to the Vault** with a project role that can write, as described in [Access Your Organisation's Vault](access-vault.md). A read-only role cannot create the entry.
+
+**3. Store the file** at `projects/acme-my-project/linux/web` with the key `userdata`.
+
+**Web UI:** open **Secrets engines** → `stakater` → **Create secret**. Set **Path for this secret** to `projects/acme-my-project/linux/web`, add the key `userdata`, paste the whole file as the value, and save. If your project page shows an **Add a secret** link, it opens this form with the project folder already filled in.
+
+**CLI:**
+
+```bash
+export BAO_ADDR=https://bao.acme.mesh.example.com
+bao login -method=oidc role=acme-my-project-rw
+bao kv put -mount=stakater projects/acme-my-project/linux/web userdata=@cloud-init.yaml
+```
+
+**4. Point the claim at it.** Remove any `cloudInit.userData`.
+
+```yaml
+apiVersion: compute.cloud.stakater.com/v1
+kind: VirtualMachine
+metadata:
+  name: demo-virtual-machine
+spec:
+  parameters:
+    flavour: fedora
+    instanceType: o1.small
+    connection: private
+    sshPublicKey:
+      data: <base64-encoded-ssh-public-key>
+    cloudInit:
+      secretPath: linux/web
+```
+
+**5. Check that it loaded.** After you [apply the claim](#step-5-apply-the-claim), its status reports where the user data came from and whether it arrived:
+
+```bash
+kubectl get virtualmachine demo-virtual-machine -o jsonpath='{.status.cloudInit}'
+```
+
+```text
+{"message":"User data loaded…","ready":true,"secretPath":"stakater/projects/acme-my-project/linux/web","secretStore":"acme-bao","source":"openbao"}
+```
+
+The messages name the Vault by its product name, OpenBao. They are shortened here:
+
+| `message` | Meaning |
+|-----------|---------|
+| `User data loaded…` | The user data arrived and the VM starts with it |
+| `Loading the user data…` | Still being copied; check again shortly |
+| `Not loaded: the user data could not be read…` | The Vault entry could not be read, most often because it does not exist yet, the `userdata` property is missing or the path is wrong. The VM does not start until it loads |
+| `Not refreshed: the user data can no longer be read…` | The user data loaded earlier, and the entry has since been removed or can no longer be read. The VM keeps the user data it loaded |
+| `Not loaded: … OpenBao is not available…` | Your organisation's Vault is turned off, or it is still starting. Ask your platform administrator to enable it, or supply the user data inline with `cloudInit.userData` |
+
+!!! note
+    The VM waits for its user data: it does not start without it. If the entry is not in the Vault yet when you apply the claim, store it afterwards. The platform keeps trying to read it, and the VM starts by itself, with no change to the claim.
+
+!!! note
+    cloud-init reads the user data when the VM starts for the first time. The platform refreshes its copy hourly, but do not rely on a later edit reaching a VM that has already booted. Use the updated entry for new VMs.
 
 ### Step 5: Apply the Claim
 

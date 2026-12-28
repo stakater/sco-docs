@@ -112,7 +112,9 @@
   {
     "version": "docs-start-fresh-and-uninstall",
     "title": "docs-start-fresh-and-uninstall",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-screenshots-s06-idp",
@@ -167,9 +169,7 @@
   {
     "version": "docs-platform-configuration-overrides",
     "title": "docs-platform-configuration-overrides",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-org-access-platform-api-over-mesh",

@@ -3097,6 +3097,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../../how-to-guides/user/add-openshift-node-pool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Add a Node Pool to an OpenShift Cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-to-guides/user/connect-to-openshift-cluster.html" class="md-nav__link">
         
   
@@ -5881,6 +5909,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../public-apis/openshift-node-pool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift Node Pool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../public-apis/virtual-machine.html" class="md-nav__link">
         
   
@@ -7346,31 +7402,20 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </thead>
 <tbody>
 <tr>
-<td><code>cloudInit.user</code></td>
-<td><code>string</code></td>
-<td><code>cloud-user</code></td>
-<td>Default user for cloud-init</td>
-</tr>
-<tr>
-<td><code>cloudInit.password</code></td>
-<td><code>string</code></td>
-<td>—</td>
-<td>Password for the default user</td>
-</tr>
-<tr>
-<td><code>cloudInit.passwordExpire</code></td>
-<td><code>boolean</code></td>
-<td><code>false</code></td>
-<td>Whether the password should expire</td>
-</tr>
-<tr>
 <td><code>cloudInit.userData</code></td>
 <td><code>string</code></td>
 <td>—</td>
-<td>Custom cloud-init <code>userData</code> (overrides <code>user</code>/<code>password</code>)</td>
+<td>Cloud-init <code>userData</code>, written into the virtual machine as plain text. Mutually exclusive with <code>cloudInit.secretRef</code></td>
+</tr>
+<tr>
+<td><code>cloudInit.secretRef.name</code></td>
+<td><code>string</code></td>
+<td>—</td>
+<td>Name of a Secret in the virtual machine's namespace that holds the cloud-init user data under the key <code>userdata</code>. The virtual machine does not start until the Secret exists, and starts by itself once it does. Mutually exclusive with <code>cloudInit.userData</code></td>
 </tr>
 </tbody>
 </table>
+<p>Use <code>secretRef</code> for user data that holds credentials: it keeps them out of the virtual machine's definition. The fields <code>cloudInit.user</code>, <code>cloudInit.password</code> and <code>cloudInit.passwordExpire</code> are no longer part of the API. They never had an effect; set users and passwords in the user data itself.</p>
 <h3 id="ssh-public-key">SSH Public Key<a class="headerlink" href="#ssh-public-key" title="Permanent link">#</a></h3>
 <table>
 <thead>

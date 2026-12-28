@@ -11,7 +11,7 @@
         <link rel="prev" href="connect-identity-provider.html">
       
       
-        <link rel="next" href="connect-to-openshift-cluster.html">
+        <link rel="next" href="add-openshift-node-pool.html">
       
       
         
@@ -3180,10 +3180,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#required-parameters" class="md-nav__link">
+  <a href="#the-cluster-name" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Required Parameters
+        The Cluster Name
       
     </span>
   </a>
@@ -3212,6 +3212,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     <span class="md-ellipsis">
       
         Optional Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choosing-a-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a Version
       
     </span>
   </a>
@@ -3279,6 +3290,39 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
+  <a href="#upgrade-a-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upgrade a Cluster
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#publish-an-application-from-a-private-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publish an Application from a Private Cluster
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-the-claim-is-refused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If the Claim Is Refused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#whats-next" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3293,6 +3337,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="add-openshift-node-pool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Add a Node Pool to an OpenShift Cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -6087,6 +6159,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../../api-reference/public-apis/openshift-node-pool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift Node Pool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../api-reference/public-apis/virtual-machine.html" class="md-nav__link">
         
   
@@ -6863,10 +6963,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#required-parameters" class="md-nav__link">
+  <a href="#the-cluster-name" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Required Parameters
+        The Cluster Name
       
     </span>
   </a>
@@ -6895,6 +6995,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     <span class="md-ellipsis">
       
         Optional Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choosing-a-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a Version
       
     </span>
   </a>
@@ -6962,6 +7073,39 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
+  <a href="#upgrade-a-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Upgrade a Cluster
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#publish-an-application-from-a-private-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publish an Application from a Private Cluster
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-the-claim-is-refused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If the Claim Is Refused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#whats-next" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6990,7 +7134,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
 
 <h1 id="how-to-provision-an-openshift-cluster">How to Provision an OpenShift Cluster<a class="headerlink" href="#how-to-provision-an-openshift-cluster" title="Permanent link">#</a></h1>
-<p>Learn how to provision a managed OpenShift cluster for your team via an OpenShiftCluster claim.</p>
+<p>Learn how to provision a managed OpenShift cluster for your team with an OpenShiftCluster claim, and how to upgrade it later.</p>
 <p>Sam, a senior platform engineer at ACME Corp, needs to provide a dedicated OpenShift cluster for a product team. Sam can provision a fully managed cluster with a default node pool, networking mode, and group-based access — all through a single claim.</p>
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">#</a></h2>
 <ul>
@@ -7003,70 +7147,60 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <p>When you create an OpenShiftCluster claim, the platform provisions:</p>
 <ul>
 <li>A managed <strong>OpenShift hosted cluster</strong> with a dedicated control plane</li>
-<li>A default <strong>node pool</strong> sized via a T-shirt size (<code>small</code>, <code>medium</code>, <code>large</code>, <code>xlarge</code>)</li>
+<li>A default <strong>node pool</strong> of the size you choose (<code>medium</code>, <code>large</code>, <code>large-compact</code> or <code>xlarge</code>)</li>
 <li><strong>Single sign-on integration</strong> so users can sign in with their organisation identity</li>
 <li><strong>Group-to-role bindings</strong> for cluster access (optional)</li>
-<li><strong>Bootstrap credentials</strong>, console URL, and API endpoint exposed on the claim status</li>
+<li>The <strong>console URL</strong> and the <strong>API endpoint</strong> of the cluster, exposed on the claim status</li>
 </ul>
 <h2 id="in-the-console">In the Console<a class="headerlink" href="#in-the-console" title="Permanent link">#</a></h2>
 <p>Clusters are under <strong>Containers</strong> in the sidebar:</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/generated/cluster-list.png" data-desc-position="bottom"><img alt="The OpenShift cluster list in the console" src="../../images/generated/cluster-list.png"></a></p>
-<p>The create form opens in <strong>Standard</strong> mode, which asks for the same one field the minimal claim below does — everything else falls back to a platform default:</p>
+<p>The create form opens in <strong>Standard</strong> mode. It asks for the project and the cluster name, and shows the version and the default node pool with the platform defaults filled in:</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/generated/cluster-create-standard.png" data-desc-position="bottom"><img alt="The Create OpenShift Cluster form in Standard mode" src="../../images/generated/cluster-create-standard.png"></a></p>
-<p><strong>Advanced</strong> reveals the rest of the claim further down the form — node pool sizing, the networking <strong>Mode</strong> as a Public / Private choice with what each one exposes, and the OpenShift <strong>Version</strong>:</p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/generated/cluster-create-advanced.png" data-desc-position="bottom"><img alt="The lower part of the create form in Advanced mode, showing the networking mode choice and the version selector" src="../../images/generated/cluster-create-advanced.png"></a></p>
+<p><strong>Advanced</strong> reveals the rest of the claim further down the form: the networking <strong>Mode</strong> as a Public / Private choice with what each one exposes, the <strong>Public Ingresses</strong> of a private cluster, and the <strong>Access</strong> groups:</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/generated/cluster-create-advanced.png" data-desc-position="bottom"><img alt="The lower part of the create form in Advanced mode, showing the networking mode choice, the public ingresses and the access groups" src="../../images/generated/cluster-create-advanced.png"></a></p>
 <h2 id="step-1-minimal-configuration">Step 1: Minimal Configuration<a class="headerlink" href="#step-1-minimal-configuration" title="Permanent link">#</a></h2>
-<p>Create a file named <code>cluster.yaml</code> with only the required parameter:</p>
+<p>Create a file named <code>cluster.yaml</code>. The name of the claim is the name of the cluster:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes.cloud.stakater.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OpenShiftCluster</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster</span>
-<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-tenant</span>
 <span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">parameters</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">clusterName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster</span>
+<span class="w">    </span><span class="nt">defaultNodepool</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">medium</span>
+<span class="w">      </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">    </span><span class="nt">networking</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">public</span>
 </code></pre></div>
-<h3 id="required-parameters">Required Parameters<a class="headerlink" href="#required-parameters" title="Permanent link">#</a></h3>
-<table>
-<thead>
-<tr>
-<th>Parameter</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>parameters.clusterName</code></td>
-<td>Name of the OpenShift cluster (1–63 characters)</td>
-</tr>
-</tbody>
-</table>
-<p>All other parameters fall back to platform-managed defaults — version <code>4.19</code>, a <code>medium</code> node pool with <code>3</code> replicas, and <code>public</code> networking mode.</p>
+<p>No parameter is required. The example writes out the default node pool and the networking mode, and both are also the defaults: a <code>medium</code> node pool with <code>3</code> nodes and <code>public</code> networking. It leaves out the version, which defaults to <code>4.19</code>.</p>
+<h3 id="the-cluster-name">The Cluster Name<a class="headerlink" href="#the-cluster-name" title="Permanent link">#</a></h3>
+<p>The claim name (<code>metadata.name</code>) is the name of the cluster. It becomes part of the cluster's addresses, so use at most 63 characters.</p>
+<p><code>parameters.clusterName</code> is optional and defaults to the claim name. It is kept so that older claims that set it keep working. Leave it out of new claims.</p>
 <h2 id="step-2-full-configuration">Step 2: Full Configuration<a class="headerlink" href="#step-2-full-configuration" title="Permanent link">#</a></h2>
 <p>For production use, customise the version, node pool size, networking mode, and access groups:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes.cloud.stakater.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OpenShiftCluster</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prod-cluster</span>
-<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-tenant</span>
 <span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">parameters</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">clusterName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prod-cluster</span>
-<span class="w">    </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"4.19"</span>
 <span class="w">    </span><span class="nt">defaultNodepool</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">      </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">large</span>
-<span class="w">      </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">      </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">medium</span>
+<span class="w">      </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
 <span class="w">    </span><span class="nt">networking</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">public</span>
+<span class="w">    </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"4.19"</span>
 <span class="w">    </span><span class="nt">access</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">groups</span><span class="p">:</span>
 <span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">platform-admins</span>
+<span class="w">          </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admin</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">auditors</span>
+<span class="w">          </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">view</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">platform-operators</span>
 <span class="w">          </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">customer-admin</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">developers</span>
-<span class="w">          </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">edit</span>
-<span class="w">    </span><span class="nt">bootstrap</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 <h3 id="optional-parameters">Optional Parameters<a class="headerlink" href="#optional-parameters" title="Permanent link">#</a></h3>
 <table>
@@ -7081,17 +7215,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <tr>
 <td><code>parameters.version</code></td>
 <td><code>4.19</code></td>
-<td>OpenShift version (<code>4.18</code>, <code>4.19</code>, or <code>4.20</code>)</td>
+<td>OpenShift version: <code>4.18</code>, <code>4.19</code>, <code>4.20</code>, <code>4.21</code> or <code>4.22</code>, or one of the exact releases <code>4.18.28</code>, <code>4.20.34</code> and <code>4.20.42</code>. See <a href="#choosing-a-version">Choosing a Version</a>.</td>
 </tr>
 <tr>
 <td><code>parameters.defaultNodepool.enabled</code></td>
 <td><code>true</code></td>
-<td>Create a default node pool with the cluster. Set to <code>false</code> to manage node pools separately via <code>OpenShiftNodePool</code> claims.</td>
+<td>Create a default node pool with the cluster. Set to <code>false</code> to manage node pools separately with <code>OpenShiftNodePool</code> claims.</td>
 </tr>
 <tr>
 <td><code>parameters.defaultNodepool.size</code></td>
 <td><code>medium</code></td>
-<td>T-shirt size for default node pool nodes: <code>small</code>, <code>medium</code>, <code>large</code>, or <code>xlarge</code>. Each size maps to a predefined CPU, memory, and root volume configuration at the platform level.</td>
+<td>Node size of the default node pool: <code>medium</code>, <code>large</code>, <code>large-compact</code> or <code>xlarge</code>. Each size is a fixed amount of CPU, memory and disk per node: see <a href="../../api-reference/public-apis/openshift-cluster.html#node-sizes">Node Sizes</a>.</td>
 </tr>
 <tr>
 <td><code>parameters.defaultNodepool.replicas</code></td>
@@ -7099,22 +7233,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <td>Number of nodes in the default node pool (1–10)</td>
 </tr>
 <tr>
+<td><code>parameters.defaultNodepool.labels</code></td>
+<td>-</td>
+<td>Node labels for every node of the default node pool. The platform puts them on again whenever a node is replaced.</td>
+</tr>
+<tr>
 <td><code>parameters.networking.mode</code></td>
 <td><code>public</code></td>
 <td>Network access mode for the cluster API and console: <code>public</code> or <code>private</code>. <strong>Choose this at creation</strong> — see <a href="#changing-the-networking-mode-later">Changing the networking mode later</a>.</td>
 </tr>
 <tr>
-<td><code>parameters.access.groups</code></td>
-<td>—</td>
-<td>Grants organisation groups a role on the cluster (see below)</td>
+<td><code>parameters.networking.publicIngresses</code></td>
+<td>-</td>
+<td>Public entry points for applications on a private cluster. See <a href="#publish-an-application-from-a-private-cluster">Publish an Application from a Private Cluster</a>.</td>
 </tr>
 <tr>
-<td><code>parameters.bootstrap.enabled</code></td>
-<td><code>false</code></td>
-<td>When <code>true</code>, the hosting cluster auto-installs core add-ons (Crossplane, ArgoCD, ksp-system). Enable for new clusters; leave disabled for clusters that were bootstrapped manually.</td>
+<td><code>parameters.access.groups</code></td>
+<td>-</td>
+<td>Grants organisation groups a role on the cluster (see below)</td>
 </tr>
 </tbody>
 </table>
+<p>The defaults of <code>size</code> and <code>replicas</code> apply when you leave out the whole <code>defaultNodepool</code> section. When you write the section, set both, also with <code>enabled: false</code>.</p>
+<h3 id="choosing-a-version">Choosing a Version<a class="headerlink" href="#choosing-a-version" title="Permanent link">#</a></h3>
+<ul>
+<li>A value such as <code>4.20</code> stands for one release of OpenShift 4.20, which the platform has chosen. A value such as <code>4.20.42</code> is exactly that release.</li>
+<li>Write the value in quotes: <code>version: "4.20"</code>. Without quotes, YAML reads <code>4.20</code> as the number <code>4.2</code>, and the API refuses it.</li>
+<li>Your platform can offer fewer versions than the API accepts. Ask your platform administrator which versions your platform offers. When you ask for a version that it does not offer, the claim is refused: see <a href="#if-the-claim-is-refused">If the Claim Is Refused</a>.</li>
+</ul>
 <h3 id="changing-the-networking-mode-later">Changing the Networking Mode Later<a class="headerlink" href="#changing-the-networking-mode-later" title="Permanent link">#</a></h3>
 <p><code>networking.mode</code> is chosen when the cluster is created. Changing it on an <strong>existing</strong> cluster is a scheduled migration carried out by Stakater, not a self-service edit — <strong>contact support to arrange one</strong> rather than changing the field yourself.</p>
 <p>Editing it on a running cluster starts a conversion that cannot complete on its own. Every node in the cluster is replaced, and several steps in between need platform-level access that is not available from your project:</p>
@@ -7185,37 +7331,240 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </code></pre></div>
 <h2 id="step-4-monitor-provisioning">Step 4: Monitor Provisioning<a class="headerlink" href="#step-4-monitor-provisioning" title="Permanent link">#</a></h2>
 <p>Cluster provisioning takes several minutes. Monitor progress:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>openshiftcluster<span class="w"> </span>my-cluster<span class="w"> </span>-n<span class="w"> </span>my-tenant
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>openshiftcluster<span class="w"> </span>my-cluster
 </code></pre></div>
 <p>Check the detailed status and conditions:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>openshiftcluster<span class="w"> </span>my-cluster<span class="w"> </span>-n<span class="w"> </span>my-tenant
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>openshiftcluster<span class="w"> </span>my-cluster
 </code></pre></div>
 <p>Once provisioning completes, the claim reports <code>READY=True</code> and <code>SYNCED=True</code>:</p>
 <div class="highlight"><pre><span></span><code>NAME         READY   SYNCED   AGE
 my-cluster   True    True     15m
 </code></pre></div>
-<p>For a more granular view, read <code>status.phase</code> directly. It moves through <code>Initializing</code> → <code>RegistrationPending</code> → <code>Ready</code>:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>openshiftcluster<span class="w"> </span>my-cluster<span class="w"> </span>-n<span class="w"> </span>my-tenant<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.status.phase}"</span>
+<p>For a more granular view, read <code>status.phase</code> and <code>status.message</code> directly:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>openshiftcluster<span class="w"> </span>my-cluster<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.status.phase}"</span>
+kubectl<span class="w"> </span>get<span class="w"> </span>openshiftcluster<span class="w"> </span>my-cluster<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.status.message}"</span>
 </code></pre></div>
+<p>A new cluster shows <code>Unknown</code> until the platform first reports on it. It then shows progress phases such as <code>Reconciling</code>, <code>APIServerReady</code> and <code>OperatorsProgressing</code>, and it ends at <code>Available</code>. The <a href="../../api-reference/public-apis/openshift-cluster.html#phases">API reference</a> explains every phase.</p>
 <p>The cluster's detail page in the console shows the same phase, alongside the console URL and API endpoint that <a href="#step-5-access-the-cluster">Step 5</a> reads out of the status:</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/generated/cluster-detail.png" data-desc-position="bottom"><img alt="A cluster detail page showing the phase and access grants" src="../../images/generated/cluster-detail.png"></a></p>
 <p>The console URL and API endpoint are in the <strong>Status</strong> block further down the page, shown in <strong>Advanced</strong> mode.</p>
 <h2 id="step-5-access-the-cluster">Step 5: Access the Cluster<a class="headerlink" href="#step-5-access-the-cluster" title="Permanent link">#</a></h2>
-<p>Once the cluster is ready, the claim status exposes the console URL, API endpoint, and bootstrap credentials:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>openshiftcluster<span class="w"> </span>my-cluster<span class="w"> </span>-n<span class="w"> </span>my-tenant<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.status.consoleUrl}"</span>
-kubectl<span class="w"> </span>get<span class="w"> </span>openshiftcluster<span class="w"> </span>my-cluster<span class="w"> </span>-n<span class="w"> </span>my-tenant<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.status.apiEndpoint}"</span>
+<p>Once the cluster is ready, the claim status exposes the console URL and the API endpoint:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>openshiftcluster<span class="w"> </span>my-cluster<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.status.consoleUrl}"</span>
+kubectl<span class="w"> </span>get<span class="w"> </span>openshiftcluster<span class="w"> </span>my-cluster<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.status.apiEndpoint}"</span>
 </code></pre></div>
 <p>Users sign in through your organisation's identity provider with the roles granted via <code>access.groups</code>. A private cluster is reachable only over your organisation's mesh. <a href="connect-to-openshift-cluster.html">Connect to an OpenShift Cluster</a> walks through enrolling a device, opening the console and logging in with the CLI.</p>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>Contact your platform administrator for the list of validated OpenShift versions and the CPU/memory mappings backing each T-shirt size in your environment.</p>
+<h2 id="upgrade-a-cluster">Upgrade a Cluster<a class="headerlink" href="#upgrade-a-cluster" title="Permanent link">#</a></h2>
+<p>To upgrade a cluster, change <code>version</code> on its claim to a later value. The platform then upgrades the control plane first and the nodes of the default node pool last.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The platform does not check that the change is an upgrade path that Red Hat supports. It gives the new release to the cluster as it is. Before you change the field, check with Red Hat's documentation that an update from the version your cluster runs to the new release is supported. Ask your platform administrator which release a value such as <code>4.22</code> stands for on your platform.</p>
 </div>
+<ol>
+<li>
+<p>Read the version that the cluster runs:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>openshiftcluster<span class="w"> </span>my-cluster<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.status.version}"</span>
+</code></pre></div>
+</li>
+<li>
+<p>Change <code>version</code> in <code>cluster.yaml</code>, for example from <code>"4.21"</code> to <code>"4.22"</code>, and apply the file again:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>cluster.yaml
+</code></pre></div>
+</li>
+<li>
+<p>Follow the upgrade on the claim status:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>openshiftcluster<span class="w"> </span>my-cluster<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.status.phase}"</span>
+kubectl<span class="w"> </span>get<span class="w"> </span>openshiftcluster<span class="w"> </span>my-cluster<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.status.upgrade}"</span>
+</code></pre></div>
+<p>While the upgrade runs, the phase is <code>Upgrading</code> and <code>status.upgrade</code> looks like this:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"percent"</span><span class="p">:</span><span class="mi">56</span><span class="p">,</span><span class="nt">"progress"</span><span class="p">:</span><span class="s2">"→ 4.22.13 · 56%"</span><span class="p">,</span><span class="nt">"stage"</span><span class="p">:</span><span class="s2">"ClusterOperators"</span><span class="p">,</span><span class="nt">"startedAt"</span><span class="p">:</span><span class="s2">"2026-10-14T10:00:00Z"</span><span class="p">,</span><span class="nt">"targetVersion"</span><span class="p">:</span><span class="s2">"4.22.13"</span><span class="p">}</span>
+</code></pre></div>
+</li>
+</ol>
+<p>The upgrade has three stages:</p>
+<table>
+<thead>
+<tr>
+<th><code>status.upgrade.stage</code></th>
+<th>What happens</th>
+<th><code>status.upgrade.progress</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ControlPlane</code></td>
+<td>The control plane moves to the new release</td>
+<td><code>→ 4.22.13 · control plane</code></td>
+</tr>
+<tr>
+<td><code>ClusterOperators</code></td>
+<td>The cluster operators update. <code>status.upgrade.percent</code> shows how far they are, when OpenShift reports it</td>
+<td><code>→ 4.22.13 · 56%</code></td>
+</tr>
+<tr>
+<td><code>WorkerNodes</code></td>
+<td>The nodes of the default node pool are replaced by nodes on the new release</td>
+<td><code>→ 4.22.13 · worker nodes</code></td>
+</tr>
+</tbody>
+</table>
+<p>What to expect:</p>
+<ul>
+<li><code>status.version</code> stays on the previous version until the control plane has finished the new one. It shows the new version in the <code>WorkerNodes</code> stage.</li>
+<li>The phase stays <code>Upgrading</code> until every node of the default node pool runs the new release. Then <code>status.upgrade</code> disappears.</li>
+<li>In the console, the cluster's detail page shows the same progress under <strong>Upgrade</strong>.</li>
+<li>Node pools that you added with <code>OpenShiftNodePool</code> claims take the new release of their cluster too. <code>status.upgrade</code> follows the default node pool only.</li>
+</ul>
+<p>When the new version is refused, the cluster keeps running its version. See <a href="#if-the-claim-is-refused">If the Claim Is Refused</a>.</p>
+<h2 id="publish-an-application-from-a-private-cluster">Publish an Application from a Private Cluster<a class="headerlink" href="#publish-an-application-from-a-private-cluster" title="Permanent link">#</a></h2>
+<p>A private cluster has no public address. To publish some of its applications to the internet, add a public ingress to the claim. A public ingress is an extra router with its own public IP address. It serves one domain, for the routes in the namespaces that you select. Everything else on the cluster stays private.</p>
+<ul>
+<li>Public ingresses are only allowed with <code>networking.mode: private</code>, and a cluster can have at most 5.</li>
+<li>A public ingress carries HTTP and HTTPS (ports 80 and 443) only.</li>
+<li>
+<p>The platform does not issue a certificate for the domain. Each route brings its own certificate.</p>
+</li>
+<li>
+<p>Add <code>networking.publicIngresses</code> to the claim and apply it:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes.cloud.stakater.com/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">OpenShiftCluster</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">prod-cluster</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">parameters</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">defaultNodepool</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">medium</span>
+<span class="w">      </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">    </span><span class="nt">networking</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">private</span>
+<span class="w">      </span><span class="nt">publicIngresses</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">public</span>
+<span class="w">          </span><span class="nt">domain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">public.example.com</span>
+<span class="w">          </span><span class="nt">ip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">203.0.113.10</span>
+<span class="w">          </span><span class="nt">namespaceSelector</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">router</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">public</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">partner</span>
+<span class="w">          </span><span class="nt">domain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">partner.example.com</span>
+<span class="w">    </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"4.22"</span>
+</code></pre></div>
+<p>The first entry asks for a fixed public address and selects namespaces with the label <code>router: public</code>. The second entry takes the defaults: the platform assigns an address, and the ingress selects namespaces with the label <code>stakater.com/public-ingress: partner</code>.</p>
+</li>
+<li>
+<p>Read the address of each public ingress from the claim status. An entry appears when its router runs, and its <code>ip</code> is empty until an address is assigned:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>openshiftcluster<span class="w"> </span>prod-cluster<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.status.publicIngresses}"</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">[{</span><span class="nt">"domain"</span><span class="p">:</span><span class="s2">"partner.example.com"</span><span class="p">,</span><span class="nt">"ip"</span><span class="p">:</span><span class="s2">"203.0.113.27"</span><span class="p">,</span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"partner"</span><span class="p">},{</span><span class="nt">"domain"</span><span class="p">:</span><span class="s2">"public.example.com"</span><span class="p">,</span><span class="nt">"ip"</span><span class="p">:</span><span class="s2">"203.0.113.10"</span><span class="p">,</span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"public"</span><span class="p">}]</span>
+</code></pre></div>
+</li>
+<li>
+<p>At your DNS provider, create a wildcard record for each domain that points to its address, for example <code>*.partner.example.com</code> to <code>203.0.113.27</code>.</p>
+</li>
+<li>
+<p>On the cluster, label each namespace whose routes you want to publish with the labels of the public ingress:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>label<span class="w"> </span>namespace<span class="w"> </span>shop<span class="w"> </span>stakater.com/public-ingress<span class="o">=</span>partner
+</code></pre></div>
+</li>
+<li>
+<p>In that namespace, create a route with a hostname under the domain, for example <code>shop.partner.example.com</code>, and give the route its own TLS certificate.</p>
+</li>
+<li>
+<p>From a machine outside your organisation's mesh, check that the application answers:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-I<span class="w"> </span>https://shop.partner.example.com
+</code></pre></div>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>publicIngresses[].name</code></td>
+<td>required</td>
+<td>Name of the public ingress, unique within the cluster. 1–15 lower-case letters, digits or <code>-</code>, starting with a letter. <code>default</code> is reserved.</td>
+</tr>
+<tr>
+<td><code>publicIngresses[].domain</code></td>
+<td>required</td>
+<td>Domain that the public ingress serves, unique within the cluster. Routes use hostnames under this domain.</td>
+</tr>
+<tr>
+<td><code>publicIngresses[].namespaceSelector</code></td>
+<td><code>stakater.com/public-ingress: &lt;name&gt;</code></td>
+<td>Namespace labels that select the namespaces whose routes the public ingress serves</td>
+</tr>
+<tr>
+<td><code>publicIngresses[].ip</code></td>
+<td>assigned by the platform</td>
+<td>Public IPv4 address to keep for this ingress, so that the address and its DNS record stay the same when the platform recreates the load balancer of the ingress. Without it, the assigned address can change.</td>
+</tr>
+</tbody>
+</table>
+<p>If <code>ip</code> stays empty in the status, the platform has not assigned a public address. Ask your platform administrator.</p>
+<h2 id="if-the-claim-is-refused">If the Claim Is Refused<a class="headerlink" href="#if-the-claim-is-refused" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Why</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The API rejects the claim because <code>version</code> is not an allowed value, or is not a string</td>
+<td>The value is not in the list of versions, or it is written without quotes</td>
+<td>Use a value from <a href="#choosing-a-version">Choosing a Version</a>, in quotes</td>
+</tr>
+<tr>
+<td>The API rejects the claim because <code>defaultNodepool.size</code> or <code>defaultNodepool.replicas</code> is missing or not allowed</td>
+<td>The <code>defaultNodepool</code> section needs both. <code>size</code> must be <code>medium</code>, <code>large</code>, <code>large-compact</code> or <code>xlarge</code>, and <code>replicas</code> 1 to 10</td>
+<td>Set both fields</td>
+</tr>
+<tr>
+<td>The API rejects the claim with <code>publicIngresses is only allowed when mode is private</code></td>
+<td>Public ingresses need a private cluster</td>
+<td>Remove <code>publicIngresses</code>, or create the cluster with <code>mode: private</code></td>
+</tr>
+<tr>
+<td>The API rejects the claim with <code>name 'default' is reserved for the cluster's private router</code>, <code>publicIngresses[].name must be unique</code> or <code>publicIngresses[].domain must be unique</code></td>
+<td>Two public ingresses share a name or a domain, or one is named <code>default</code></td>
+<td>Give each public ingress its own name and domain</td>
+</tr>
+<tr>
+<td>The phase is <code>VersionUnsupported</code> and <code>status.message</code> starts with <code>OpenShift &lt;version&gt; is not supported</code></td>
+<td>The platform does not offer this version. The message lists the versions that it supports. A new cluster is not created. An existing cluster keeps its version, and the message ends with <code>Still running &lt;version&gt;.</code></td>
+<td>Change <code>version</code> to one of the listed versions</td>
+</tr>
+<tr>
+<td>The phase is <code>VersionUnsupported</code> and <code>status.message</code> starts with <code>No release image is configured for OpenShift &lt;version&gt;</code></td>
+<td>The platform has no release for this value. A new cluster is not created, and an existing cluster keeps its version</td>
+<td>Choose another version, or ask your platform administrator to add it</td>
+</tr>
+<tr>
+<td>The phase is <code>ReleaseImageInvalid</code> and <code>status.message</code> says that the release was rejected</td>
+<td>The platform rejected the release of the requested version. Nothing progresses until the version changes. An existing cluster keeps running its version</td>
+<td>Change <code>version</code> back, or to another version. If the version should work, ask your platform administrator</td>
+</tr>
+<tr>
+<td>The API rejects a group under <code>access.groups</code></td>
+<td>The group name is reserved for platform access, or the role is not <code>view</code>, <code>edit</code>, <code>admin</code> or <code>customer-admin</code></td>
+<td>See <a href="#access-grants">Access Grants</a></td>
+</tr>
+</tbody>
+</table>
 <h2 id="whats-next">What's Next?<a class="headerlink" href="#whats-next" title="Permanent link">#</a></h2>
 <ul>
 <li><a href="connect-to-openshift-cluster.html">Connect to an OpenShift Cluster</a> - Join the mesh, open the console and sign in</li>
 <li><a href="create-project.html">Create a Project</a> - Create projects for teams on the new cluster</li>
 <li><a href="create-iam-group.html">Create an IAM Group</a> - Set up group-based access to the cluster</li>
 <li><a href="provision-virtual-machine.html">Provision a Virtual Machine</a> - Deploy VMs alongside your cluster</li>
+<li><a href="add-openshift-node-pool.html">Add a Node Pool to an OpenShift Cluster</a> - Add nodes of another size, or scale a node pool</li>
 </ul>
 
 

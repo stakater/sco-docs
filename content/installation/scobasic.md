@@ -1122,13 +1122,15 @@ oc get organizations.infrastructure.stakater.com <org> -n kcp-sco-orgs
 oc get pods,jobs -n <org>-secretstore
 ```
 
-Two states are known, and the second command tells them apart:
+Two states are known, and the Job `openbao-init` in the second command tells
+them apart. Other Jobs can exist in this namespace, for example a nightly
+snapshot Job. Only `openbao-init` matters here.
 
-- The Job `openbao-init` has failed pods and has not completed, and the Vault
-  pods `<org>-bao-openbao-0` to `<org>-bao-openbao-2` are missing or keep
-  being replaced. See
+- The Job `openbao-init` has not completed, and it has pods in the state
+  `Error`. The Vault pods `<org>-bao-openbao-0` to `<org>-bao-openbao-2` can be
+  missing, restarting or running. See
   [The first installation of the Vault failed](#the-first-installation-of-the-vault-failed).
-- The three Vault pods run and the Job `openbao-init` has completed. See
+- The Job `openbao-init` has completed and the three Vault pods run. See
   [The cluster asks for a version of External Secrets that is not served](#the-cluster-asks-for-a-version-of-external-secrets-that-is-not-served).
 
 If neither matches, contact us with the output of both commands.
@@ -1139,7 +1141,7 @@ Search the logs of all pods of the setup Job, not only the newest one:
 
 ```bash
 oc logs -n <org>-secretstore -l job-name=openbao-init --tail=-1 --prefix \
-  --max-log-requests=10 | grep -E 'already exists|permission denied|oidc discovery'
+  --ignore-errors | grep -E 'already exists|permission denied|oidc discovery'
 ```
 
 This state applies when the output contains:
@@ -1150,14 +1152,15 @@ error: failed to create secret secrets "openbao-crossplane-token" already exists
 
 Later pods of the same Job can end with `permission denied` instead. A pod
 reports `error checking oidc discovery URL` when the Vault cannot reach the
-sign-in address.
+sign-in address. If the output contains none of the three, contact us with the
+output of the commands above.
 
 The Job `openbao-init` sets up a new Vault. When the first installation of the
 Vault fails, the Secret `openbao-crossplane-token` that the Job created stays
-behind, and the Job of the next installation cannot create it again. After
-three failed installations the platform stops trying. The organization does
-not recover by itself. Do not delete the Secret or the Job yourself: when this
-was tried, it did not repair the installation.
+behind, and the Job of the next installation cannot create it again. The
+platform retries the installation a few times and then stops. The organization
+does not recover by itself. Do not delete the Secret yourself: when this was
+tried, it did not repair the installation.
 
 One trigger is known. The setup has to reach the organization's sign-in
 address, `https://rhbk.public.<base>`. In an organization that is created
@@ -1175,7 +1178,8 @@ the same version of the Vault's chart (`openbao` 0.0.74).
 
 #### The cluster asks for a version of External Secrets that is not served
 
-The Vault runs, but its `ClusterSecretStore` is never created:
+The Vault runs, but its `ClusterSecretStore` is never created. This command
+answers `NotFound`:
 
 ```bash
 oc get clustersecretstores.external-secrets.io <org>-bao
@@ -1192,7 +1196,8 @@ oc get crd clustersecretstores.external-secrets.io \
 ```
 
 This state applies when the first command prints `external-secrets.io/v1` and
-the second does not list `v1`.
+the second does not list `v1`. Otherwise contact us with the output of the
+commands above.
 
 A new installation writes this value before External Secrets is installed, and
 at that moment it writes `external-secrets.io/v1`. The community External

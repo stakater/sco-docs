@@ -4326,10 +4326,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#the-publicbase-record-was-missing-when-the-organization-was-created" class="md-nav__link">
+  <a href="#the-first-installation-of-the-vault-failed" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The *.public.&lt;base&gt; record was missing when the organization was created
+        The first installation of the Vault failed
       
     </span>
   </a>
@@ -4337,10 +4337,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
         
           <li class="md-nav__item">
-  <a href="#the-cluster-settings-name-a-version-of-external-secrets-that-is-not-served" class="md-nav__link">
+  <a href="#the-cluster-asks-for-a-version-of-external-secrets-that-is-not-served" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The cluster settings name a version of External Secrets that is not served
+        The cluster asks for a version of External Secrets that is not served
       
     </span>
   </a>
@@ -7784,10 +7784,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#the-publicbase-record-was-missing-when-the-organization-was-created" class="md-nav__link">
+  <a href="#the-first-installation-of-the-vault-failed" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The *.public.&lt;base&gt; record was missing when the organization was created
+        The first installation of the Vault failed
       
     </span>
   </a>
@@ -7795,10 +7795,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
         
           <li class="md-nav__item">
-  <a href="#the-cluster-settings-name-a-version-of-external-secrets-that-is-not-served" class="md-nav__link">
+  <a href="#the-cluster-asks-for-a-version-of-external-secrets-that-is-not-served" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The cluster settings name a version of External Secrets that is not served
+        The cluster asks for a version of External Secrets that is not served
       
     </span>
   </a>
@@ -9035,61 +9035,86 @@ check.</p>
 user's email is verified. See
 <a href="../troubleshooting/common-issues.html#user-created-but-cannot-log-in">User created but cannot log in</a>.</p>
 <h3 id="a-new-organization-stays-not-ready-because-of-its-vault">A new organization stays not ready because of its Vault<a class="headerlink" href="#a-new-organization-stays-not-ready-because-of-its-vault" title="Permanent link">#</a></h3>
-<p>A new organization stays <code>READY False</code> for more than about 15 minutes, and the
-part that is not ready is its Vault. The Vault of an organization runs in the
-namespace <code>&lt;org&gt;-secretstore</code>:</p>
+<p>A new organization stays <code>READY False</code> for more than about 15 minutes. Look at
+its Vault, which runs in the namespace <code>&lt;org&gt;-secretstore</code>:</p>
 <div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>organizations.infrastructure.stakater.com<span class="w"> </span>&lt;org&gt;<span class="w"> </span>-n<span class="w"> </span>kcp-sco-orgs
 oc<span class="w"> </span>get<span class="w"> </span>pods,jobs<span class="w"> </span>-n<span class="w"> </span>&lt;org&gt;-secretstore
 </code></pre></div>
-<p>Two causes are known. Check them in this order.</p>
-<h4 id="the-publicbase-record-was-missing-when-the-organization-was-created">The <code>*.public.&lt;base&gt;</code> record was missing when the organization was created<a class="headerlink" href="#the-publicbase-record-was-missing-when-the-organization-was-created" title="Permanent link">#</a></h4>
-<p>The setup Job of the Vault, <code>openbao-init</code>, connects the Vault to the
-organization's sign-in address, <code>https://rhbk.public.&lt;base&gt;</code>. Read the log of
-its newest pod:</p>
-<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>&lt;org&gt;-secretstore<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>openbao-init
-oc<span class="w"> </span>logs<span class="w"> </span>&lt;openbao-init-pod&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;org&gt;-secretstore<span class="w"> </span>--tail<span class="o">=</span><span class="m">20</span>
+<p>Two states are known, and the Job <code>openbao-init</code> in the second command tells
+them apart. Other Jobs can exist in this namespace, for example a nightly
+snapshot Job. Only <code>openbao-init</code> matters here.</p>
+<ul>
+<li>The Job <code>openbao-init</code> has not completed, and it has pods in the state
+  <code>Error</code>. The Vault pods <code>&lt;org&gt;-bao-openbao-0</code> to <code>&lt;org&gt;-bao-openbao-2</code> can be
+  missing, restarting or running. See
+  <a href="#the-first-installation-of-the-vault-failed">The first installation of the Vault failed</a>.</li>
+<li>The Job <code>openbao-init</code> has completed and the three Vault pods run. See
+  <a href="#the-cluster-asks-for-a-version-of-external-secrets-that-is-not-served">The cluster asks for a version of External Secrets that is not served</a>.</li>
+</ul>
+<p>If neither matches, contact us with the output of both commands.</p>
+<h4 id="the-first-installation-of-the-vault-failed">The first installation of the Vault failed<a class="headerlink" href="#the-first-installation-of-the-vault-failed" title="Permanent link">#</a></h4>
+<p>Search the logs of all pods of the setup Job, not only the newest one:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>logs<span class="w"> </span>-n<span class="w"> </span>&lt;org&gt;-secretstore<span class="w"> </span>-l<span class="w"> </span>job-name<span class="o">=</span>openbao-init<span class="w"> </span>--tail<span class="o">=</span>-1<span class="w"> </span>--prefix<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ignore-errors<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'already exists|permission denied|oidc discovery'</span>
 </code></pre></div>
-<p>This cause applies when the log contains one of these two messages:</p>
-<div class="highlight"><pre><span></span><code>error checking oidc discovery URL
+<p>This state applies when the output contains:</p>
+<div class="highlight"><pre><span></span><code>error: failed to create secret secrets "openbao-crossplane-token" already exists
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>secrets "openbao-crossplane-token" already exists
-</code></pre></div>
-<p>While the name did not resolve, the first attempt of the Job failed. That
-attempt leaves two things behind which make every later attempt fail, also
-after you add the record: a Secret that the Job cannot create a second time,
-and a firewall rule in the namespace that looked up the address before the
-record existed. The organization does not recover by itself.</p>
-<p>Add the record as described in <a href="#certificates-and-dns">Certificates and DNS</a>,
+<p>Later pods of the same Job can end with <code>permission denied</code> instead. A pod
+reports <code>error checking oidc discovery URL</code> when the Vault cannot reach the
+sign-in address. If the output contains none of the three, contact us with the
+output of the commands above.</p>
+<p>The Job <code>openbao-init</code> sets up a new Vault. When the first installation of the
+Vault fails, the Secret <code>openbao-crossplane-token</code> that the Job created stays
+behind, and the Job of the next installation cannot create it again. The
+platform retries the installation a few times and then stops. The organization
+does not recover by itself. Do not delete the Secret yourself: when this was
+tried, it did not repair the installation.</p>
+<p>One trigger is known. The setup has to reach the organization's sign-in
+address, <code>https://rhbk.public.&lt;base&gt;</code>. In an organization that is created
+before the <code>*.public.&lt;base&gt;</code> record exists, the setup cannot reach it, and the
+first installation fails. Adding the record afterwards does not repair the
+organization.</p>
+<p>Make sure the record exists, see <a href="#certificates-and-dns">Certificates and DNS</a>,
 then contact us with the output of the commands above. To avoid this state,
 add the record before you create the first organization.</p>
-<p>This has happened on an installation of <code>ksp-system</code> 0.0.60. 0.0.61 installs
-the same version of the Vault's chart.</p>
-<h4 id="the-cluster-settings-name-a-version-of-external-secrets-that-is-not-served">The cluster settings name a version of External Secrets that is not served<a class="headerlink" href="#the-cluster-settings-name-a-version-of-external-secrets-that-is-not-served" title="Permanent link">#</a></h4>
-<p>The Vault's pods run, but its secret store is never created. Compare the API
-version the cluster settings name with the versions the cluster serves:</p>
+<p>This has happened once, on an installation of <code>ksp-system</code> 0.0.60 where the
+organization was created before the record existed. 0.0.57 and 0.0.61 install
+the same version of the Vault's chart (<code>openbao</code> 0.0.74).</p>
+<h4 id="the-cluster-asks-for-a-version-of-external-secrets-that-is-not-served">The cluster asks for a version of External Secrets that is not served<a class="headerlink" href="#the-cluster-asks-for-a-version-of-external-secrets-that-is-not-served" title="Permanent link">#</a></h4>
+<p>The Vault runs, but its <code>ClusterSecretStore</code> is never created. This command
+answers <code>NotFound</code>:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>clustersecretstores.external-secrets.io<span class="w"> </span>&lt;org&gt;-bao
+</code></pre></div>
+<p>Compare the API version that the EnvironmentConfig <code>cluster-defaults</code> names
+with the versions the cluster serves:</p>
 <div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>environmentconfigs.apiextensions.crossplane.io<span class="w"> </span>cluster-defaults<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.clusterDefaults.externalSecrets.apiVersion}{"\n"}'</span>
 oc<span class="w"> </span>get<span class="w"> </span>crd<span class="w"> </span>clustersecretstores.external-secrets.io<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .spec.versions[?(@.served==true)]}{.name}{"\n"}{end}'</span>
 </code></pre></div>
-<p>This cause applies when the first command prints <code>external-secrets.io/v1</code> and
-the second does not list <code>v1</code>.</p>
-<p>A new installation writes this setting before External Secrets is installed,
-and at that moment it writes <code>external-secrets.io/v1</code>. The External Secrets
-operator that the platform installs (v0.11.0) serves <code>v1beta1</code> and not <code>v1</code>.
-Argo CD is meant to correct the setting once External Secrets runs. When it
-keeps the first value, the organization's Vault asks for a secret store of a
-version the cluster does not have.</p>
+<p>This state applies when the first command prints <code>external-secrets.io/v1</code> and
+the second does not list <code>v1</code>. Otherwise contact us with the output of the
+commands above.</p>
+<p>A new installation writes this value before External Secrets is installed, and
+at that moment it writes <code>external-secrets.io/v1</code>. The community External
+Secrets operator, which the platform installs by default (v0.11.0), serves
+<code>v1beta1</code> and not <code>v1</code>. Argo CD is meant to correct the value once External
+Secrets runs. When it keeps the first value, the organization's Vault asks for
+a <code>ClusterSecretStore</code> of a version the cluster does not have.</p>
 <p>Restart the application controller of Argo CD. Use your Argo CD namespace
 instead of <code>openshift-gitops</code> if the platform runs in your own Argo CD:</p>
 <div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>openshift-gitops<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>application-controller
 oc<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>&lt;application-controller-pod&gt;<span class="w"> </span>-n<span class="w"> </span>openshift-gitops
 </code></pre></div>
-<p>About a minute later the first command prints <code>external-secrets.io/v1beta1</code>,
-and the organization becomes ready shortly after that.</p>
+<p>In the one case seen, the first command printed <code>external-secrets.io/v1beta1</code>
+about a minute after the restart, and the organization became ready shortly
+after that.</p>
 <p>This has happened on a new installation of <code>ksp-system</code> 0.0.57. 0.0.60 and
-0.0.61 install the same charts. On one new installation of 0.0.60 the setting
-was <code>external-secrets.io/v1beta1</code> without a restart.</p>
+0.0.61 install the same version of the chart that writes the value
+(<code>crossplane-environment-config</code> 0.2.2) and the same version of the operator.
+On one new installation of 0.0.60 the value was <code>external-secrets.io/v1beta1</code>
+without a restart.</p>
 <h3 id="you-joined-the-private-network-but-nothing-loads">You joined the private network but nothing loads<a class="headerlink" href="#you-joined-the-private-network-but-nothing-loads" title="Permanent link">#</a></h3>
 <p>The mesh client reports that it is connected, the peer list looks healthy, and
 the routes for the cluster are listed against the peer that serves them — yet the

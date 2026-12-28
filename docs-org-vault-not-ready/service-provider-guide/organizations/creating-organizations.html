@@ -7028,7 +7028,7 @@ acme-corp   True     True                        2m
 <li>The organization's console URL is active</li>
 </ul>
 <p>If it stays <code>READY False</code> for more than about 15 minutes, read its conditions
-with <code>-o yaml</code>. Common causes:</p>
+with <code>-o yaml</code>. Two common causes:</p>
 <ul>
 <li><code>spec.kcpRootProviderConfigRef.name</code> is missing or not <code>cloud</code>. The
   organization's workspace objects are created in the <code>cloud</code> workspace, so
@@ -7036,9 +7036,9 @@ with <code>-o yaml</code>. Common causes:</p>
 <li>A chart pull fails with <code>403</code>, for example for <code>authz-relay</code>. The platform
   release refers to a chart outside the distribution registry; upgrade it, see
   <a href="../../installation/scobasic.html#upgrading-the-platform">Upgrading the platform</a>.</li>
-<li>The organization's Vault does not become ready. See
-  <a href="../../installation/scobasic.html#a-new-organization-stays-not-ready-because-of-its-vault">A new organization stays not ready because of its Vault</a>.</li>
 </ul>
+<p>If the organization's secret store is the part that is not ready, see
+<a href="../../installation/scobasic.html#a-new-organization-stays-not-ready-because-of-its-vault">A new organization stays not ready because of its Vault</a>.</p>
 <h2 id="step-3-hand-over-to-the-organization-administrator">Step 3: Hand Over to the Organization Administrator<a class="headerlink" href="#step-3-hand-over-to-the-organization-administrator" title="Permanent link">#</a></h2>
 <p>No credentials email is sent, so share the following with the new organization administrator over a secure channel:</p>
 <ul>

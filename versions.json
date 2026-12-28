@@ -47,7 +47,9 @@
   {
     "version": "renovate-main-node-24.x-lockfile",
     "title": "renovate-main-node-24.x-lockfile",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "renovate-main-node-24.x",
@@ -172,9 +174,7 @@
   {
     "version": "docs-org-vault-not-ready",
     "title": "docs-org-vault-not-ready",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-org-access-platform-api-over-mesh",

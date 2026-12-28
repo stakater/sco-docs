@@ -7250,7 +7250,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <ul>
 <li>The mount is <code>stakater</code> and the project folder is <code>projects/&lt;organisation&gt;-&lt;project&gt;</code>. The project page shows it as the <strong>Vault folder</strong>.</li>
 <li>The entry must have a property named exactly <code>userdata</code>. Its value is the whole cloud-init file as <strong>plain text</strong>, not base64. An entry without that property makes the claim report that the user data did not load.</li>
-<li>Each segment of a path starts with a letter or a digit and may contain letters, digits, <code>.</code>, <code>_</code> and <code>-</code>. Segments are separated by <code>/</code>. A path cannot start with <code>/</code> or contain <code>..</code> or empty segments, and it can be at most 256 characters. A claim with any other path is rejected, so a path outside your project folder cannot be named.</li>
+<li>Each segment of a path starts with an ASCII letter or a digit and may contain ASCII letters, digits, <code>.</code>, <code>_</code> and <code>-</code>. Segments are separated by <code>/</code>. A path cannot start or end with <code>/</code>, no segment can be empty, and no segment can be a single dot or a double dot. A path can be at most 256 characters. A claim with any other path is rejected, so a path outside your project folder cannot be named.</li>
 <li><code>cloudInit.secretPath</code> and <code>cloudInit.userData</code> are mutually exclusive. A claim that sets both is rejected.</li>
 <li>This route requires a Vault on your organisation.</li>
 </ul>
@@ -7264,13 +7264,19 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <span class="nt">runcmd</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">systemctl enable --now sshd</span>
 </code></pre></div>
-<p><strong>2. Sign in to the Vault</strong> with a project role that can write, as described in <a href="access-vault.html">Access Your Organisation's Vault</a>. A read-only role cannot create the entry.</p>
+<p><strong>2. Sign in to the Vault</strong> with a project role that can write, as described in <a href="access-vault.html">Access Your Organisation's Vault</a>. A read-only role cannot create the entry. Your project lists the roles that apply to you; the name of a read-write role ends in <code>-rw</code> or <code>-rw-users</code>:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>project<span class="w"> </span>my-project<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.openbao.roles}'</span>
+</code></pre></div>
 <p><strong>3. Store the file</strong> at <code>projects/acme-my-project/linux/web</code> with the key <code>userdata</code>.</p>
 <p><strong>Web UI:</strong> open <strong>Secrets engines</strong> → <code>stakater</code> → <strong>Create secret</strong>. Set <strong>Path for this secret</strong> to <code>projects/acme-my-project/linux/web</code>, add the key <code>userdata</code>, paste the whole file as the value, and save. If your project page shows an <strong>Add a secret</strong> link, it opens this form with the project folder already filled in.</p>
 <p><strong>CLI:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">BAO_ADDR</span><span class="o">=</span>https://bao.acme.mesh.example.com
 bao<span class="w"> </span>login<span class="w"> </span>-method<span class="o">=</span>oidc<span class="w"> </span><span class="nv">role</span><span class="o">=</span>acme-my-project-rw
 bao<span class="w"> </span>kv<span class="w"> </span>put<span class="w"> </span>-mount<span class="o">=</span>stakater<span class="w"> </span>projects/acme-my-project/linux/web<span class="w"> </span><span class="nv">userdata</span><span class="o">=</span>@cloud-init.yaml
+</code></pre></div>
+<p>Use the role your project listed in place of <code>acme-my-project-rw</code>.</p>
+<p>Then read the entry back and compare it with your file. cloud-init needs the line breaks and the indentation exactly as you wrote them:</p>
+<div class="highlight"><pre><span></span><code>bao<span class="w"> </span>kv<span class="w"> </span>get<span class="w"> </span>-mount<span class="o">=</span>stakater<span class="w"> </span>-field<span class="o">=</span>userdata<span class="w"> </span>projects/acme-my-project/linux/web
 </code></pre></div>
 <p><strong>4. Point the claim at it.</strong> Remove any <code>cloudInit.userData</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">compute.cloud.stakater.com/v1</span>
@@ -7306,6 +7312,10 @@ bao<span class="w"> </span>kv<span class="w"> </span>put<span class="w"> </span>
 <td>The user data arrived and the VM starts with it</td>
 </tr>
 <tr>
+<td><code>Waiting for your project to resolve</code></td>
+<td>The claim has only just been applied; check again shortly</td>
+</tr>
+<tr>
 <td><code>Loading the user data…</code></td>
 <td>Still being copied; check again shortly</td>
 </tr>
@@ -7315,21 +7325,29 @@ bao<span class="w"> </span>kv<span class="w"> </span>put<span class="w"> </span>
 </tr>
 <tr>
 <td><code>Not refreshed: the user data can no longer be read…</code></td>
-<td>The user data loaded earlier, and the entry has since been removed or can no longer be read. The VM keeps the user data it loaded</td>
+<td>The user data loaded earlier, and the entry has since been removed or can no longer be read. The VM keeps the user data it loaded, and the claim shows <code>READY</code> as <code>False</code> until the entry can be read again</td>
 </tr>
 <tr>
 <td><code>Not loaded: … OpenBao is not available…</code></td>
-<td>Your organisation's Vault is turned off, or it is still starting. Ask your platform administrator to enable it, or supply the user data inline with <code>cloudInit.userData</code></td>
+<td>Your organisation's Vault is turned off, or it is still starting. The VM does not start in this state. Ask your platform administrator to enable the Vault, or supply the user data inline with <code>cloudInit.userData</code></td>
 </tr>
 </tbody>
 </table>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The VM waits for its user data: it does not start without it. If the entry is not in the Vault yet when you apply the claim, store it afterwards. The platform keeps trying to read it, and the VM starts by itself, with no change to the claim.</p>
+<p>The VM waits for its user data: it does not start without it, and the claim shows <code>READY</code> as <code>False</code> while it waits. If the entry is not in the Vault yet when you apply the claim, store it then. The platform keeps trying to read it, and the VM starts by itself, with no change to the claim.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>cloud-init reads the user data when the VM starts for the first time. The platform refreshes its copy hourly, but do not rely on a later edit reaching a VM that has already booted. Use the updated entry for new VMs.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Right after you apply the claim, the status can show <code>Waiting for your project to resolve</code> or the <code>OpenBao is not available</code> message for a moment, even when your Vault is fine. Check again after a minute before you act on it.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Keep the entry in the Vault for as long as the claim exists. If you remove it after the VM has booted, the VM keeps running with the user data it loaded, but the claim stays not ready until the entry is back.</p>
 </div>
 <h3 id="step-5-apply-the-claim">Step 5: Apply the Claim<a class="headerlink" href="#step-5-apply-the-claim" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>vm.yaml

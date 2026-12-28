@@ -7297,9 +7297,9 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <ul>
 <li>The path is relative to your project's folder: <code>linux/web</code> reads <code>stakater/projects/&lt;organisation&gt;-&lt;project&gt;/linux/web</code>. <code>status.cloudInit.secretPath</code> shows the full path.</li>
 <li>The entry holds the whole cloud-init file as plain text under the property <code>userdata</code>.</li>
-<li>Each segment of the path starts with a letter or a digit and may contain letters, digits, <code>.</code>, <code>_</code> and <code>-</code>. Segments are separated by <code>/</code>. The path cannot start with <code>/</code> or contain <code>..</code> or empty segments, and it can be at most 256 characters. A claim with any other path is rejected.</li>
+<li>Each segment of the path starts with an ASCII letter or a digit and may contain ASCII letters, digits, <code>.</code>, <code>_</code> and <code>-</code>. Segments are separated by <code>/</code>. The path cannot start or end with <code>/</code>, no segment can be empty, and no segment can be a single dot or a double dot. The path can be at most 256 characters. A claim with any other path is rejected.</li>
 <li>The VM does not start until the user data has loaded. If the entry is stored after the claim is applied, the VM starts by itself.</li>
-<li>If the entry is removed after it loaded, the VM keeps the user data it loaded.</li>
+<li>If the entry is removed after it loaded, the VM keeps the user data it loaded, and the claim reports not ready until the entry can be read again. Keep the entry for as long as the claim exists.</li>
 </ul>
 <p><code>status.cloudInit</code> reports the state. <a href="../../how-to-guides/user/provision-virtual-machine.html#keep-the-user-data-in-your-vault">Provision a Virtual Machine</a> walks through the steps and lists the messages.</p>
 <h2 id="status-fields">Status Fields<a class="headerlink" href="#status-fields" title="Permanent link">#</a></h2>
@@ -7375,7 +7375,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <tr>
 <td><code>status.cloudInit.secretPath</code></td>
 <td><code>string</code></td>
-<td>Full Vault path the platform reads, with the property <code>userdata</code></td>
+<td>Full Vault path the platform reads. The user data is that entry's <code>userdata</code> property</td>
 </tr>
 <tr>
 <td><code>status.cloudInit.ready</code></td>

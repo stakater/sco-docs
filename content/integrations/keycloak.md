@@ -1,6 +1,6 @@
 # Keycloak
 
-Keycloak is the identity platform embedded in SCO. It provides each organisation with a fully isolated, production-grade identity provider (IdP) — supporting SSO, OIDC, SAML, LDAP federation, and fine-grained role management — without any shared identity pool between tenants.
+Keycloak is the identity platform embedded in SCO. It provides each organisation with a fully isolated, production-grade identity provider (IdP) — supporting single sign-on over OIDC and fine-grained role management — without any shared identity pool between tenants.
 
 ---
 
@@ -14,7 +14,7 @@ Keycloak instance (platform-managed)
 │   ├── Users (Alice, Bob, Carol)
 │   ├── Groups (developers, admins)
 │   ├── Clients (SCO console, kubectl OIDC)
-│   └── Identity providers (corporate LDAP, Google SSO)
+│   └── Identity providers (the company's OIDC identity provider)
 └── realm: org-globex      ← Organisation B's isolated IdP
     ├── Users (different set)
     └── ...
@@ -32,7 +32,7 @@ Keycloak's realm-per-organisation model gives SCO strong multi-tenancy guarantee
 - **No cross-realm token validity** — a token issued in one realm cannot authenticate against another
 - **Independent authentication flows** — each organisation can configure its own MFA, password policy, and session settings
 - **Isolated client registrations** — OIDC clients (e.g., the web console, ArgoCD integrations) are registered per realm, scoped to that organisation
-- **Independent federation** — each organisation can connect its own LDAP directory or enterprise SSO without affecting others
+- **Independent federation** — each organisation can connect its own company identity provider over OIDC without affecting others
 
 ---
 
@@ -43,7 +43,8 @@ Realms are provisioned and managed automatically by SCO. When a platform operato
 1. Creates a new Keycloak realm with the organisation's name
 1. Configures default client scopes and role mappings
 1. Sets up the OIDC client for the web console
-1. Optionally configures an identity provider federation if the organisation has a corporate SSO
+
+A company identity provider is not part of the `Organization` claim. The organisation's administrators connect it later, see [Organisation Identity Provider Federation](#organisation-identity-provider-federation).
 
 When an organisation is deleted, its realm and all associated users, groups, and clients are removed.
 
@@ -53,37 +54,18 @@ Platform operators do not need to manually create or configure realms in most ca
 
 ## Organisation Identity Provider Federation
 
-Organisations with an existing corporate directory (LDAP, Active Directory, Google Workspace, Azure AD, `Okta`) can federate that identity provider into their Keycloak realm. Users then log in with their existing corporate credentials; Keycloak handles the federation transparently.
+An organisation can connect the identity provider its company already uses, such as `Okta` or Microsoft `Entra` ID, to its realm. Users of the email domains it lists then sign in with their company account.
 
-### Configuring LDAP federation
+Organisation administrators set this up themselves with an `IdentityProvider` claim (`iam.cloud.stakater.com/v1`). See [How to Connect Your Company Identity Provider](../how-to-guides/user/connect-identity-provider.md) and the [IdentityProvider API reference](../api-reference/public-apis/iam-identity-provider.md). For each claim, the platform creates in the organisation's realm:
 
-In the Keycloak admin console for the organisation's realm, navigate to **User Federation** and add an LDAP provider:
+- An OIDC identity provider, with the claim's name as its alias
+- Ownership of the listed email domains, so that users of those domains are sent to the identity provider
+- The client ID and client secret, copied from the organisation's Vault and kept in step with it
 
-| Field | Value |
-|-------|-------|
-| Vendor | Active Directory / Other |
-| Connection URL | `ldap://ldap.example.com:389` |
-| Bind DN | `cn=svc-keycloak,ou=service,dc=example,dc=com` |
-| Bind Credential | Service account password |
-| Users DN | `ou=users,dc=example,dc=com` |
-| uuid LDAP Attribute | `objectGUID` (AD) or `entryUUID` |
-| User Object Classes | `person, organizationalPerson, user` |
+Only OIDC identity providers can be connected. LDAP user federation and SAML identity providers are not offered through the platform API.
 
-After saving, trigger a **Sync all users** to import the directory. Users can then log in with their LDAP credentials.
-
-### Configuring an OIDC identity provider (e.g., Azure AD, Google)
-
-In the realm, navigate to **Identity Providers** and add an OIDC provider:
-
-```text
-Authorization URL: https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/authorize
-Token URL:         https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/token
-Client ID:         <application-id-from-azure>
-Client Secret:     <client-secret-from-azure>
-Default Scopes:    openid email profile
-```
-
-Configure **First Broker Login** flow to control how new users are handled on first login (auto-create, require email verification, link to existing account, etc.).
+!!! warning
+    The platform manages only identity providers that come from an `IdentityProvider` claim. An identity provider or LDAP user federation added by hand in the Keycloak admin console has no claim and no status, its credentials do not come from the organisation's Vault, and the organisation's administrators cannot see or change it through the platform. Use the claim instead.
 
 ---
 
@@ -132,7 +114,7 @@ This means:
 
 - Adding a user to the `developers` group in Keycloak automatically grants them developer-level access to all projects that have bound that group
 - Removing a user from a group or disabling their account in Keycloak immediately revokes access — no separate Kubernetes RBAC update required
-- Group membership from an LDAP federation is honoured: a user in an AD group gets the corresponding project access without any manual mapping
+- Groups from a company identity provider are not imported. Users who sign in through one get access by their email address, in organisation groups and projects
 
 ---
 

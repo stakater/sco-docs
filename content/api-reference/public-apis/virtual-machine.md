@@ -61,9 +61,9 @@ Each peer reports its state in `status.peering.peers`:
 
 - The path is relative to your project's folder: `linux/web` reads `stakater/projects/<organisation>-<project>/linux/web`. `status.cloudInit.secretPath` shows the full path.
 - The entry holds the whole cloud-init file as plain text under the property `userdata`.
-- Each segment of the path starts with a letter or a digit and may contain letters, digits, `.`, `_` and `-`. Segments are separated by `/`. The path cannot start with `/` or contain `..` or empty segments, and it can be at most 256 characters. A claim with any other path is rejected.
+- Each segment of the path starts with an ASCII letter or a digit and may contain ASCII letters, digits, `.`, `_` and `-`. Segments are separated by `/`. The path cannot start or end with `/`, no segment can be empty, and no segment can be a single dot or a double dot. The path can be at most 256 characters. A claim with any other path is rejected.
 - The VM does not start until the user data has loaded. If the entry is stored after the claim is applied, the VM starts by itself.
-- If the entry is removed after it loaded, the VM keeps the user data it loaded.
+- If the entry is removed after it loaded, the VM keeps the user data it loaded, and the claim reports not ready until the entry can be read again. Keep the entry for as long as the claim exists.
 
 `status.cloudInit` reports the state. [Provision a Virtual Machine](../../how-to-guides/user/provision-virtual-machine.md#keep-the-user-data-in-your-vault) walks through the steps and lists the messages.
 
@@ -83,7 +83,7 @@ Each peer reports its state in `status.peering.peers`:
 | `status.vm.conditions` | `array` | Conditions representing the VM state |
 | `status.cloudInit.source` | `string` | Where the user data comes from (`openbao`). `status.cloudInit` is present only when `cloudInit.secretPath` is set |
 | `status.cloudInit.secretStore` | `string` | Your organisation's Vault, as the platform's secret store names it |
-| `status.cloudInit.secretPath` | `string` | Full Vault path the platform reads, with the property `userdata` |
+| `status.cloudInit.secretPath` | `string` | Full Vault path the platform reads. The user data is that entry's `userdata` property |
 | `status.cloudInit.ready` | `boolean` | `true` when the last read of the user data succeeded |
 | `status.cloudInit.message` | `string` | State of the user data in plain words, for example why it did not load |
 | `status.peering.address` | `string` | Address peers use to reach the VM, on the ports granted to them. It stays the same when the VM restarts or moves |

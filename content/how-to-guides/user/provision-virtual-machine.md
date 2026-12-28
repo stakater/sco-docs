@@ -141,7 +141,7 @@ Use this route whenever the user data holds a password, a token or a key. The us
 
 - The mount is `stakater` and the project folder is `projects/<organisation>-<project>`. The project page shows it as the **Vault folder**.
 - The entry must have a property named exactly `userdata`. Its value is the whole cloud-init file as **plain text**, not base64. An entry without that property makes the claim report that the user data did not load.
-- Each segment of a path starts with a letter or a digit and may contain letters, digits, `.`, `_` and `-`. Segments are separated by `/`. A path cannot start with `/` or contain `..` or empty segments, and it can be at most 256 characters. A claim with any other path is rejected, so a path outside your project folder cannot be named.
+- Each segment of a path starts with an ASCII letter or a digit and may contain ASCII letters, digits, `.`, `_` and `-`. Segments are separated by `/`. A path cannot start or end with `/`, no segment can be empty, and no segment can be a single dot or a double dot. A path can be at most 256 characters. A claim with any other path is rejected, so a path outside your project folder cannot be named.
 - `cloudInit.secretPath` and `cloudInit.userData` are mutually exclusive. A claim that sets both is rejected.
 - This route requires a Vault on your organisation.
 
@@ -158,7 +158,11 @@ runcmd:
   - systemctl enable --now sshd
 ```
 
-**2. Sign in to the Vault** with a project role that can write, as described in [Access Your Organisation's Vault](access-vault.md). A read-only role cannot create the entry.
+**2. Sign in to the Vault** with a project role that can write, as described in [Access Your Organisation's Vault](access-vault.md). A read-only role cannot create the entry. Your project lists the roles that apply to you; the name of a read-write role ends in `-rw` or `-rw-users`:
+
+```bash
+kubectl get project my-project -o jsonpath='{.status.openbao.roles}'
+```
 
 **3. Store the file** at `projects/acme-my-project/linux/web` with the key `userdata`.
 
@@ -170,6 +174,14 @@ runcmd:
 export BAO_ADDR=https://bao.acme.mesh.example.com
 bao login -method=oidc role=acme-my-project-rw
 bao kv put -mount=stakater projects/acme-my-project/linux/web userdata=@cloud-init.yaml
+```
+
+Use the role your project listed in place of `acme-my-project-rw`.
+
+Then read the entry back and compare it with your file. cloud-init needs the line breaks and the indentation exactly as you wrote them:
+
+```bash
+bao kv get -mount=stakater -field=userdata projects/acme-my-project/linux/web
 ```
 
 **4. Point the claim at it.** Remove any `cloudInit.userData`.
@@ -205,16 +217,23 @@ The messages name the Vault by its product name, OpenBao. They are shortened her
 | `message` | Meaning |
 |-----------|---------|
 | `User data loaded…` | The user data arrived and the VM starts with it |
+| `Waiting for your project to resolve` | The claim has only just been applied; check again shortly |
 | `Loading the user data…` | Still being copied; check again shortly |
 | `Not loaded: the user data could not be read…` | The Vault entry could not be read, most often because it does not exist yet, the `userdata` property is missing or the path is wrong. The VM does not start until it loads |
-| `Not refreshed: the user data can no longer be read…` | The user data loaded earlier, and the entry has since been removed or can no longer be read. The VM keeps the user data it loaded |
-| `Not loaded: … OpenBao is not available…` | Your organisation's Vault is turned off, or it is still starting. Ask your platform administrator to enable it, or supply the user data inline with `cloudInit.userData` |
+| `Not refreshed: the user data can no longer be read…` | The user data loaded earlier, and the entry has since been removed or can no longer be read. The VM keeps the user data it loaded, and the claim shows `READY` as `False` until the entry can be read again |
+| `Not loaded: … OpenBao is not available…` | Your organisation's Vault is turned off, or it is still starting. The VM does not start in this state. Ask your platform administrator to enable the Vault, or supply the user data inline with `cloudInit.userData` |
 
 !!! note
-    The VM waits for its user data: it does not start without it. If the entry is not in the Vault yet when you apply the claim, store it afterwards. The platform keeps trying to read it, and the VM starts by itself, with no change to the claim.
+    The VM waits for its user data: it does not start without it, and the claim shows `READY` as `False` while it waits. If the entry is not in the Vault yet when you apply the claim, store it then. The platform keeps trying to read it, and the VM starts by itself, with no change to the claim.
 
 !!! note
     cloud-init reads the user data when the VM starts for the first time. The platform refreshes its copy hourly, but do not rely on a later edit reaching a VM that has already booted. Use the updated entry for new VMs.
+
+!!! note
+    Right after you apply the claim, the status can show `Waiting for your project to resolve` or the `OpenBao is not available` message for a moment, even when your Vault is fine. Check again after a minute before you act on it.
+
+!!! note
+    Keep the entry in the Vault for as long as the claim exists. If you remove it after the VM has booted, the VM keeps running with the user data it loaded, but the claim stays not ready until the entry is back.
 
 ### Step 5: Apply the Claim
 

@@ -116,7 +116,7 @@ The organization is ready when `READY` is `True`. At this point:
 - The organization's console URL is active
 
 If it stays `READY False` for more than about 15 minutes, read its conditions
-with `-o yaml`. Two common causes:
+with `-o yaml`. Common causes:
 
 - `spec.kcpRootProviderConfigRef.name` is missing or not `cloud`. The
   organization's workspace objects are created in the `cloud` workspace, so
@@ -124,6 +124,8 @@ with `-o yaml`. Two common causes:
 - A chart pull fails with `403`, for example for `authz-relay`. The platform
   release refers to a chart outside the distribution registry; upgrade it, see
   [Upgrading the platform](../../installation/scobasic.md#upgrading-the-platform).
+- The organization's Vault does not become ready. See
+  [A new organization stays not ready because of its Vault](../../installation/scobasic.md#a-new-organization-stays-not-ready-because-of-its-vault).
 
 ## Step 3: Hand Over to the Organization Administrator
 

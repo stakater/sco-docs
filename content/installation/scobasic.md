@@ -31,7 +31,7 @@ In addition to the [general prerequisites](prerequisites.md):
 | A working RWO StorageClass | **you provide this**. The cluster also needs a default StorageClass — see [Storage](#storage) |
 | Working `LoadBalancer` Services | **you provide this** |
 | Wildcard DNS for `*.<apps-domain>` | platform routes are templated from it |
-| Wildcard DNS for `*.public.<base>` | **you create this after installing**. `<base>` is `<apps-domain>` without its leading `apps.`. The sign-in pages and the SCO console are served there. See [Certificates and DNS](#certificates-and-dns) |
+| Wildcard DNS for `*.public.<base>` | **you create this after installing**, and before you create the first organization. `<base>` is `<apps-domain>` without its leading `apps.`. The sign-in pages and the SCO console are served there. See [Certificates and DNS](#certificates-and-dns) |
 | Outbound access to the Stakater registry | charts and packages are pulled during installation |
 | The single sign-on address reachable from inside the cluster | **only if you will create hosted clusters** — see below |
 
@@ -407,7 +407,11 @@ For an overview of every setting and every case, see
 
     Until the record exists, the SCO console
     (`https://cloud-orchestrator.public.<base>`) and the sign-in pages do not
-    load. `*.public` does not mean the router faces the internet; see
+    load. Add the record before you create the first organization: an
+    organization created while the record is missing does not get a working
+    Vault, see
+    [A new organization stays not ready because of its Vault](#a-new-organization-stays-not-ready-because-of-its-vault).
+    `*.public` does not mean the router faces the internet; see
     [Private Certificate Authority](private-ca.md) for the full list of names
     and records.
 
@@ -1107,6 +1111,90 @@ check.
 If the check returns `200` and only one user gets the `401`, check that the
 user's email is verified. See
 [User created but cannot log in](../troubleshooting/common-issues.md#user-created-but-cannot-log-in).
+
+### A new organization stays not ready because of its Vault
+
+A new organization stays `READY False` for more than about 15 minutes, and the
+part that is not ready is its Vault. The Vault of an organization runs in the
+namespace `<org>-secretstore`:
+
+```bash
+oc get organizations.infrastructure.stakater.com <org> -n kcp-sco-orgs
+oc get pods,jobs -n <org>-secretstore
+```
+
+Two causes are known. Check them in this order.
+
+#### The `*.public.<base>` record was missing when the organization was created
+
+The setup Job of the Vault, `openbao-init`, connects the Vault to the
+organization's sign-in address, `https://rhbk.public.<base>`. Read the log of
+its newest pod:
+
+```bash
+oc get pods -n <org>-secretstore | grep openbao-init
+oc logs <openbao-init-pod> -n <org>-secretstore --tail=20
+```
+
+This cause applies when the log contains one of these two messages:
+
+```text
+error checking oidc discovery URL
+```
+
+```text
+secrets "openbao-crossplane-token" already exists
+```
+
+While the name did not resolve, the first attempt of the Job failed. That
+attempt leaves two things behind which make every later attempt fail, also
+after you add the record: a Secret that the Job cannot create a second time,
+and a firewall rule in the namespace that looked up the address before the
+record existed. The organization does not recover by itself.
+
+Add the record as described in [Certificates and DNS](#certificates-and-dns),
+then contact us with the output of the commands above. To avoid this state,
+add the record before you create the first organization.
+
+This has happened on an installation of `ksp-system` 0.0.60. 0.0.61 installs
+the same version of the Vault's chart.
+
+#### The cluster settings name a version of External Secrets that is not served
+
+The Vault's pods run, but its secret store is never created. Compare the API
+version the cluster settings name with the versions the cluster serves:
+
+```bash
+oc get environmentconfigs.apiextensions.crossplane.io cluster-defaults \
+  -o jsonpath='{.data.clusterDefaults.externalSecrets.apiVersion}{"\n"}'
+oc get crd clustersecretstores.external-secrets.io \
+  -o jsonpath='{range .spec.versions[?(@.served==true)]}{.name}{"\n"}{end}'
+```
+
+This cause applies when the first command prints `external-secrets.io/v1` and
+the second does not list `v1`.
+
+A new installation writes this setting before External Secrets is installed,
+and at that moment it writes `external-secrets.io/v1`. The External Secrets
+operator that the platform installs (v0.11.0) serves `v1beta1` and not `v1`.
+Argo CD is meant to correct the setting once External Secrets runs. When it
+keeps the first value, the organization's Vault asks for a secret store of a
+version the cluster does not have.
+
+Restart the application controller of Argo CD. Use your Argo CD namespace
+instead of `openshift-gitops` if the platform runs in your own Argo CD:
+
+```bash
+oc get pods -n openshift-gitops | grep application-controller
+oc delete pod <application-controller-pod> -n openshift-gitops
+```
+
+About a minute later the first command prints `external-secrets.io/v1beta1`,
+and the organization becomes ready shortly after that.
+
+This has happened on a new installation of `ksp-system` 0.0.57. 0.0.60 and
+0.0.61 install the same charts. On one new installation of 0.0.60 the setting
+was `external-secrets.io/v1beta1` without a restart.
 
 ### You joined the private network but nothing loads
 

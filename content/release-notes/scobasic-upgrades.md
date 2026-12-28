@@ -88,6 +88,21 @@ the platform mesh off. Organization meshes were not part of the tests.
 
 ## What each jump needs
 
+### Before every jump
+
+If the claim has `dns.type: byo`, check that it names the domain for hosted
+OpenShift clusters. From `ksp-system` 0.0.53 on the platform requires it:
+
+```bash
+oc get kubestackconfig -A -o custom-columns='NAME:.metadata.name,DNS:.spec.parameters.dns.type,HOSTED-CLUSTER-DOMAIN:.spec.parameters.openshiftCluster.internal.baseDomain'
+```
+
+If `DNS` is `byo` and `HOSTED-CLUSTER-DOMAIN` is `<none>`, add
+`openshiftCluster.internal.baseDomain` to the claim before you upgrade, see
+[Certificates and DNS](../installation/scobasic.md#certificates-and-dns).
+Otherwise, the platform stops applying the claim after the upgrade, see
+[Troubleshooting](../installation/scobasic.md#the-claim-reports-dnstype-is-byo).
+
 If the cluster runs a version below 0.0.57, first read the
 [Breaking Changes of Release 1.3.0](1.3.0.md#breaking-changes) and do what they
 list under "Before you upgrade". `ksp-system` 0.0.57 carries the

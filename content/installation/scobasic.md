@@ -1077,19 +1077,6 @@ Read that page first, then follow the steps below.
 
 ### Upgrade steps
 
-1. If the claim has `dns.type: byo`, check that it names the domain for hosted
-   OpenShift clusters. From `ksp-system` 0.0.53 on the platform requires it:
-
-    ```bash
-    oc get kubestackconfig -A -o custom-columns='NAME:.metadata.name,DNS:.spec.parameters.dns.type,HOSTED-CLUSTER-DOMAIN:.spec.parameters.openshiftCluster.internal.baseDomain'
-    ```
-
-    If `DNS` is `byo` and `HOSTED-CLUSTER-DOMAIN` is `<none>`, add
-    `openshiftCluster.internal.baseDomain` to the claim before you upgrade, see
-    [Certificates and DNS](#certificates-and-dns). Otherwise, the platform stops
-    applying the claim after the upgrade, see
-    [Troubleshooting](#the-claim-reports-dnstype-is-byo).
-
 1. Save the state before the upgrade, so that you can compare afterward:
 
     ```bash

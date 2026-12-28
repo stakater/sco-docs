@@ -685,7 +685,7 @@ particular, do not create the secrets they are missing.
 Which ones you see depends on the `ksp-system` release the cluster runs.
 `helm list -n ksp-system` shows it.
 
-**On `ksp-system` 0.0.57 and 0.0.60**, three components are `Synced` and
+**On `ksp-system` 0.0.57, 0.0.60 and 0.0.61**, three components are `Synced` and
 `Degraded`:
 
 | Component | What you see | Why |
@@ -1268,8 +1268,9 @@ oc get pods -n stakater-external-secrets-operator
 oc get clustersecretstores.external-secrets.io stakater-cluster-secret-store
 ```
 
-This has happened on a new installation of `ksp-system` 0.0.56. 0.0.57 and
-0.0.60 install the same version of the External Secrets operator (v0.11.0).
+This has happened on a new installation of `ksp-system` 0.0.56. 0.0.57,
+0.0.60 and 0.0.61 install the same version of the External Secrets operator
+(v0.11.0).
 
 ### `ksp up` stops at the first chart with a PushSecret that is not ready
 
@@ -1302,8 +1303,8 @@ Do two things:
 1. Install `ksp` v2.14.2 or later, see
    [KubeStack+ CLI](prerequisites.md#kubestack-cli-ksp), and run the same
    `ksp up` command again. It installs the failed chart again, this time
-   without the object that was stuck. v2.14.2, v2.14.3 and v3.0.0 install
-   `ksp-system` 0.0.60.
+   without the object that was stuck. The table there shows
+   which `ksp-system` version each `ksp` version installs.
 
 Then check that the first chart is installed. `STATUS` must be `deployed`:
 
@@ -1456,7 +1457,7 @@ the router's domain get a wrong one. The canary route that the `ingress`
 operator checks is one of them, so the operator stays `Degraded`.
 
 It is a matter of timing, and it can happen on every release up to
-`ksp-system` 0.0.60. No release fixes it yet. The repair changes the router of
+`ksp-system` 0.0.61. No release fixes it yet. The repair changes the router of
 the hosted cluster, so contact us with the output of the two commands above.
 
 ## Upgrading the platform

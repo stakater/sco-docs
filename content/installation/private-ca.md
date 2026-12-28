@@ -216,6 +216,9 @@ With `dns.type: byo` you create the records yourself:
 | `*.apps.<base>` | the ingress address of the cluster |
 | `*.public.<base>` | the `LoadBalancer` address of the second router |
 
+Create the `*.public.<base>` record before you create the first organization, see
+[A new organization stays not ready because of its Vault](scobasic.md#a-new-organization-stays-not-ready-because-of-its-vault).
+
 Find the second router's address with:
 
 ```bash

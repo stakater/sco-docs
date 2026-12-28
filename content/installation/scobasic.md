@@ -1114,55 +1114,75 @@ user's email is verified. See
 
 ### A new organization stays not ready because of its Vault
 
-A new organization stays `READY False` for more than about 15 minutes, and the
-part that is not ready is its Vault. The Vault of an organization runs in the
-namespace `<org>-secretstore`:
+A new organization stays `READY False` for more than about 15 minutes. Look at
+its Vault, which runs in the namespace `<org>-secretstore`:
 
 ```bash
 oc get organizations.infrastructure.stakater.com <org> -n kcp-sco-orgs
 oc get pods,jobs -n <org>-secretstore
 ```
 
-Two causes are known. Check them in this order.
+Two states are known, and the second command tells them apart:
 
-#### The `*.public.<base>` record was missing when the organization was created
+- The Job `openbao-init` has failed pods and has not completed, and the Vault
+  pods `<org>-bao-openbao-0` to `<org>-bao-openbao-2` are missing or keep
+  being replaced. See
+  [The first installation of the Vault failed](#the-first-installation-of-the-vault-failed).
+- The three Vault pods run and the Job `openbao-init` has completed. See
+  [The cluster asks for a version of External Secrets that is not served](#the-cluster-asks-for-a-version-of-external-secrets-that-is-not-served).
 
-The setup Job of the Vault, `openbao-init`, connects the Vault to the
-organization's sign-in address, `https://rhbk.public.<base>`. Read the log of
-its newest pod:
+If neither matches, contact us with the output of both commands.
+
+#### The first installation of the Vault failed
+
+Search the logs of all pods of the setup Job, not only the newest one:
 
 ```bash
-oc get pods -n <org>-secretstore | grep openbao-init
-oc logs <openbao-init-pod> -n <org>-secretstore --tail=20
+oc logs -n <org>-secretstore -l job-name=openbao-init --tail=-1 --prefix \
+  --max-log-requests=10 | grep -E 'already exists|permission denied|oidc discovery'
 ```
 
-This cause applies when the log contains one of these two messages:
+This state applies when the output contains:
 
 ```text
-error checking oidc discovery URL
+error: failed to create secret secrets "openbao-crossplane-token" already exists
 ```
 
-```text
-secrets "openbao-crossplane-token" already exists
-```
+Later pods of the same Job can end with `permission denied` instead. A pod
+reports `error checking oidc discovery URL` when the Vault cannot reach the
+sign-in address.
 
-While the name did not resolve, the first attempt of the Job failed. That
-attempt leaves two things behind which make every later attempt fail, also
-after you add the record: a Secret that the Job cannot create a second time,
-and a firewall rule in the namespace that looked up the address before the
-record existed. The organization does not recover by itself.
+The Job `openbao-init` sets up a new Vault. When the first installation of the
+Vault fails, the Secret `openbao-crossplane-token` that the Job created stays
+behind, and the Job of the next installation cannot create it again. After
+three failed installations the platform stops trying. The organization does
+not recover by itself. Do not delete the Secret or the Job yourself: when this
+was tried, it did not repair the installation.
 
-Add the record as described in [Certificates and DNS](#certificates-and-dns),
+One trigger is known. The setup has to reach the organization's sign-in
+address, `https://rhbk.public.<base>`. In an organization that is created
+before the `*.public.<base>` record exists, the setup cannot reach it, and the
+first installation fails. Adding the record afterwards does not repair the
+organization.
+
+Make sure the record exists, see [Certificates and DNS](#certificates-and-dns),
 then contact us with the output of the commands above. To avoid this state,
 add the record before you create the first organization.
 
-This has happened on an installation of `ksp-system` 0.0.60. 0.0.61 installs
-the same version of the Vault's chart.
+This has happened once, on an installation of `ksp-system` 0.0.60 where the
+organization was created before the record existed. 0.0.57 and 0.0.61 install
+the same version of the Vault's chart (`openbao` 0.0.74).
 
-#### The cluster settings name a version of External Secrets that is not served
+#### The cluster asks for a version of External Secrets that is not served
 
-The Vault's pods run, but its secret store is never created. Compare the API
-version the cluster settings name with the versions the cluster serves:
+The Vault runs, but its `ClusterSecretStore` is never created:
+
+```bash
+oc get clustersecretstores.external-secrets.io <org>-bao
+```
+
+Compare the API version that the EnvironmentConfig `cluster-defaults` names
+with the versions the cluster serves:
 
 ```bash
 oc get environmentconfigs.apiextensions.crossplane.io cluster-defaults \
@@ -1171,15 +1191,15 @@ oc get crd clustersecretstores.external-secrets.io \
   -o jsonpath='{range .spec.versions[?(@.served==true)]}{.name}{"\n"}{end}'
 ```
 
-This cause applies when the first command prints `external-secrets.io/v1` and
+This state applies when the first command prints `external-secrets.io/v1` and
 the second does not list `v1`.
 
-A new installation writes this setting before External Secrets is installed,
-and at that moment it writes `external-secrets.io/v1`. The External Secrets
-operator that the platform installs (v0.11.0) serves `v1beta1` and not `v1`.
-Argo CD is meant to correct the setting once External Secrets runs. When it
-keeps the first value, the organization's Vault asks for a secret store of a
-version the cluster does not have.
+A new installation writes this value before External Secrets is installed, and
+at that moment it writes `external-secrets.io/v1`. The community External
+Secrets operator, which the platform installs by default (v0.11.0), serves
+`v1beta1` and not `v1`. Argo CD is meant to correct the value once External
+Secrets runs. When it keeps the first value, the organization's Vault asks for
+a `ClusterSecretStore` of a version the cluster does not have.
 
 Restart the application controller of Argo CD. Use your Argo CD namespace
 instead of `openshift-gitops` if the platform runs in your own Argo CD:
@@ -1189,12 +1209,15 @@ oc get pods -n openshift-gitops | grep application-controller
 oc delete pod <application-controller-pod> -n openshift-gitops
 ```
 
-About a minute later the first command prints `external-secrets.io/v1beta1`,
-and the organization becomes ready shortly after that.
+In the one case seen, the first command printed `external-secrets.io/v1beta1`
+about a minute after the restart, and the organization became ready shortly
+after that.
 
 This has happened on a new installation of `ksp-system` 0.0.57. 0.0.60 and
-0.0.61 install the same charts. On one new installation of 0.0.60 the setting
-was `external-secrets.io/v1beta1` without a restart.
+0.0.61 install the same version of the chart that writes the value
+(`crossplane-environment-config` 0.2.2) and the same version of the operator.
+On one new installation of 0.0.60 the value was `external-secrets.io/v1beta1`
+without a restart.
 
 ### You joined the private network but nothing loads
 

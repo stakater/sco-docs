@@ -217,6 +217,11 @@
     "aliases": []
   },
   {
+    "version": "docs-handover-batch",
+    "title": "docs-handover-batch",
+    "aliases": []
+  },
+  {
     "version": "docs-footprint-headroom-rule",
     "title": "docs-footprint-headroom-rule",
     "aliases": []

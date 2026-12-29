@@ -19,7 +19,7 @@ A **Public** cluster is reachable from anywhere and needs none of the mesh steps
 
 Converting an existing public cluster to private is an administrator-assisted change that needs a maintenance window, not a field to flip yourself. The cluster keeps its workloads and configuration, but every node is replaced, so all workloads restart, and load balancers created on the cluster can lose their public address. Ask your platform administrator to plan it with you.
 
-Publishing individual HTTP/HTTPS (80/443) applications to the internet from a private cluster needs your platform administrator; other ports cannot be published.
+You can publish individual HTTP/HTTPS (80/443) applications from a private cluster to the internet yourself, with `networking.publicIngresses` on the claim: see [Publish an Application from a Private Cluster](provision-openshift-cluster.md#publish-an-application-from-a-private-cluster). Other ports cannot be published this way.
 
 ## How Access Works
 

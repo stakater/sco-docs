@@ -112,7 +112,7 @@ spec:
   parameters:
     clusterRef:
       name: my-cluster    # the only thing the consumer supplies about the parent
-    size: small
+    size: medium
     replicas: 2
 ```
 

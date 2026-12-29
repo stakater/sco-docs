@@ -160,7 +160,7 @@ Keycloak is the identity platform. Each organisation gets its own fully isolated
 - Provides OIDC authentication for the SCO web console
 - Issues tokens validated by KCP workspace API servers (per-organisation OIDC issuer)
 - Manages users, groups, and role assignments per organisation
-- Supports federation with corporate identity providers (LDAP, SAML, OIDC)
+- Connects each organisation to its own company identity provider over OIDC (`IdentityProvider` claim)
 - Group membership in Keycloak is propagated by MTO into Kubernetes RBAC
 
 **Integration points:** Keycloak integrates with KCP (as the OIDC provider per organisation workspace), with MTO (group membership → RBAC), and with the SCO IAM compositions (`iam.cloud.stakater.com/v1 User` and `Group`) that manage realm users and groups via Crossplane.

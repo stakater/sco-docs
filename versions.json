@@ -22,7 +22,9 @@
   {
     "version": "sync-console-ui-extensions",
     "title": "sync-console-ui-extensions",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "renovate-0.1-stakater-vale-package-0.x",
@@ -157,9 +159,7 @@
   {
     "version": "docs-prereq-no-preinstalled-eso",
     "title": "docs-prereq-no-preinstalled-eso",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-postgres-storage-sizes",

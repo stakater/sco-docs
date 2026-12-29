@@ -3097,6 +3097,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../../how-to-guides/user/add-openshift-node-pool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Add a Node Pool to an OpenShift Cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-to-guides/user/connect-to-openshift-cluster.html" class="md-nav__link">
         
   
@@ -4828,10 +4856,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
-  <a href="#corporate-sso-federation" class="md-nav__link">
+  <a href="#company-identity-providers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Corporate SSO Federation
+        Company Identity Providers
       
     </span>
   </a>
@@ -5987,6 +6015,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../../api-reference/public-apis/openshift-node-pool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift Node Pool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../api-reference/public-apis/virtual-machine.html" class="md-nav__link">
         
   
@@ -6740,10 +6796,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
       
         <li class="md-nav__item">
-  <a href="#corporate-sso-federation" class="md-nav__link">
+  <a href="#company-identity-providers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Corporate SSO Federation
+        Company Identity Providers
       
     </span>
   </a>
@@ -6794,10 +6850,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <p>Identity infrastructure is provisioned automatically when an organisation is created and removed when the organisation is deleted. Platform providers do not manage identity components directly — all configuration is applied through the SCO platform.</p>
 <hr>
 <h2 id="what-gets-provisioned-automatically">What Gets Provisioned Automatically<a class="headerlink" href="#what-gets-provisioned-automatically" title="Permanent link">#</a></h2>
-<p>When an <code>OrgOnboarding</code> claim is created, the platform provisions:</p>
+<p>When an <code>Organization</code> claim is created, the platform provisions:</p>
 <ul>
 <li>An isolated identity realm for the organisation</li>
-<li>An initial administrator account with credentials sent to the specified <code>adminEmail</code></li>
+<li>An initial administrator account for the <code>adminEmail</code> address, with a temporary password. The platform does not email it: the password is in the claim's status, and you hand it over yourself (see <a href="creating-organizations.html#step-3-hand-over-to-the-organization-administrator">the creation guide</a>).</li>
 <li>A KCP workspace authentication configuration scoped to the organisation's realm</li>
 <li>Default authentication flows and session policies</li>
 </ul>
@@ -6833,40 +6889,17 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> <
 </code></pre></div>
 <p>See <a href="../../how-to-guides/user/create-iam-user.html">Create IAM User</a> and <a href="../../how-to-guides/user/create-iam-group.html">Create IAM Group</a> for full guides.</p>
 <hr>
-<h2 id="corporate-sso-federation">Corporate SSO Federation<a class="headerlink" href="#corporate-sso-federation" title="Permanent link">#</a></h2>
-<p>Organisations with an existing corporate directory can authenticate using their existing credentials. The platform supports federation with:</p>
+<h2 id="company-identity-providers">Company Identity Providers<a class="headerlink" href="#company-identity-providers" title="Permanent link">#</a></h2>
+<p>An organisation can let its people sign in with the identity provider their company already uses, such as <code>Okta</code> or Microsoft <code>Entra</code> ID. Users of the email domains it lists then sign in through it, and the platform creates their account at their first sign-in.</p>
+<p>Organisation administrators connect it themselves, with an <code>IdentityProvider</code> claim (<code>iam.cloud.stakater.com/v1</code>). They keep the client ID and client secret in the organisation's Vault. You do not receive the client secret, and you do not set up the identity provider yourself. See <a href="../../how-to-guides/user/connect-identity-provider.html">How to Connect Your Company Identity Provider</a>.</p>
 <ul>
-<li><strong>Azure Active Directory</strong> — OIDC-based federation using an Azure app registration</li>
-<li><strong>OIDC providers</strong> — Any standards-compliant OIDC identity provider</li>
-<li><strong>SAML providers</strong> — SAML 2.0 federation for providers that do not support OIDC</li>
+<li>Only OpenID Connect (OIDC) identity providers can be connected. SAML and LDAP are not offered through the platform API.</li>
+<li>The claim reads the client credentials from the organisation's Vault. Keep the Vault on (<code>bao.enabled</code>, the default) for an organisation that connects an identity provider.</li>
+<li>Users who had a password before keep signing in with it. The platform does not move them to the identity provider. If the organisation administrator asks you to move them, contact Stakater support.</li>
 </ul>
-<p>SSO federation is configured at the platform level. To enable federation for an organisation, provide the following to the platform team:</p>
-<table>
-<thead>
-<tr>
-<th>Provider</th>
-<th>Required information</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Azure AD</td>
-<td>Tenant ID, Application (client) ID, client secret</td>
-</tr>
-<tr>
-<td>OIDC</td>
-<td>Authorization URL, token URL, client ID, client secret</td>
-</tr>
-<tr>
-<td>SAML</td>
-<td>Metadata URL or XML, entity ID</td>
-</tr>
-</tbody>
-</table>
-<p>The platform applies the configuration and federated users can authenticate using their corporate credentials from that point on. No manual user creation is needed — accounts are provisioned on first login from the corporate directory.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>User and group records created through the SCO IAM API remain available regardless of whether SSO is configured. SSO federation and local accounts can coexist within the same organisation.</p>
+<p>Users created with <code>User</code> claims keep signing in with their password, next to the users who sign in through a company identity provider.</p>
 </div>
 <hr>
 <h2 id="authentication-policy">Authentication Policy<a class="headerlink" href="#authentication-policy" title="Permanent link">#</a></h2>
@@ -6884,6 +6917,7 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> <
 <li><a href="creating-organizations.html">Creating Organisations</a> — Provision a new organisation</li>
 <li><a href="../../how-to-guides/user/create-iam-user.html">Create IAM User</a> — User management how-to</li>
 <li><a href="../../how-to-guides/user/create-iam-group.html">Create IAM Group</a> — Group management how-to</li>
+<li><a href="../../how-to-guides/user/connect-identity-provider.html">Connect Your Company Identity Provider</a> — How organisation administrators connect it</li>
 <li><a href="../../integrations/keycloak.html">Keycloak Integration</a> — Architecture reference for platform operators</li>
 </ul>
 

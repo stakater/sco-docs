@@ -3097,6 +3097,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../how-to-guides/user/add-openshift-node-pool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Add a Node Pool to an OpenShift Cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../how-to-guides/user/connect-to-openshift-cluster.html" class="md-nav__link">
         
   
@@ -5879,6 +5907,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../api-reference/public-apis/openshift-node-pool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift Node Pool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api-reference/public-apis/virtual-machine.html" class="md-nav__link">
         
   
@@ -6437,34 +6493,6 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Organisation Identity Provider Federation">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#configuring-ldap-federation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configuring LDAP federation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#configuring-an-oidc-identity-provider-eg-azure-ad-google" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configuring an OIDC identity provider (e.g., Azure AD, Google)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -6818,34 +6846,6 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Organisation Identity Provider Federation">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#configuring-ldap-federation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configuring LDAP federation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#configuring-an-oidc-identity-provider-eg-azure-ad-google" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configuring an OIDC identity provider (e.g., Azure AD, Google)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -6910,7 +6910,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
 
 <h1 id="keycloak">Keycloak<a class="headerlink" href="#keycloak" title="Permanent link">#</a></h1>
-<p>Keycloak is the identity platform embedded in SCO. It provides each organisation with a fully isolated, production-grade identity provider (IdP) — supporting SSO, OIDC, SAML, LDAP federation, and fine-grained role management — without any shared identity pool between tenants.</p>
+<p>Keycloak is the identity platform embedded in SCO. It provides each organisation with a fully isolated, production-grade identity provider (IdP) — supporting single sign-on over OIDC and fine-grained role management — without any shared identity pool between tenants.</p>
 <hr>
 <h2 id="role-in-sco">Role in SCO<a class="headerlink" href="#role-in-sco" title="Permanent link">#</a></h2>
 <p>Every organisation on the platform gets its own Keycloak <strong>realm</strong>. A realm is a completely isolated identity namespace: users, groups, clients, roles, and authentication flows within one realm have no visibility into any other realm. An organisation's administrators manage their realm independently; platform operators manage the Keycloak instance itself.</p>
@@ -6919,7 +6919,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 │   ├── Users (Alice, Bob, Carol)
 │   ├── Groups (developers, admins)
 │   ├── Clients (SCO console, kubectl OIDC)
-│   └── Identity providers (corporate LDAP, Google SSO)
+│   └── Identity providers (the company's OIDC identity provider)
 └── realm: org-globex      ← Organisation B's isolated IdP
     ├── Users (different set)
     └── ...
@@ -6933,7 +6933,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <li><strong>No cross-realm token validity</strong> — a token issued in one realm cannot authenticate against another</li>
 <li><strong>Independent authentication flows</strong> — each organisation can configure its own MFA, password policy, and session settings</li>
 <li><strong>Isolated client registrations</strong> — OIDC clients (e.g., the web console, ArgoCD integrations) are registered per realm, scoped to that organisation</li>
-<li><strong>Independent federation</strong> — each organisation can connect its own LDAP directory or enterprise SSO without affecting others</li>
+<li><strong>Independent federation</strong> — each organisation can connect its own company identity provider over OIDC without affecting others</li>
 </ul>
 <hr>
 <h2 id="realm-lifecycle">Realm Lifecycle<a class="headerlink" href="#realm-lifecycle" title="Permanent link">#</a></h2>
@@ -6942,63 +6942,24 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <li>Creates a new Keycloak realm with the organisation's name</li>
 <li>Configures default client scopes and role mappings</li>
 <li>Sets up the OIDC client for the web console</li>
-<li>Optionally configures an identity provider federation if the organisation has a corporate SSO</li>
 </ol>
+<p>A company identity provider is not part of the <code>Organization</code> claim. The organisation's administrators connect it later, see <a href="#organisation-identity-provider-federation">Organisation Identity Provider Federation</a>.</p>
 <p>When an organisation is deleted, its realm and all associated users, groups, and clients are removed.</p>
 <p>Platform operators do not need to manually create or configure realms in most cases. The automation handles the full lifecycle.</p>
 <hr>
 <h2 id="organisation-identity-provider-federation">Organisation Identity Provider Federation<a class="headerlink" href="#organisation-identity-provider-federation" title="Permanent link">#</a></h2>
-<p>Organisations with an existing corporate directory (LDAP, Active Directory, Google Workspace, Azure AD, <code>Okta</code>) can federate that identity provider into their Keycloak realm. Users then log in with their existing corporate credentials; Keycloak handles the federation transparently.</p>
-<h3 id="configuring-ldap-federation">Configuring LDAP federation<a class="headerlink" href="#configuring-ldap-federation" title="Permanent link">#</a></h3>
-<p>In the Keycloak admin console for the organisation's realm, navigate to <strong>User Federation</strong> and add an LDAP provider:</p>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Vendor</td>
-<td>Active Directory / Other</td>
-</tr>
-<tr>
-<td>Connection URL</td>
-<td><code>ldap://ldap.example.com:389</code></td>
-</tr>
-<tr>
-<td>Bind DN</td>
-<td><code>cn=svc-keycloak,ou=service,dc=example,dc=com</code></td>
-</tr>
-<tr>
-<td>Bind Credential</td>
-<td>Service account password</td>
-</tr>
-<tr>
-<td>Users DN</td>
-<td><code>ou=users,dc=example,dc=com</code></td>
-</tr>
-<tr>
-<td>uuid LDAP Attribute</td>
-<td><code>objectGUID</code> (AD) or <code>entryUUID</code></td>
-</tr>
-<tr>
-<td>User Object Classes</td>
-<td><code>person, organizationalPerson, user</code></td>
-</tr>
-</tbody>
-</table>
-<p>After saving, trigger a <strong>Sync all users</strong> to import the directory. Users can then log in with their LDAP credentials.</p>
-<h3 id="configuring-an-oidc-identity-provider-eg-azure-ad-google">Configuring an OIDC identity provider (e.g., Azure AD, Google)<a class="headerlink" href="#configuring-an-oidc-identity-provider-eg-azure-ad-google" title="Permanent link">#</a></h3>
-<p>In the realm, navigate to <strong>Identity Providers</strong> and add an OIDC provider:</p>
-<div class="highlight"><pre><span></span><code>Authorization URL: https://login.microsoftonline.com/&lt;tenant-id&gt;/oauth2/v2.0/authorize
-Token URL:         https://login.microsoftonline.com/&lt;tenant-id&gt;/oauth2/v2.0/token
-Client ID:         &lt;application-id-from-azure&gt;
-Client Secret:     &lt;client-secret-from-azure&gt;
-Default Scopes:    openid email profile
-</code></pre></div>
-<p>Configure <strong>First Broker Login</strong> flow to control how new users are handled on first login (auto-create, require email verification, link to existing account, etc.).</p>
+<p>An organisation can connect the identity provider its company already uses, such as <code>Okta</code> or Microsoft <code>Entra</code> ID, to its realm. Users of the email domains it lists then sign in with their company account.</p>
+<p>Organisation administrators set this up themselves with an <code>IdentityProvider</code> claim (<code>iam.cloud.stakater.com/v1</code>). See <a href="../how-to-guides/user/connect-identity-provider.html">How to Connect Your Company Identity Provider</a> and the <a href="../api-reference/public-apis/iam-identity-provider.html">IdentityProvider API reference</a>. For each claim, the platform creates in the organisation's realm:</p>
+<ul>
+<li>An OIDC identity provider, with the claim's name as its alias</li>
+<li>Ownership of the listed email domains, so that users of those domains are sent to the identity provider</li>
+<li>The client ID and client secret, copied from the organisation's Vault and kept in step with it</li>
+</ul>
+<p>Only OIDC identity providers can be connected. LDAP user federation and SAML identity providers are not offered through the platform API.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The platform manages only identity providers that come from an <code>IdentityProvider</code> claim. An identity provider or LDAP user federation added by hand in the Keycloak admin console has no claim and no status, its credentials do not come from the organisation's Vault, and the organisation's administrators cannot see or change it through the platform. Use the claim instead.</p>
+</div>
 <hr>
 <h2 id="managing-users-and-groups-via-sco-apis">Managing Users and Groups via SCO APIs<a class="headerlink" href="#managing-users-and-groups-via-sco-apis" title="Permanent link">#</a></h2>
 <p>Platform operators and organisation administrators can manage users and groups through the SCO public APIs, without accessing Keycloak directly:</p>
@@ -7034,7 +6995,7 @@ Default Scopes:    openid email profile
 <ul>
 <li>Adding a user to the <code>developers</code> group in Keycloak automatically grants them developer-level access to all projects that have bound that group</li>
 <li>Removing a user from a group or disabling their account in Keycloak immediately revokes access — no separate Kubernetes RBAC update required</li>
-<li>Group membership from an LDAP federation is honoured: a user in an AD group gets the corresponding project access without any manual mapping</li>
+<li>Groups from a company identity provider are not imported. Users who sign in through one get access by their email address, in organisation groups and projects</li>
 </ul>
 <hr>
 <h2 id="platform-operator-access">Platform Operator Access<a class="headerlink" href="#platform-operator-access" title="Permanent link">#</a></h2>

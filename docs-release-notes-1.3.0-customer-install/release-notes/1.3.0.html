@@ -8022,6 +8022,10 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.2
 <td><code>crossplane-function-random-string</code></td>
 <td>No platform composition uses it. A composition of your own that uses this function needs the function installed by you</td>
 </tr>
+<tr>
+<td><code>operator-catalogs</code></td>
+<td>No longer part of the <code>scobasic</code> variant: the operators its two catalogs serve are only part of <code>hosting</code>, where it stays. <code>ksp-system</code> 0.0.57 from the distribution registry still installs it, see <a href="#getting-this-release">Getting This Release</a></td>
+</tr>
 </tbody>
 </table>
 <h3 id="upgrade-paths">Upgrade Paths<a class="headerlink" href="#upgrade-paths" title="Permanent link">#</a></h3>
@@ -8042,7 +8046,7 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.2
 <tr>
 <td><code>ksp-system</code> 0.0.56 from the distribution registry (<code>kubestack-config</code> 0.8.10, <code>kubestack-plus</code> 0.1.1)</td>
 <td>Supported, tested in place</td>
-<td>Do the actions before upgrading in <a href="#breaking-changes">Breaking Changes</a> first. They are written for an upgrade from the previous platform release: <code>ksp-system</code> 0.0.56 already has some of these changes, so run every check all the same. Then upgrade to <code>ksp-system</code> 0.0.57 as described in <a href="../installation/scobasic.html#upgrading-the-platform">Upgrading the platform</a>. On this upgrade the default team Tenants stay, see <a href="#default-team-tenants-are-no-longer-created">Default team Tenants are no longer created</a></td>
+<td>Do the actions before upgrading in <a href="#breaking-changes">Breaking Changes</a> first. They are written for an upgrade from the previous platform release. Two of the four changes are already in effect on <code>ksp-system</code> 0.0.56: the validation of project access and the removal of the size <code>small</code>. The other two come with this upgrade: Multi Tenant Operator 1.11.1 and the default team Tenants. Then upgrade to <code>ksp-system</code> 0.0.57 as described in <a href="../installation/scobasic.html#upgrading-the-platform">Upgrading the platform</a>. On this upgrade the default team Tenants stay, see <a href="#default-team-tenants-are-no-longer-created">Default team Tenants are no longer created</a></td>
 </tr>
 </tbody>
 </table>
@@ -8479,8 +8483,8 @@ kubectl<span class="w"> </span>get<span class="w"> </span>csv<span class="w"> </
 <td>Choose the operator when you install the cluster</td>
 </tr>
 <tr>
-<td>On an installation of <code>ksp-system</code> 0.0.57 from the distribution registry, <code>User</code> and <code>Group</code> claims are created but never become ready</td>
-<td>Upgrade to <code>ksp-system</code> 0.0.60 or later, or create the missing object yourself. See <a href="../installation/scobasic.html#users-and-groups-are-created-but-never-become-ready">Users and groups are created but never become Ready</a></td>
+<td><code>User</code> and <code>Group</code> claims are created but never become ready. The same holds for <code>IdentityProvider</code> claims where that API is installed. This release does not install the connection object they need, the <code>ClusterProviderConfig</code> named <code>keycloak-config-rhbk-public</code></td>
+<td>Create the object yourself, or upgrade to a release that installs it: <code>ksp-system</code> 0.0.60 or later on an installation from the distribution registry. See <a href="../installation/scobasic.html#users-and-groups-are-created-but-never-become-ready">Users and groups are created but never become Ready</a></td>
 </tr>
 </tbody>
 </table>

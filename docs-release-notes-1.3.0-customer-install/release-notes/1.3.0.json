@@ -14,7 +14,7 @@
     {
       "from": null,
       "supported": true,
-      "notes": "From the distribution registry: ksp-system 0.0.56 (kubestack-config 0.8.10, kubestack-plus 0.1.1) to ksp-system 0.0.57. Tested in place. Do the actions in breakingChanges[].before first: they are written for an upgrade from the previous platform release, and ksp-system 0.0.56 already has some of these changes, so run every check all the same. Then upgrade as described in ../installation/scobasic.html#upgrading-the-platform. On this upgrade the default team Tenants stay, see the breaking change with id default-team-tenants-removed."
+      "notes": "From the distribution registry: ksp-system 0.0.56 (kubestack-config 0.8.10, kubestack-plus 0.1.1) to ksp-system 0.0.57. Tested in place. Do the actions in breakingChanges[].before first: they are written for an upgrade from the previous platform release. Two of the four changes are already in effect on ksp-system 0.0.56: the validation of project access and the removal of the size small. The other two come with this upgrade: Multi Tenant Operator 1.11.1 and the default team Tenants. Then upgrade as described in ../installation/scobasic.html#upgrading-the-platform. On this upgrade the default team Tenants stay, see the breaking change with id default-team-tenants-removed."
     }
   ],
   "components": [
@@ -30,7 +30,7 @@
       "type": "crossplane-package",
       "version": "0.1.2",
       "change": "changed",
-      "summary": "Installs sco-package-platform-config. Adds the optional gitopsProject parameter. On an installation from the distribution registry, ksp-system 0.0.57 (the Helm chart crossplane-package-ksp-system at version 0.0.57) installs 0.1.1 instead, which has the changes listed here. One difference shows on the scobasic variant: with 0.1.1 the Application operator-catalogs is still installed, and 0.1.2 no longer installs it."
+      "summary": "Installs sco-package-platform-config. Adds the optional gitopsProject parameter. On an installation from the distribution registry, ksp-system 0.0.57 (the Helm chart crossplane-package-ksp-system at version 0.0.57, which ksp v2.12.1, v2.13.0 and v2.14.0 install) installs ghcr.io/stakater/registry/xpackage/kubestack-config:0.8.28 and ghcr.io/stakater/registry/xpackage/kubestack-plus:0.1.1. 0.1.1 has the changes listed here. One difference shows on the scobasic variant: with 0.1.1 the Application operator-catalogs is still installed, and 0.1.2 no longer installs it."
     },
     {
       "name": "networking-config",
@@ -679,6 +679,16 @@
       "version": null,
       "change": "removed",
       "summary": "No platform composition uses it."
+    },
+    {
+      "name": "operator-catalogs",
+      "type": "helm-chart",
+      "version": "0.0.2",
+      "change": "changed",
+      "summary": "No longer part of the scobasic variant: the operators its two catalogs serve are only part of hosting, where it stays. ksp-system 0.0.57 from the distribution registry still installs it on scobasic, because it installs kubestack-plus 0.1.1.",
+      "variants": [
+        "hosting"
+      ]
     }
   ],
   "breakingChanges": [
@@ -1118,8 +1128,8 @@
       "workaround": "Choose the operator when you install the cluster."
     },
     {
-      "summary": "On an installation of ksp-system 0.0.57 from the distribution registry, User and Group claims are created but never become ready.",
-      "workaround": "Upgrade to ksp-system 0.0.60 or later, or create the missing object yourself. See ../installation/scobasic.html#users-and-groups-are-created-but-never-become-ready."
+      "summary": "User and Group claims are created but never become ready. The same holds for IdentityProvider claims where that API is installed. This release does not install the connection object they need, the ClusterProviderConfig named keycloak-config-rhbk-public.",
+      "workaround": "Create the object yourself, or upgrade to a release that installs it: ksp-system 0.0.60 or later on an installation from the distribution registry. See ../installation/scobasic.html#users-and-groups-are-created-but-never-become-ready."
     }
   ]
 }

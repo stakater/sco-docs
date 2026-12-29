@@ -14,20 +14,10 @@
     {
       "from": null,
       "supported": true,
-      "notes": "From the distribution registry: ksp-system 0.0.56 (kubestack-config 0.8.10, kubestack-plus 0.1.1) to ksp-system 0.0.57. Tested in place. Do the actions in breakingChanges[].before first, then upgrade as described in ../installation/scobasic.html#upgrading-the-platform. On this upgrade the default team Tenants stay, see the breaking change with id default-team-tenants-removed."
+      "notes": "From the distribution registry: ksp-system 0.0.56 (kubestack-config 0.8.10, kubestack-plus 0.1.1) to ksp-system 0.0.57. Tested in place. Do the actions in breakingChanges[].before first: they are written for an upgrade from the previous platform release, and ksp-system 0.0.56 already has some of these changes, so run every check all the same. Then upgrade as described in ../installation/scobasic.html#upgrading-the-platform. On this upgrade the default team Tenants stay, see the breaking change with id default-team-tenants-removed."
     }
   ],
   "components": [
-    {
-      "name": "crossplane-package-ksp-system",
-      "type": "helm-chart",
-      "version": "0.0.57",
-      "change": "changed",
-      "summary": "The ksp-system release that carries this release in the distribution registry (ghcr.io/stakater/registry). Installs kubestack-config 0.8.28 and kubestack-plus 0.1.1. Installed by ksp v2.12.1, v2.13.0 and v2.14.0, or with helm upgrade --version 0.0.57.",
-      "variants": [
-        "scobasic"
-      ]
-    },
     {
       "name": "kubestack-config",
       "type": "crossplane-package",
@@ -40,7 +30,7 @@
       "type": "crossplane-package",
       "version": "0.1.2",
       "change": "changed",
-      "summary": "Installs sco-package-platform-config. Adds the optional gitopsProject parameter. On an installation from the distribution registry, ksp-system 0.0.57 installs 0.1.1 instead, which has the changes listed here."
+      "summary": "Installs sco-package-platform-config. Adds the optional gitopsProject parameter. On an installation from the distribution registry, ksp-system 0.0.57 (the Helm chart crossplane-package-ksp-system at version 0.0.57) installs 0.1.1 instead, which has the changes listed here. One difference shows on the scobasic variant: with 0.1.1 the Application operator-catalogs is still installed, and 0.1.2 no longer installs it."
     },
     {
       "name": "networking-config",
@@ -1126,6 +1116,10 @@
     {
       "summary": "externalSecrets.operator cannot be changed on a running cluster.",
       "workaround": "Choose the operator when you install the cluster."
+    },
+    {
+      "summary": "On an installation of ksp-system 0.0.57 from the distribution registry, User and Group claims are created but never become ready.",
+      "workaround": "Upgrade to ksp-system 0.0.60 or later, or create the missing object yourself. See ../installation/scobasic.html#users-and-groups-are-created-but-never-become-ready."
     }
   ]
 }

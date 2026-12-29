@@ -30,7 +30,7 @@
       "type": "crossplane-package",
       "version": "0.1.2",
       "change": "changed",
-      "summary": "Installs sco-package-platform-config. Adds the optional gitopsProject parameter. On an installation from the distribution registry, ksp-system 0.0.57 (the Helm chart crossplane-package-ksp-system at version 0.0.57, which ksp v2.12.1, v2.13.0 and v2.14.0 install) installs ghcr.io/stakater/registry/xpackage/kubestack-config:0.8.28 and ghcr.io/stakater/registry/xpackage/kubestack-plus:0.1.1. 0.1.1 has the changes listed here. One difference shows on the scobasic variant: with 0.1.1 the Application operator-catalogs is still installed, and 0.1.2 no longer installs it."
+      "summary": "Installs sco-package-platform-config. Adds the optional gitopsProject parameter. On an installation from the distribution registry, ksp-system 0.0.57 (the Helm chart crossplane-package-ksp-system at version 0.0.57, which ksp v2.12.1, v2.13.0 and v2.14.0 install) installs ghcr.io/stakater/registry/xpackage/kubestack-config:0.8.28 and ghcr.io/stakater/registry/xpackage/kubestack-plus:0.1.1. 0.1.1 has the changes listed here. One difference shows on the scobasic variant: with 0.1.1 the Application operator-catalogs is still installed, and 0.1.2 no longer installs it. Both packages of this release are published in the distribution registry: kubestack-plus 0.1.2 is there as ghcr.io/stakater/registry/xpackage/kubestack-plus:0.1.2, but no version of the chart installs it. An installation from the chart does not need it: keep the versions the chart installs."
     },
     {
       "name": "networking-config",

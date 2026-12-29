@@ -7510,6 +7510,7 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.2
 </tbody>
 </table>
 <p>The chart installs <code>kubestack-plus</code> 0.1.1, not 0.1.2. Every change this page lists for <code>kubestack-plus</code> is in 0.1.1 too. One difference shows on the <code>scobasic</code> variant: with 0.1.1 the Application <code>operator-catalogs</code> is still installed, and 0.1.2 no longer installs it.</p>
+<p>Both packages of this release are published in the distribution registry. <code>kubestack-plus</code> 0.1.2 is there as <code>ghcr.io/stakater/registry/xpackage/kubestack-plus:0.1.2</code>, but no version of the chart installs it. An installation from the chart does not need it: keep the versions the chart installs.</p>
 <h2 id="highlights">Highlights<a class="headerlink" href="#highlights" title="Permanent link">#</a></h2>
 <ul>
 <li><strong>New: platform configuration APIs.</strong> Tune the platform with typed, validated resources in <code>config.platform.stakater.com/v1alpha1</code>. The first is <code>NetworkingConfig</code>, for network isolation and egress rules of platform namespaces.</li>

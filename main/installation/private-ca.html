@@ -7422,6 +7422,8 @@ a minute, without restarting.</p>
 </tr>
 </tbody>
 </table>
+<p>Create the <code>*.public.&lt;base&gt;</code> record before you create the first organization, see
+<a href="scobasic.html#a-new-organization-stays-not-ready-because-of-its-vault">A new organization stays not ready because of its Vault</a>.</p>
 <p>Find the second router's address with:</p>
 <div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>-n<span class="w"> </span>openshift-ingress<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>LoadBalancer
 </code></pre></div>

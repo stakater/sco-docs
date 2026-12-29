@@ -40,7 +40,7 @@
       "type": "crossplane-package",
       "version": "0.1.2",
       "change": "changed",
-      "summary": "Installs sco-package-platform-config. Adds the optional gitopsProject parameter. From the distribution registry, ksp-system 0.0.57 installs 0.1.1 instead: 0.1.2 is not in that registry, and 0.1.1 has the changes listed here."
+      "summary": "Installs sco-package-platform-config. Adds the optional gitopsProject parameter. On an installation from the distribution registry, ksp-system 0.0.57 installs 0.1.1 instead, which has the changes listed here."
     },
     {
       "name": "networking-config",

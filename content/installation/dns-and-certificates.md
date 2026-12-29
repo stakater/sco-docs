@@ -97,7 +97,7 @@ With `dns.type: byo` the platform creates no records. You need:
 | For | Records | When |
 |---|---|---|
 | The cluster | `api.<base>` and `*.apps.<base>` | They exist on an installed cluster |
-| The platform's second router | `*.public.<base>` | Once `ksp up` has run |
+| The platform's second router | `*.public.<base>` | Once `ksp up` has run, and before you create the first organization |
 | Each hosted OpenShift cluster | `api.<cluster>.<domain>` and `*.apps.<cluster>.<domain>` | When a user creates the cluster, after you [switch hosted clusters to your DNS](private-ca.md#switch-hosted-clusters-to-your-dns) |
 | The platform mesh | Four names under `public.<base>` | Only when `meshPlatform.enabled` is `true` |
 | Branded host names | One for each name you choose | Only when you use them, see [Branded URLs](branded-urls.md) |

@@ -97,7 +97,9 @@
   {
     "version": "fix-1.3-organizations-next-steps-link",
     "title": "fix-1.3-organizations-next-steps-link",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "feat-api-reference-s3-postgres",
@@ -142,9 +144,7 @@
   {
     "version": "docs-release-notes-1.3.0-customer-install",
     "title": "docs-release-notes-1.3.0-customer-install",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-release-notes-next-eso-default",

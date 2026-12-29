@@ -3040,6 +3040,34 @@ This documentation is either for an old version, or for the unreleased 'main' ve
   
   
     <li class="md-nav__item">
+      <a href="../how-to-guides/user/add-openshift-node-pool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Add a Node Pool to an OpenShift Cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../how-to-guides/user/connect-to-openshift-cluster.html" class="md-nav__link">
         
   
@@ -3851,6 +3879,17 @@ This documentation is either for an old version, or for the unreleased 'main' ve
     <span class="md-ellipsis">
       
         Useful Flags
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pre-flight-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-flight checks
       
     </span>
   </a>
@@ -6107,6 +6146,34 @@ This documentation is either for an old version, or for the unreleased 'main' ve
   
   
     <li class="md-nav__item">
+      <a href="../api-reference/public-apis/openshift-node-pool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift Node Pool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api-reference/public-apis/virtual-machine.html" class="md-nav__link">
         
   
@@ -6949,6 +7016,17 @@ This documentation is either for an old version, or for the unreleased 'main' ve
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#pre-flight-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-flight checks
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7412,6 +7490,18 @@ packages, and images — at that registry. It works with every <code>ksp</code> 
 </thead>
 <tbody>
 <tr>
+<td><code>--environment-config env-config.yaml</code></td>
+<td>Values for the cluster's <code>cluster-defaults</code> configuration, such as the base domain and the storage class. Required on a first install: without it <code>ksp up</code> stops before it installs <code>ksp-system</code></td>
+</tr>
+<tr>
+<td><code>--registry-secret registry-secret.yaml</code></td>
+<td>Registry credentials file, see <a href="#step-3-prepare-registry-credentials">Step 3</a></td>
+</tr>
+<tr>
+<td><code>--trusted-ca root-ca.pem</code></td>
+<td>Your private root CA certificate (PEM). Only when the <code>KubeStackConfig</code> claim sets <code>certificate.privateCA: true</code>, see <a href="private-ca.html">Private Certificate Authority</a></td>
+</tr>
+<tr>
 <td><code>--trace</code></td>
 <td>Start an interactive trace session after applying claims to monitor progress</td>
 </tr>
@@ -7455,12 +7545,47 @@ packages, and images — at that registry. It works with every <code>ksp</code> 
 <td><code>--force</code></td>
 <td>Force installation even if KubeStackConfig claim already exists</td>
 </tr>
+<tr>
+<td><code>--brownfield</code></td>
+<td>Continue on a cluster that already has some of the components <code>ksp up</code> installs, for example OpenShift GitOps, and install only what is missing. Without it <code>ksp up</code> stops on such a cluster</td>
+</tr>
+<tr>
+<td><code>--skip-preflight</code></td>
+<td>Skip the <a href="#pre-flight-checks">pre-flight checks</a>. From v2.10.0</td>
+</tr>
+<tr>
+<td><code>--skip-openshift-version-check</code></td>
+<td>Apply the claims although the cluster's OpenShift minor is not one the platform release declares support for, see <a href="prerequisites.html#openshift-version">OpenShift version</a></td>
+</tr>
 </tbody>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Air-gapped or no-cloud installs: decide the unseal method now</p>
 <p>The platform's secret store unseals via AWS KMS by default, which requires cloud egress. If this cluster cannot reach a cloud KMS, you must select the static unseal method <strong>on this first install</strong> — it is fixed at initialisation and cannot be changed afterwards by editing configuration. See <a href="openbao-unseal.html">Secret Store Unseal Method</a>.</p>
 </div>
+<h3 id="pre-flight-checks">Pre-flight checks<a class="headerlink" href="#pre-flight-checks" title="Permanent link">#</a></h3>
+<p>From v2.10.0, <code>ksp up</code> checks your files and the cluster before it changes anything. There are two groups of checks. A group prints all the problems it finds in one list, each with the field or object to fix, and then stops the run.</p>
+<p>On your files, before it asks you to confirm the cluster:</p>
+<ul>
+<li><code>helm</code> is on your <code>PATH</code> and is version 3.18 or later. See <a href="prerequisites.html#helm">Helm</a>.</li>
+<li>The <code>--environment-config</code> file has every <code>clusterDefaults</code> field the variant needs. An empty value counts as missing. For <code>scobasic</code> these are <code>clusterDefaults.baseDomain</code> and <code>clusterDefaults.rhbkUrl</code>. <code>ksp prerequisites --variant &lt;variant&gt;</code> lists them.</li>
+<li>No value in that file still holds a placeholder such as <code>&lt;APPS_DOMAIN&gt;</code>. Only placeholders made of letters, digits and underscores are found. One with a hyphen, such as <code>&lt;apps-domain&gt;</code>, is not, so read the file yourself as well.</li>
+<li><code>clusterDefaults.baseDomain</code> is the same as <code>spec.parameters.domain</code> in the claim.</li>
+</ul>
+<p>On the cluster, after you confirm it and before the first change:</p>
+<ul>
+<li>Your user is a cluster administrator: <code>kubectl auth can-i '*' '*' --all-namespaces</code> answers <code>yes</code>.</li>
+<li>The StorageClass named in <code>clusterDefaults.storage.persistentStorageClassName</code> exists.</li>
+<li>For <code>scobasic</code>, the cluster has a default StorageClass. See <a href="scobasic.html#storage">Storage</a>.</li>
+<li>With <code>--trusted-ca</code>, from v2.11.1: <code>ksp up</code> can add your CA to the cluster's trust. See <a href="private-ca.html">Private Certificate Authority</a>.</li>
+</ul>
+<p>A run that fails these checks ends like this:</p>
+<div class="highlight"><pre><span></span><code>Error: pre-flight (files): 2 check(s) failed, nothing was changed on the cluster:
+  - [helm] helm: helm v3.14.4 is too old: 3.18 or newer is needed to pull the OCI charts
+  - [environment-config] clusterDefaults.rhbkUrl: missing in --environment-config; needed by rhbk-config (RHBK URL derived from cluster domain)
+Fix these and re-run, or pass --skip-preflight to install anyway.
+</code></pre></div>
+<p>Fix what the list names and run <code>ksp up</code> again. <code>--skip-preflight</code> skips both groups of checks. Two checks always run, with or without the flag: the one on the private CA file (<code>--trusted-ca</code>) and the one on <code>gitopsChartsUrl</code>. From v3.0.0 the registry profile check always runs too (see <a href="#step-3-prepare-registry-credentials">Step 3</a>). The <a href="prerequisites.html#openshift-version">OpenShift version</a> check comes later, right before the claims are applied, and has its own flag.</p>
 <h2 id="step-5-monitor-installation">Step 5: Monitor Installation<a class="headerlink" href="#step-5-monitor-installation" title="Permanent link">#</a></h2>
 <p>The command outputs progress as it runs:</p>
 <div class="highlight"><pre><span></span><code>✓ Checking cluster capabilities...
@@ -7586,17 +7711,18 @@ oc<span class="w"> </span>describe<span class="w"> </span>pod<span class="w"> </
 </code></pre></div>
 <p>Common causes include slow image pulls (especially on first install), insufficient node resources, or pending PVCs. Increase the timeout with <code>--timeout 10m</code> and retry.</p>
 <h3 id="brownfield-recovery">Brownfield recovery<a class="headerlink" href="#brownfield-recovery" title="Permanent link">#</a></h3>
-<p>If <code>ksp up</code> reports an invalid cluster state (e.g., KubeStackPlus exists without KubeStackConfig):</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Check what's currently installed</span>
-oc<span class="w"> </span>get<span class="w"> </span>kubestackconfig<span class="w"> </span>-n<span class="w"> </span>ksp-system
+<p>If <code>ksp up</code> stops on a cluster that already has part of the platform, check what is installed:</p>
+<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>kubestackconfig<span class="w"> </span>-n<span class="w"> </span>ksp-system
 oc<span class="w"> </span>get<span class="w"> </span>kubestackplus<span class="w"> </span>-n<span class="w"> </span>ksp-system
 helm<span class="w"> </span>list<span class="w"> </span>-n<span class="w"> </span>ksp-system
-
-<span class="c1"># If you need to start fresh, remove existing claims first</span>
-oc<span class="w"> </span>delete<span class="w"> </span>kubestackplus<span class="w"> </span>&lt;name&gt;<span class="w"> </span>-n<span class="w"> </span>ksp-system
-oc<span class="w"> </span>delete<span class="w"> </span>kubestackconfig<span class="w"> </span>&lt;name&gt;<span class="w"> </span>-n<span class="w"> </span>ksp-system
 </code></pre></div>
-<p>Then re-run <code>ksp up</code>. Use <code>--force</code> to override an existing KubeStackConfig claim if needed.</p>
+<p>Then:</p>
+<ul>
+<li><strong>The installation stopped part-way.</strong> Run <code>ksp up</code> again with the same files. It checks what is already on the cluster and continues from there, see <a href="#brownfield-clusters">Brownfield Clusters</a>.</li>
+<li><strong>You changed a claim file.</strong> Apply it with <code>oc apply -f &lt;claim-file&gt;</code>.</li>
+<li><strong><code>ksp up</code> reports <code>Invalid Cluster State</code>.</strong> A <code>KubeStackPlus</code> claim exists without a <code>KubeStackConfig</code> claim. Send the output of the commands above to Stakater support.</li>
+</ul>
+<p>Do not delete a claim to start again. Deleting the <code>KubeStackConfig</code> or <code>KubeStackPlus</code> claim does not reinstall anything: it starts removing what the claim installed. See <a href="scobasic.html#unhealthy-applications-do-not-delete-them-to-retry">Unhealthy Applications: do not delete them to retry</a>.</p>
 <h3 id="dns-and-tls-verification">DNS and TLS verification<a class="headerlink" href="#dns-and-tls-verification" title="Permanent link">#</a></h3>
 <p>If ingress routes are not accessible after installation:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Verify wildcard DNS resolves</span>
@@ -7610,14 +7736,13 @@ oc<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </sp
 </code></pre></div>
 <p>Wildcard DNS and TLS certificates must be configured before running <code>ksp up</code>, as several components create ingress routes during deployment.</p>
 <h2 id="uninstalling-sco">Uninstalling SCO<a class="headerlink" href="#uninstalling-sco" title="Permanent link">#</a></h2>
+<p><code>ksp</code> has no uninstall command. <code>ksp up</code> installs the platform; it does not remove it.</p>
+<p>Do not remove SCO by deleting the <code>KubeStackConfig</code> or <code>KubeStackPlus</code> claim, or the <code>ksp-system</code> namespace. Deleting a claim starts removing every component it installed, including operators: each component is an Argo CD Application, and Argo CD deletes what the Application deployed. This removal can stop half-way, with resources stuck in deletion, and the cluster then needs manual clean-up.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Uninstalling SCO removes all organisations, projects, and provisioned resources. Ensure you have backups before proceeding.</p>
+<p>Removing SCO removes all organisations, projects and provisioned resources, with their data. Make sure you have backups first.</p>
 </div>
-<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>delete<span class="w"> </span>kubestackplus<span class="w"> </span>&lt;name&gt;<span class="w"> </span>-n<span class="w"> </span>ksp-system
-oc<span class="w"> </span>delete<span class="w"> </span>kubestackconfig<span class="w"> </span>&lt;name&gt;<span class="w"> </span>-n<span class="w"> </span>ksp-system
-oc<span class="w"> </span>delete<span class="w"> </span>namespace<span class="w"> </span>ksp-system
-</code></pre></div>
+<p>Contact Stakater support before you remove SCO from a cluster.</p>
 <h2 id="whats-next">What's Next?<a class="headerlink" href="#whats-next" title="Permanent link">#</a></h2>
 <ul>
 <li><a href="configuration.html">Configuration</a> - Configure SCO for your environment</li>

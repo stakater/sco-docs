@@ -20,6 +20,11 @@
     "aliases": []
   },
   {
+    "version": "sync-console-ui-extensions",
+    "title": "sync-console-ui-extensions",
+    "aliases": []
+  },
+  {
     "version": "renovate-0.1-stakater-vale-package-0.x",
     "title": "renovate-0.1-stakater-vale-package-0.x",
     "aliases": []

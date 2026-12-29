@@ -125,6 +125,9 @@ with `-o yaml`. Two common causes:
   release refers to a chart outside the distribution registry; upgrade it, see
   [Upgrading the platform](../../installation/scobasic.md#upgrading-the-platform).
 
+If the organization's secret store is the part that is not ready, see
+[A new organization stays not ready because of its Vault](../../installation/scobasic.md#a-new-organization-stays-not-ready-because-of-its-vault).
+
 ## Step 3: Hand Over to the Organization Administrator
 
 No credentials email is sent, so share the following with the new organization administrator over a secure channel:

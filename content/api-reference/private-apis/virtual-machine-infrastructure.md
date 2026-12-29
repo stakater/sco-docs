@@ -76,10 +76,10 @@ All parameters are nested under `spec.parameters`.
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
-| `cloudInit.user` | `string` | `cloud-user` | Default user for cloud-init |
-| `cloudInit.password` | `string` | — | Password for the default user |
-| `cloudInit.passwordExpire` | `boolean` | `false` | Whether the password should expire |
-| `cloudInit.userData` | `string` | — | Custom cloud-init `userData` (overrides `user`/`password`) |
+| `cloudInit.userData` | `string` | — | Cloud-init `userData`, written into the virtual machine as plain text. Mutually exclusive with `cloudInit.secretRef` |
+| `cloudInit.secretRef.name` | `string` | — | Name of a Secret in the virtual machine's namespace that holds the cloud-init user data under the key `userdata`. The virtual machine does not start until the Secret exists, and starts by itself once it does. Mutually exclusive with `cloudInit.userData` |
+
+Use `secretRef` for user data that holds credentials: it keeps them out of the virtual machine's definition. The fields `cloudInit.user`, `cloudInit.password` and `cloudInit.passwordExpire` are no longer part of the API. They never had an effect; set users and passwords in the user data itself.
 
 ### SSH Public Key
 

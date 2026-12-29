@@ -220,6 +220,9 @@ ksp up --dev-mode
 
 | Flag | Description |
 |------|-------------|
+| `--environment-config env-config.yaml` | Values for the cluster's `cluster-defaults` configuration, such as the base domain and the storage class. Required on a first install: without it `ksp up` stops before it installs `ksp-system` |
+| `--registry-secret registry-secret.yaml` | Registry credentials file, see [Step 3](#step-3-prepare-registry-credentials) |
+| `--trusted-ca root-ca.pem` | Your private root CA certificate (PEM). Only when the `KubeStackConfig` claim sets `certificate.privateCA: true`, see [Private Certificate Authority](private-ca.md) |
 | `--trace` | Start an interactive trace session after applying claims to monitor progress |
 | `--dry-run ./output` | Template charts to a folder instead of installing (for review) |
 | `--extra-secrets secrets.yaml` | Create additional Kubernetes secrets during installation |
@@ -231,9 +234,41 @@ ksp up --dev-mode
 | `--kubecontext <name>` | Override the current kube context for all operations |
 | `--argocd-namespace <ns>` | ArgoCD namespace for repository secret (required in brownfield when ArgoCD is pre-existing) |
 | `--force` | Force installation even if KubeStackConfig claim already exists |
+| `--brownfield` | Continue on a cluster that already has some of the components `ksp up` installs, for example OpenShift GitOps, and install only what is missing. Without it `ksp up` stops on such a cluster |
+| `--skip-preflight` | Skip the [pre-flight checks](#pre-flight-checks). From v2.10.0 |
+| `--skip-openshift-version-check` | Apply the claims although the cluster's OpenShift minor is not one the platform release declares support for, see [OpenShift version](prerequisites.md#openshift-version) |
 
 !!! warning "Air-gapped or no-cloud installs: decide the unseal method now"
     The platform's secret store unseals via AWS KMS by default, which requires cloud egress. If this cluster cannot reach a cloud KMS, you must select the static unseal method **on this first install** — it is fixed at initialisation and cannot be changed afterwards by editing configuration. See [Secret Store Unseal Method](openbao-unseal.md).
+
+### Pre-flight checks
+
+From v2.10.0, `ksp up` checks your files and the cluster before it changes anything. There are two groups of checks. A group prints all the problems it finds in one list, each with the field or object to fix, and then stops the run.
+
+On your files, before it asks you to confirm the cluster:
+
+- `helm` is on your `PATH` and is version 3.18 or later. See [Helm](prerequisites.md#helm).
+- The `--environment-config` file has every `clusterDefaults` field the variant needs. An empty value counts as missing. For `scobasic` these are `clusterDefaults.baseDomain` and `clusterDefaults.rhbkUrl`. `ksp prerequisites --variant <variant>` lists them.
+- No value in that file still holds a placeholder such as `<APPS_DOMAIN>`. Only placeholders made of letters, digits and underscores are found. One with a hyphen, such as `<apps-domain>`, is not, so read the file yourself as well.
+- `clusterDefaults.baseDomain` is the same as `spec.parameters.domain` in the claim.
+
+On the cluster, after you confirm it and before the first change:
+
+- Your user is a cluster administrator: `kubectl auth can-i '*' '*' --all-namespaces` answers `yes`.
+- The StorageClass named in `clusterDefaults.storage.persistentStorageClassName` exists.
+- For `scobasic`, the cluster has a default StorageClass. See [Storage](scobasic.md#storage).
+- With `--trusted-ca`, from v2.11.1: `ksp up` can add your CA to the cluster's trust. See [Private Certificate Authority](private-ca.md).
+
+A run that fails these checks ends like this:
+
+```text
+Error: pre-flight (files): 2 check(s) failed, nothing was changed on the cluster:
+  - [helm] helm: helm v3.14.4 is too old: 3.18 or newer is needed to pull the OCI charts
+  - [environment-config] clusterDefaults.rhbkUrl: missing in --environment-config; needed by rhbk-config (RHBK URL derived from cluster domain)
+Fix these and re-run, or pass --skip-preflight to install anyway.
+```
+
+Fix what the list names and run `ksp up` again. `--skip-preflight` skips both groups of checks. Two checks always run, with or without the flag: the one on the private CA file (`--trusted-ca`) and the one on `gitopsChartsUrl`. From v3.0.0 the registry profile check always runs too (see [Step 3](#step-3-prepare-registry-credentials)). The [OpenShift version](prerequisites.md#openshift-version) check comes later, right before the claims are applied, and has its own flag.
 
 ## Step 5: Monitor Installation
 
@@ -375,20 +410,21 @@ Common causes include slow image pulls (especially on first install), insufficie
 
 ### Brownfield recovery
 
-If `ksp up` reports an invalid cluster state (e.g., KubeStackPlus exists without KubeStackConfig):
+If `ksp up` stops on a cluster that already has part of the platform, check what is installed:
 
 ```bash
-# Check what's currently installed
 oc get kubestackconfig -n ksp-system
 oc get kubestackplus -n ksp-system
 helm list -n ksp-system
-
-# If you need to start fresh, remove existing claims first
-oc delete kubestackplus <name> -n ksp-system
-oc delete kubestackconfig <name> -n ksp-system
 ```
 
-Then re-run `ksp up`. Use `--force` to override an existing KubeStackConfig claim if needed.
+Then:
+
+- **The installation stopped part-way.** Run `ksp up` again with the same files. It checks what is already on the cluster and continues from there, see [Brownfield Clusters](#brownfield-clusters).
+- **You changed a claim file.** Apply it with `oc apply -f <claim-file>`.
+- **`ksp up` reports `Invalid Cluster State`.** A `KubeStackPlus` claim exists without a `KubeStackConfig` claim. Send the output of the commands above to Stakater support.
+
+Do not delete a claim to start again. Deleting the `KubeStackConfig` or `KubeStackPlus` claim does not reinstall anything: it starts removing what the claim installed. See [Unhealthy Applications: do not delete them to retry](scobasic.md#unhealthy-applications-do-not-delete-them-to-retry).
 
 ### DNS and TLS verification
 
@@ -409,14 +445,14 @@ Wildcard DNS and TLS certificates must be configured before running `ksp up`, as
 
 ## Uninstalling SCO
 
-!!! warning
-    Uninstalling SCO removes all organisations, projects, and provisioned resources. Ensure you have backups before proceeding.
+`ksp` has no uninstall command. `ksp up` installs the platform; it does not remove it.
 
-```bash
-oc delete kubestackplus <name> -n ksp-system
-oc delete kubestackconfig <name> -n ksp-system
-oc delete namespace ksp-system
-```
+Do not remove SCO by deleting the `KubeStackConfig` or `KubeStackPlus` claim, or the `ksp-system` namespace. Deleting a claim starts removing every component it installed, including operators: each component is an Argo CD Application, and Argo CD deletes what the Application deployed. This removal can stop half-way, with resources stuck in deletion, and the cluster then needs manual clean-up.
+
+!!! warning
+    Removing SCO removes all organisations, projects and provisioned resources, with their data. Make sure you have backups first.
+
+Contact Stakater support before you remove SCO from a cluster.
 
 ## What's Next?
 

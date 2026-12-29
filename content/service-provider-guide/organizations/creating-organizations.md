@@ -125,6 +125,9 @@ with `-o yaml`. Two common causes:
   release refers to a chart outside the distribution registry; upgrade it, see
   [Upgrading the platform](../../installation/scobasic.md#upgrading-the-platform).
 
+If the organization's secret store is the part that is not ready, see
+[A new organization stays not ready because of its Vault](../../installation/scobasic.md#a-new-organization-stays-not-ready-because-of-its-vault).
+
 ## Step 3: Hand Over to the Organization Administrator
 
 No credentials email is sent, so share the following with the new organization administrator over a secure channel:
@@ -171,6 +174,6 @@ kubectl describe organizations.infrastructure.stakater.com -n kcp-sco-orgs acme-
 ## What's Next?
 
 - [Settings and Responsibilities](organization-settings.md) — What each setting does and what you stay responsible for
-- [Keycloak Realms](keycloak-realms.md) — Configure SSO and identity federation for the organization
+- [Organization Identity](keycloak-realms.md) — How the organization's sign-in is isolated, and how its administrators connect a company identity provider
 - [Project Architecture](../projects/project-architecture.md) — How projects are structured within an organization
 - [Create Project](../../how-to-guides/user/create-project.md) — Create projects for organization users

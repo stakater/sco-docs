@@ -188,6 +188,21 @@ Ensure both fields are `true`. Update the claim and reapply.
 
 ---
 
+### User or group never becomes ready
+
+The claim is accepted, but `READY` stays `False`, for every user and group and
+for as long as you wait.
+
+```bash
+kubectl get user alice
+```
+
+**Cause:** On older platform releases a part of the platform's identity configuration is missing. Nothing is wrong with your claim.
+
+**Fix:** Contact your platform administrator. Administrators find the cause and the fix under [Users and groups are created but never become Ready](../installation/scobasic.md#users-and-groups-are-created-but-never-become-ready).
+
+---
+
 ### User removed from group but still has access
 
 **Cause:** Token caching — the existing session still carries old group membership.

@@ -10,6 +10,11 @@
       "from": null,
       "supported": true,
       "notes": "From the previous platform release: kubestack-config 0.7.23 and kubestack-plus 0.0.71. Do the actions in breakingChanges[].before first."
+    },
+    {
+      "from": null,
+      "supported": true,
+      "notes": "From the distribution registry: ksp-system 0.0.56 (kubestack-config 0.8.10, kubestack-plus 0.1.1) to ksp-system 0.0.57. Tested in place. Do the actions in breakingChanges[].before first: they are written for an upgrade from the previous platform release. Two of the four changes are already in effect on ksp-system 0.0.56: the validation of project access and the removal of the size small. The other two come with this upgrade: Multi Tenant Operator 1.11.1 and the default team Tenants. Then upgrade as described in ../installation/scobasic.html#upgrading-the-platform. On this upgrade the default team Tenants stay, see the breaking change with id default-team-tenants-removed."
     }
   ],
   "components": [
@@ -25,7 +30,7 @@
       "type": "crossplane-package",
       "version": "0.1.2",
       "change": "changed",
-      "summary": "Installs sco-package-platform-config. Adds the optional gitopsProject parameter."
+      "summary": "Installs sco-package-platform-config. Adds the optional gitopsProject parameter. On an installation from the distribution registry, ksp-system 0.0.57 (the Helm chart crossplane-package-ksp-system at version 0.0.57, which ksp v2.12.1, v2.13.0 and v2.14.0 install) installs ghcr.io/stakater/registry/xpackage/kubestack-config:0.8.28 and ghcr.io/stakater/registry/xpackage/kubestack-plus:0.1.1. 0.1.1 has the changes listed here. One difference shows on the scobasic variant: with 0.1.1 the Application operator-catalogs is still installed, and 0.1.2 no longer installs it. Both packages of this release are published in the distribution registry: kubestack-plus 0.1.2 is there as ghcr.io/stakater/registry/xpackage/kubestack-plus:0.1.2, but no version of the chart installs it. An installation from the chart does not need it: keep the versions the chart installs."
     },
     {
       "name": "networking-config",
@@ -674,6 +679,16 @@
       "version": null,
       "change": "removed",
       "summary": "No platform composition uses it."
+    },
+    {
+      "name": "operator-catalogs",
+      "type": "helm-chart",
+      "version": "0.0.2",
+      "change": "changed",
+      "summary": "No longer part of the scobasic variant: the operators its two catalogs serve are only part of hosting, where it stays. ksp-system 0.0.57 from the distribution registry still installs it on scobasic, because it installs kubestack-plus 0.1.1.",
+      "variants": [
+        "hosting"
+      ]
     }
   ],
   "breakingChanges": [
@@ -724,13 +739,15 @@
       "id": "default-team-tenants-removed",
       "title": "Default team Tenants are no longer created",
       "affects": "Clusters where the default team Tenants alpha and constellation hold namespaces or grant access that is still in use.",
-      "impact": "The Tenants and their Extensions are deleted on upgrade.",
+      "impact": "Argo CD deletes the Tenants and their Extensions on upgrade, unless they carry the annotation argocd.argoproj.io/sync-options: Prune=false,Delete=false that earlier chart versions put on them. With the annotation they stay, and the Application multi-tenant-operator-config stays OutOfSync, with health Healthy, through this and later upgrades. The upgrade from the distribution registry, from ksp-system 0.0.56 to 0.0.57, is such an upgrade.",
       "before": [
         "kubectl get tenants, and check whether alpha or constellation is in use.",
+        "kubectl get tenants.tenantoperator.stakater.com alpha constellation -o custom-columns='NAME:.metadata.name,SYNC-OPTIONS:.metadata.annotations.argocd\\.argoproj\\.io/sync-options'. Prune=false,Delete=false: the upgrade leaves that Tenant in place. <none>: the upgrade deletes it.",
         "Define a Tenant you use in your own GitOps repository, so it is no longer owned by the chart."
       ],
       "after": [
-        "kubectl get tenants shows only the Tenants you defined."
+        "Without the annotation: kubectl get tenants shows only the Tenants you defined.",
+        "With the annotation: Tenant/alpha, Tenant/constellation, Extensions/alpha and Extensions/constellation are still on the cluster, and the Application multi-tenant-operator-config lists them with requiresPruning true. Do not delete alpha or constellation while an organization of that name exists. Contact Stakater if you want the four objects removed."
       ],
       "docs": "1.3.0.html#default-team-tenants-are-no-longer-created"
     }
@@ -989,7 +1006,7 @@
       "type": "configuration",
       "change": "removed",
       "breaking": true,
-      "summary": "No longer created by multi-tenant-operator-config; deleted on upgrade.",
+      "summary": "No longer created by multi-tenant-operator-config. Deleted on upgrade, unless they carry the annotation argocd.argoproj.io/sync-options: Prune=false,Delete=false; then they stay.",
       "docs": "1.3.0.html#default-team-tenants-are-no-longer-created"
     },
     {
@@ -1109,6 +1126,10 @@
     {
       "summary": "externalSecrets.operator cannot be changed on a running cluster.",
       "workaround": "Choose the operator when you install the cluster."
+    },
+    {
+      "summary": "User and Group claims are created but never become ready. The same holds for IdentityProvider claims where that API is installed. This release does not install the connection object they need, the ClusterProviderConfig named keycloak-config-rhbk-public.",
+      "workaround": "Create the object yourself, or upgrade to a release that installs it: ksp-system 0.0.60 or later on an installation from the distribution registry. See ../installation/scobasic.html#users-and-groups-are-created-but-never-become-ready."
     }
   ]
 }

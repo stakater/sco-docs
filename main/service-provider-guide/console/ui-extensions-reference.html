@@ -5449,6 +5449,23 @@ This documentation is either for an old version, or for the unreleased 'main' ve
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Form Context">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#field-descriptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Field descriptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -7746,6 +7763,23 @@ This documentation is either for an old version, or for the unreleased 'main' ve
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Form Context">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#field-descriptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Field descriptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -8933,6 +8967,41 @@ carry a display value: <code>text</code>, <code>status</code>, <code>time</code>
 </tr>
 </tbody>
 </table>
+<h4 id="field-descriptions">Field descriptions<a class="headerlink" href="#field-descriptions" title="Permanent link">#</a></h4>
+<p>A property's <code>description</code> is the field's help text. The schema carries one <code>description</code> per
+property, so the form splits it: the <strong>first sentence</strong> renders inline under the label as the
+summary, and the full description sits behind a help icon next to the label, shown in a
+tooltip on hover, keyboard focus or click. A description that is one short sentence renders
+whole, with no icon.</p>
+<p><strong>Write the first sentence to stand alone.</strong> It is all most users read, so it must say what the
+field is without the sentences after it, and fit in 120 characters. Put conditions, formats and
+cross-references in the sentences that follow.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Good: the summary is complete on its own.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;-</span>
+<span class="w">  </span><span class="no">Path to your answer file in your organization's OpenBao. Relative to your project's own</span>
+<span class="w">  </span><span class="no">area: `win/standard` reads stakater/projects/&lt;project&gt;/win/standard.</span>
+
+<span class="c1"># Poor: the first sentence runs past 250 characters and is cut mid-clause.</span>
+<span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;-</span>
+<span class="w">  </span><span class="no">Path, relative to your project's own area of your organization's OpenBao, of an entry</span>
+<span class="w">  </span><span class="no">holding your answer file under the property autounattend.xml: `win/standard` reads ...</span>
+</code></pre></div>
+<p>The split follows these rules:</p>
+<ul>
+<li>A sentence ends at a period, <code>?</code> or <code>!</code> followed by a space and a capital letter, or at the
+  end of the text. A period inside a name (<code>autounattend.xml</code>, <code>status.sysprep.secretPath</code>) or
+  before a lower-case word does not end it.</li>
+<li>A period after <code>e.g.</code>, <code>i.e.</code>, <code>etc.</code>, <code>vs.</code>, <code>approx.</code>, <code>cf.</code>, <code>incl.</code> or <code>excl.</code> does not
+  end a sentence, so <code>e.g. Windows Server</code> stays whole. When one of them does close a sentence,
+  the summary runs on to the next sentence end.</li>
+<li>A first sentence over 120 characters is cut at a word boundary and ends with <code>…</code>.</li>
+<li>Line breaks read as spaces, in the summary and in the tooltip.</li>
+<li>A checkbox uses the summary as its label, or the field label when it has no description.</li>
+<li>A <code>readonly</code> field follows the same rules.</li>
+<li>An editable select shows no description; its options carry their own.</li>
+<li>The description is never used as an input placeholder. A text, number or <code>textarea</code> input
+  shows <code>Enter &lt;label&gt;...</code> instead.</li>
+</ul>
 <h3 id="detail-context">Detail Context<a class="headerlink" href="#detail-context" title="Permanent link">#</a></h3>
 <table>
 <thead>

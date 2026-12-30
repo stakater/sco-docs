@@ -8,7 +8,7 @@
         <link rel="canonical" href="https://docs.stakater.com/stakater-cloud-orchestrator/docs-scobasic-upgrade-which-release/how-to-guides/user/connect-to-openshift-cluster.html">
       
       
-        <link rel="prev" href="provision-openshift-cluster.html">
+        <link rel="prev" href="add-openshift-node-pool.html">
       
       
         <link rel="next" href="provision-virtual-machine.html">
@@ -3098,6 +3098,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="add-openshift-node-pool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Add a Node Pool to an OpenShift Cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -6115,6 +6143,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../../api-reference/public-apis/openshift-node-pool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift Node Pool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../api-reference/public-apis/virtual-machine.html" class="md-nav__link">
         
   
@@ -7031,7 +7087,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <p>A cluster created with the networking mode <strong>Private</strong> has no public address at all. Its API, console, sign-in endpoint and every application route are reachable only from devices enrolled in your organisation's mesh. Traffic from inside the cluster to the internet still works, so package installs and image pulls are unaffected.</p>
 <p>A <strong>Public</strong> cluster is reachable from anywhere and needs none of the mesh steps below. Choose the mode when you create the cluster: it is the <strong>Mode</strong> field under <strong>Advanced</strong> in the create form.</p>
 <p>Converting an existing public cluster to private is an administrator-assisted change that needs a maintenance window, not a field to flip yourself. The cluster keeps its workloads and configuration, but every node is replaced, so all workloads restart, and load balancers created on the cluster can lose their public address. Ask your platform administrator to plan it with you.</p>
-<p>Publishing individual HTTP/HTTPS (80/443) applications to the internet from a private cluster needs your platform administrator; other ports cannot be published.</p>
+<p>You can publish individual HTTP/HTTPS (80/443) applications from a private cluster to the internet yourself, with <code>networking.publicIngresses</code> on the claim: see <a href="provision-openshift-cluster.html#publish-an-application-from-a-private-cluster">Publish an Application from a Private Cluster</a>. Other ports cannot be published this way.</p>
 <h2 id="how-access-works">How Access Works<a class="headerlink" href="#how-access-works" title="Permanent link">#</a></h2>
 <p>Being in a group listed under <code>access.groups</code> gives you both the network path and a role. <code>&lt;cluster&gt;-mesh-access</code> is only for people who need network access without a role on the cluster. The two failure modes look nothing alike:</p>
 <table>

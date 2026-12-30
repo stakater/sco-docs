@@ -3097,6 +3097,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../how-to-guides/user/add-openshift-node-pool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Add a Node Pool to an OpenShift Cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../how-to-guides/user/connect-to-openshift-cluster.html" class="md-nav__link">
         
   
@@ -4050,10 +4078,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#example-adjusting-default-project-quota" class="md-nav__link">
+  <a href="#what-an-override-must-look-like" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Example: Adjusting default project quota
+        What an Override Must Look Like
       
     </span>
   </a>
@@ -4061,10 +4089,77 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
         
           <li class="md-nav__item">
-  <a href="#example-adjusting-component-resource-limits" class="md-nav__link">
+  <a href="#how-values-are-merged" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Example: Adjusting component resource limits
+        How Values Are Merged
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-raising-a-components-memory-limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Raising a Component's Memory Limit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Example: Raising a Component's Memory Limit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-find-the-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Find the Component
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-write-the-override" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Write the Override
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Apply
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Verify
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-roll-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Roll Back
       
     </span>
   </a>
@@ -4075,15 +4170,20 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     </nav>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#component-configuration-reference" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#overrides-and-platform-upgrades" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Component Configuration Reference
+        Overrides and Platform Upgrades
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -6065,6 +6165,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../api-reference/public-apis/openshift-node-pool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift Node Pool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api-reference/public-apis/virtual-machine.html" class="md-nav__link">
         
   
@@ -6819,10 +6947,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#example-adjusting-default-project-quota" class="md-nav__link">
+  <a href="#what-an-override-must-look-like" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Example: Adjusting default project quota
+        What an Override Must Look Like
       
     </span>
   </a>
@@ -6830,10 +6958,77 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </li>
         
           <li class="md-nav__item">
-  <a href="#example-adjusting-component-resource-limits" class="md-nav__link">
+  <a href="#how-values-are-merged" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Example: Adjusting component resource limits
+        How Values Are Merged
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-raising-a-components-memory-limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Raising a Component's Memory Limit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Example: Raising a Component's Memory Limit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-find-the-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Find the Component
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-write-the-override" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Write the Override
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Apply
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Verify
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-roll-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Roll Back
       
     </span>
   </a>
@@ -6844,15 +7039,20 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     </nav>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#component-configuration-reference" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#overrides-and-platform-upgrades" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Component Configuration Reference
+        Overrides and Platform Upgrades
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -6918,153 +7118,201 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
 
 <h1 id="platform-configuration">Platform Configuration<a class="headerlink" href="#platform-configuration" title="Permanent link">#</a></h1>
-<p>SCO uses a GitOps-native configuration model. Rather than a traditional admin control panel or config file, platform behaviour is controlled through Kubernetes <code>EnvironmentConfig</code> resources that are reconciled continuously by Crossplane.</p>
+<p>Every platform component is a Helm chart that Argo CD installs. This page explains where a component's chart version and Helm values come from, and how to change them with an override <code>EnvironmentConfig</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">An override is the last resort</p>
+<p>First check whether a field of your <code>KubeStackConfig</code> claim or a <a href="../platform-configuration/overview.html">platform configuration API</a> covers the setting. Both are validated by the API server. An override is not validated, and it keeps its values through every platform upgrade until you remove it.</p>
+</div>
 <hr>
 <h2 id="how-configuration-works">How Configuration Works<a class="headerlink" href="#how-configuration-works" title="Permanent link">#</a></h2>
-<p>When <code>ksp up</code> bootstraps the platform, it generates an initial set of <code>EnvironmentConfig</code> resources — one per platform component. These EnvironmentConfigs encode the default values for every configurable aspect of each component: resource limits, feature flags, version pins, networking settings, storage configuration, and integration parameters.</p>
-<p>Each platform component is packaged as an OCI artifact (Helm chart plus Crossplane configurations). Crossplane watches the <code>EnvironmentConfig</code> resources and, when values change, re-renders the ArgoCD <code>Application</code> for that component — injecting the updated values from the <code>EnvironmentConfig</code> as Helm values. ArgoCD then reconciles the component toward the new desired state automatically.</p>
+<p><code>ksp up</code> applies two claims, <code>KubeStackConfig</code> and <code>KubeStackPlus</code>. Crossplane reconciles them continuously:</p>
+<ol>
+<li>For every component it installs, the platform generates one <code>EnvironmentConfig</code> named <code>&lt;cluster-name&gt;-&lt;component&gt;-addon-env</code>. It holds the component's chart version and the Helm values that the platform release sets for it, filled in from your claim.</li>
+<li>For every component that has such an object, the platform renders one Argo CD <code>Application</code> named <code>&lt;component&gt;</code>. The Application carries that chart version and those Helm values.</li>
+<li>Argo CD installs the chart and keeps the component in sync.</li>
+</ol>
 <div class="highlight"><pre><span></span><code>ksp up (initial install)
     ↓
 KubeStackConfig + KubeStackPlus claims applied
     ↓
-Crossplane generates EnvironmentConfigs (one per component)
+One generated EnvironmentConfig per component (chart version + Helm values)
+    ↓            ← merged with your override EnvironmentConfig, if there is one
+One Argo CD Application per component
     ↓
-EnvironmentConfigs hold default values from ksp up inputs
-    ↓
-Crossplane renders ArgoCD Applications sourcing values from EnvironmentConfigs
-    ↓
-ArgoCD deploys each component from its OCI artifact
-    ↓
-Platform running with defaults
+Argo CD deploys the component from its chart
 </code></pre></div>
+<p><code>&lt;cluster-name&gt;</code> is <code>spec.parameters.name</code> of your <code>KubeStackConfig</code> claim. Object names and labels call a component an <em>addon</em>.</p>
+<p>The generated objects belong to the platform. Do not edit them: the platform writes them again. To change a component, create an override next to its generated object.</p>
 <hr>
 <h2 id="customising-platform-configuration">Customising Platform Configuration<a class="headerlink" href="#customising-platform-configuration" title="Permanent link">#</a></h2>
-<p>To change any default — for example, increasing the replica count for the KCP workspace service, or adjusting default resource quotas for new projects — platform operators create <strong>override EnvironmentConfigs</strong> in their GitOps repository.</p>
-<p>An override EnvironmentConfig targets a specific component and declares only the values that differ from the defaults. When applied to the cluster, Crossplane merges it with the component's default EnvironmentConfig and re-renders the ArgoCD <code>Application</code> with the updated Helm values. ArgoCD then reconciles the component.</p>
-<h3 id="example-adjusting-default-project-quota">Example: Adjusting default project quota<a class="headerlink" href="#example-adjusting-default-project-quota" title="Permanent link">#</a></h3>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apiextensions.crossplane.io/v1beta1</span>
-<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnvironmentConfig</span>
-<span class="nt">metadata</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mto-quota-override</span>
-<span class="w">  </span><span class="nt">labels</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">kcp/component</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mto</span>
-<span class="w">    </span><span class="nt">platform/override</span><span class="p">:</span><span class="w"> </span><span class="s">"true"</span>
-<span class="nt">data</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">defaultQuota</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">small</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">requests.cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"4"</span>
-<span class="w">      </span><span class="nt">requests.memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8Gi</span>
-<span class="w">      </span><span class="nt">limits.cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"8"</span>
-<span class="w">      </span><span class="nt">limits.memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16Gi</span>
-<span class="w">    </span><span class="nt">medium</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">requests.cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"8"</span>
-<span class="w">      </span><span class="nt">requests.memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16Gi</span>
-<span class="w">      </span><span class="nt">limits.cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"16"</span>
-<span class="w">      </span><span class="nt">limits.memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">32Gi</span>
-</code></pre></div>
-<p>Store this in your GitOps repository. When ArgoCD syncs it to the cluster, Crossplane picks up the change and updates the Multi-Tenant Operator's quota configuration.</p>
-<h3 id="example-adjusting-component-resource-limits">Example: Adjusting component resource limits<a class="headerlink" href="#example-adjusting-component-resource-limits" title="Permanent link">#</a></h3>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apiextensions.crossplane.io/v1beta1</span>
-<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnvironmentConfig</span>
-<span class="nt">metadata</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kcp-resources-override</span>
-<span class="w">  </span><span class="nt">labels</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">kcp/component</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kcp</span>
-<span class="w">    </span><span class="nt">platform/override</span><span class="p">:</span><span class="w"> </span><span class="s">"true"</span>
-<span class="nt">data</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">resources</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">requests</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"2"</span>
-<span class="w">      </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4Gi</span>
-<span class="w">    </span><span class="nt">limits</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"4"</span>
-<span class="w">      </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8Gi</span>
-<span class="w">  </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
-</code></pre></div>
-<hr>
-<h2 id="component-configuration-reference">Component Configuration Reference<a class="headerlink" href="#component-configuration-reference" title="Permanent link">#</a></h2>
-<p>Each platform component has a corresponding EnvironmentConfig namespace. The labels identify which component a config applies to.</p>
+<p>An override is a second <code>EnvironmentConfig</code> for the same component. The platform merges it over the generated one, so an override holds only what you change. A component has one override: if it exists already, add your values to it.</p>
+<h3 id="what-an-override-must-look-like">What an Override Must Look Like<a class="headerlink" href="#what-an-override-must-look-like" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
-<th>Component label</th>
-<th>Component</th>
+<th>Part</th>
+<th>Value</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>kcp/component: kcp</code></td>
-<td>KCP workspace service</td>
+<td><code>metadata.name</code></td>
+<td><code>&lt;cluster-name&gt;-&lt;component&gt;-addon-env-override</code></td>
+<td>The objects of one component are merged in the order of their names, and the last one wins. This name sorts after the generated object, and after an object that a platform configuration API writes for the same component</td>
 </tr>
 <tr>
-<td><code>kcp/component: mto</code></td>
-<td>Multi-Tenant Operator</td>
+<td>Label <code>kubestack.stakater.com/config-scope</code></td>
+<td><code>addon</code></td>
+<td>The platform reads only objects that carry this label</td>
 </tr>
 <tr>
-<td><code>kcp/component: keycloak</code></td>
-<td>Keycloak identity platform</td>
+<td>Label <code>kubestack.stakater.com/addon-name</code></td>
+<td><code>&lt;component&gt;</code></td>
+<td>Names the component the object belongs to</td>
 </tr>
 <tr>
-<td><code>kcp/component: openbao</code></td>
-<td>OpenBao secrets engine</td>
+<td>Data key <code>&lt;VARIANT&gt;-&lt;PLATFORM&gt;-VALUES</code></td>
+<td>A YAML string with Helm values of the component's chart</td>
+<td>Merged over the generated values</td>
 </tr>
 <tr>
-<td><code>kcp/component: crossplane</code></td>
-<td>Crossplane and providers</td>
-</tr>
-<tr>
-<td><code>kcp/component: hypershift</code></td>
-<td>Hypershift operator</td>
-</tr>
-<tr>
-<td><code>kcp/component: openshift-virt</code></td>
-<td>OpenShift Virtualization</td>
-</tr>
-<tr>
-<td><code>kcp/component: platform-services</code></td>
-<td><code>api-syncagent</code> and API publishing</td>
+<td>Data key <code>&lt;VARIANT&gt;-&lt;PLATFORM&gt;-VERSION</code></td>
+<td>A chart version (optional)</td>
+<td>Replaces the chart version of the release</td>
 </tr>
 </tbody>
 </table>
+<p>The data keys are in upper case and follow the variant and platform of your cluster. On a <code>scobasic</code> cluster on OpenShift they are <code>SCOBASIC-OCP-VALUES</code> and <code>SCOBASIC-OCP-VERSION</code>. The generated object of the component shows the exact key names: use the same ones. It also has a <code>...-SPOKE-VALUES</code> key. Leave that key out of an override: on a <code>scobasic</code> cluster nothing reads it.</p>
+<p>An <code>EnvironmentConfig</code> is cluster-scoped, so it has no namespace. The generated objects carry more labels than the two above; an override does not need them.</p>
+<div class="admonition warning">
+<p class="admonition-title">A wrong override is ignored without an error</p>
+<p>The API server accepts any <code>EnvironmentConfig</code>, and the platform does not report an override that it cannot use. Always <a href="#step-4-verify">verify</a> that your change took effect.</p>
+</div>
+<p>An override that does not follow the table has no effect, or not the effect you want:</p>
+<ul>
+<li>An override without one of the two labels, or with a component name that does not exist, is not read.</li>
+<li>Data keys of another variant are not read.</li>
+<li>With a name that sorts before the generated object, the generated values win over yours.</li>
+</ul>
+<h3 id="how-values-are-merged">How Values Are Merged<a class="headerlink" href="#how-values-are-merged" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Maps merge key by key.</strong> Write only the keys you change. Every other key keeps its value.</li>
+<li><strong>A list replaces the generated list as a whole.</strong> Restate the full list. There is one exception: when every entry of the list is a map with a <code>name</code> key, in the generated object and in your override, entries are matched by <code>name</code>. An entry with a known name is merged into the existing entry. An entry with a new name is added.</li>
+<li><strong>A key set to <code>null</code> is removed</strong> from the merged values. The chart then uses its own default for it.</li>
+<li><strong>A version key replaces the chart version.</strong> The component stays on that version through every later platform upgrade, also when the release moves to a newer one. Remove the key as soon as you no longer need it.</li>
+</ul>
+<p>The generated object holds only the values that the release sets. All other values come from the chart's own defaults, and there Helm's rules apply: maps merge, and a list replaces the default list as a whole. So restate a list in full when the generated object does not contain it.</p>
+<div class="admonition warning">
+<p class="admonition-title">The values must be a YAML map</p>
+<p>Check the YAML before you apply it. A values string that is not a map, for example one that holds only comments, discards all generated values of the component. A values string that is not valid YAML stops the platform from rendering every component, not only this one, until you correct or delete the override.</p>
+</div>
+<h3 id="example-raising-a-components-memory-limit">Example: Raising a Component's Memory Limit<a class="headerlink" href="#example-raising-a-components-memory-limit" title="Permanent link">#</a></h3>
+<p>This example raises the memory limit of the component <code>crossplane-function-kcl</code> to <code>12Gi</code>.</p>
+<h4 id="step-1-find-the-component">Step 1: Find the Component<a class="headerlink" href="#step-1-find-the-component" title="Permanent link">#</a></h4>
+<p>List the generated objects and the overrides. The last column is the component name:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>environmentconfigs<span class="w"> </span>-l<span class="w"> </span>kubestack.stakater.com/config-scope<span class="o">=</span>addon<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-L<span class="w"> </span>kubestack.stakater.com/addon-name
+</code></pre></div>
+<p>Create an override only for a component that has a generated object, named <code>&lt;cluster-name&gt;-&lt;component&gt;-addon-env</code>. Check that the component has no override yet:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>environmentconfig<span class="w"> </span>&lt;cluster-name&gt;-crossplane-function-kcl-addon-env-override
+</code></pre></div>
+<p>If the override exists, add your values to it in step 2 instead of replacing it.</p>
+<h4 id="step-2-write-the-override">Step 2: Write the Override<a class="headerlink" href="#step-2-write-the-override" title="Permanent link">#</a></h4>
+<p>Save this as <code>crossplane-function-kcl-override.yaml</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apiextensions.crossplane.io/v1beta1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EnvironmentConfig</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;cluster-name&gt;-crossplane-function-kcl-addon-env-override</span>
+<span class="w">  </span><span class="nt">labels</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">kubestack.stakater.com/config-scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">addon</span>
+<span class="w">    </span><span class="nt">kubestack.stakater.com/addon-name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crossplane-function-kcl</span>
+<span class="nt">data</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">SCOBASIC-OCP-VALUES</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">resources:</span>
+<span class="w">      </span><span class="no">limits:</span>
+<span class="w">        </span><span class="no">memory: 12Gi</span>
+</code></pre></div>
+<p>The chart's other <code>resources</code> values, such as the CPU limit and the requests, stay as they are.</p>
+<h4 id="step-3-apply">Step 3: Apply<a class="headerlink" href="#step-3-apply" title="Permanent link">#</a></h4>
+<p>Keep the file in version control, next to your claims. Apply it with your GitOps tool, or by hand:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>crossplane-function-kcl-override.yaml
+</code></pre></div>
+<h4 id="step-4-verify">Step 4: Verify<a class="headerlink" href="#step-4-verify" title="Permanent link">#</a></h4>
+<p>Wait a few minutes. Then read the Helm values that the component's Application carries. This is the merged result, and the only proof that the platform read your override:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>applications.argoproj.io<span class="w"> </span>crossplane-function-kcl<span class="w"> </span>-n<span class="w"> </span>openshift-gitops<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.source.helm.values}'</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>resources:
+  limits:
+    memory: '12Gi'
+</code></pre></div>
+<p>The Applications are in <code>openshift-gitops</code>, or in the namespace you set as <code>gitopsNamespace</code> in the <code>KubeStackPlus</code> claim.</p>
+<p>Then check the object that the chart renders from the value. For this component it is a <code>DeploymentRuntimeConfig</code>:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>deploymentruntimeconfig<span class="w"> </span>fn-kcl-registry-access<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.deploymentTemplate.spec.template.spec.containers[0].resources}'</span>
+</code></pre></div>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>{"limits":{"cpu":"8","memory":"12Gi"},"requests":{"cpu":"500m","memory":"1Gi"}}
+</code></pre></div>
+<p><code>limits.memory</code> must show <code>12Gi</code>. If the Application does not show your values, compare the override with <a href="#what-an-override-must-look-like">What an Override Must Look Like</a>.</p>
+<h4 id="step-5-roll-back">Step 5: Roll Back<a class="headerlink" href="#step-5-roll-back" title="Permanent link">#</a></h4>
+<p>Delete the override:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>environmentconfig<span class="w"> </span>&lt;cluster-name&gt;-crossplane-function-kcl-addon-env-override
+</code></pre></div>
+<p>If your GitOps tool applied the override, remove the file from the repository instead and let the tool prune the object.</p>
+<p>The platform renders the Application again from the generated object alone, and Argo CD returns the component to the values of the release. Run the two commands of step 4 again: your values are gone from the Application, and the memory limit is back at the value of the release.</p>
+<h3 id="overrides-and-platform-upgrades">Overrides and Platform Upgrades<a class="headerlink" href="#overrides-and-platform-upgrades" title="Permanent link">#</a></h3>
+<p>A platform upgrade changes the generated objects. It never changes your overrides. Before and after every upgrade, list your overrides and read them again:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>environmentconfigs<span class="w"> </span>-l<span class="w"> </span>kubestack.stakater.com/config-scope<span class="o">=</span>addon<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>--<span class="w"> </span><span class="s1">'-addon-env-override'</span>
+</code></pre></div>
+<ul>
+<li><strong>A version key holds the component back.</strong> Compare it with the version key of the generated object, and remove it when the release has reached that version.</li>
+<li><strong>Values stay in force.</strong> A value you set keeps winning over the value of a newer release.</li>
+<li><strong>Delete the override of a component that the platform no longer installs.</strong> The platform installs every component for which it finds an object. An override without a generated object makes it render the component's Application without a chart version, in a broken state.</li>
+</ul>
 <hr>
 <h2 id="discovering-available-configuration-fields">Discovering Available Configuration Fields<a class="headerlink" href="#discovering-available-configuration-fields" title="Permanent link">#</a></h2>
-<p>Each addon's EnvironmentConfig stores its Helm values and version under keys following the pattern <code>{VARIANT}-{PLATFORM}-VALUES</code> and <code>{VARIANT}-{PLATFORM}-VERSION</code> (e.g., <code>SCOBASIC-OCP-VALUES</code>). To discover what fields are available for a specific component:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># List all addon EnvironmentConfigs</span>
+<p>The generated object of a component shows the values the release sets and the chart version:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># List the generated objects and the overrides of all components</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>environmentconfigs<span class="w"> </span>-l<span class="w"> </span>kubestack.stakater.com/config-scope<span class="o">=</span>addon
 
-<span class="c1"># Inspect a specific addon's EnvironmentConfig to see its current values</span>
-kubectl<span class="w"> </span>get<span class="w"> </span>environmentconfig<span class="w"> </span>&lt;addon-name&gt;<span class="w"> </span>-o<span class="w"> </span>yaml
+<span class="c1"># Inspect the generated object of one component</span>
+kubectl<span class="w"> </span>get<span class="w"> </span>environmentconfig<span class="w"> </span>&lt;cluster-name&gt;-&lt;component&gt;-addon-env<span class="w"> </span>-o<span class="w"> </span>yaml
 
-<span class="c1"># Example: view the cert-manager configuration</span>
-kubectl<span class="w"> </span>get<span class="w"> </span>environmentconfig<span class="w"> </span>cert-manager<span class="w"> </span>-o<span class="w"> </span>yaml
+<span class="c1"># Example: the cert-manager component</span>
+kubectl<span class="w"> </span>get<span class="w"> </span>environmentconfig<span class="w"> </span>&lt;cluster-name&gt;-cert-manager-addon-env<span class="w"> </span>-o<span class="w"> </span>yaml
 </code></pre></div>
-<p>The <code>data</code> section of the EnvironmentConfig contains the Helm values that are passed to the addon's ArgoCD Application. These values correspond to the Helm chart's <code>values.yaml</code> for that addon.</p>
+<p>The values under the <code>...-VALUES</code> key are Helm values of the component's chart. A value that is not listed there comes from the chart's own defaults. The component's Application names the chart and its version in <code>spec.source.chart</code> and <code>spec.source.targetRevision</code>.</p>
 <hr>
 <h2 id="viewing-current-configuration">Viewing Current Configuration<a class="headerlink" href="#viewing-current-configuration" title="Permanent link">#</a></h2>
-<p>To inspect the current EnvironmentConfig for a component:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># List all platform EnvironmentConfigs</span>
-kubectl<span class="w"> </span>get<span class="w"> </span>environmentconfigs<span class="w"> </span>-l<span class="w"> </span>kcp/component
+<p>The Application shows what a component runs with: the chart version, and the Helm values after every override is merged in.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Chart version in effect</span>
+kubectl<span class="w"> </span>get<span class="w"> </span>applications.argoproj.io<span class="w"> </span>&lt;component&gt;<span class="w"> </span>-n<span class="w"> </span>openshift-gitops<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.source.targetRevision}'</span>
 
-<span class="c1"># View the default config for a component</span>
-kubectl<span class="w"> </span>get<span class="w"> </span>environmentconfig<span class="w"> </span>kcp-defaults<span class="w"> </span>-o<span class="w"> </span>yaml
+<span class="c1"># Helm values in effect</span>
+kubectl<span class="w"> </span>get<span class="w"> </span>applications.argoproj.io<span class="w"> </span>&lt;component&gt;<span class="w"> </span>-n<span class="w"> </span>openshift-gitops<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.source.helm.values}'</span>
 
-<span class="c1"># View any overrides</span>
-kubectl<span class="w"> </span>get<span class="w"> </span>environmentconfigs<span class="w"> </span>-l<span class="w"> </span>platform/override<span class="o">=</span><span class="nb">true</span>
+<span class="c1"># The override of a component, if there is one</span>
+kubectl<span class="w"> </span>get<span class="w"> </span>environmentconfig<span class="w"> </span>&lt;cluster-name&gt;-&lt;component&gt;-addon-env-override<span class="w"> </span>-o<span class="w"> </span>yaml
 </code></pre></div>
 <hr>
 <h2 id="configuration-workflow">Configuration Workflow<a class="headerlink" href="#configuration-workflow" title="Permanent link">#</a></h2>
 <p>The recommended workflow for platform configuration changes:</p>
 <ol>
-<li><strong>Identify the setting</strong> — inspect the default EnvironmentConfig for the target component to find the correct key</li>
-<li><strong>Create an override</strong> — write a new EnvironmentConfig in your GitOps repository targeting only the keys you need to change</li>
+<li><strong>Identify the setting</strong> — check that no claim field and no platform configuration API covers it, then find the key in the generated object of the component or in its chart</li>
+<li><strong>Create an override</strong> — write an <code>EnvironmentConfig</code> in your GitOps repository with only the keys you need to change</li>
 <li><strong>Raise a pull request</strong> — review and approve the change through your standard code review process</li>
-<li><strong>Merge and sync</strong> — ArgoCD syncs the override to the cluster; Crossplane reconciles the component</li>
-<li><strong>Verify</strong> — check the component's status and confirm the new configuration is in effect</li>
+<li><strong>Merge and sync</strong> — your GitOps tool applies the override to the cluster; the platform renders the component's Application again and Argo CD syncs it</li>
+<li><strong>Verify</strong> — read the Helm values of the component's Application and confirm the new configuration is in effect</li>
 </ol>
-<p>This workflow ensures all configuration changes are auditable, reversible (via Git revert), and applied through the same review process as application changes.</p>
+<p>This workflow keeps configuration changes auditable and reversible (a Git revert removes the override), and applies them through the same review process as application changes.</p>
 <hr>
 <h2 id="whats-next">What's Next?<a class="headerlink" href="#whats-next" title="Permanent link">#</a></h2>
 <ul>
+<li><a href="../platform-configuration/overview.html">Platform Configuration APIs</a> — Typed, validated resources for the settings they cover</li>
 <li><a href="../service-provider-guide/getting-started.html">Service Provider Guide</a> — Start building service offerings</li>
 <li><a href="../integrations/crossplane.html">Crossplane Integration</a> — How Crossplane manages platform components</li>
 <li><a href="../architecture/architecture.html">Architecture</a> — Understanding the platform's design</li>

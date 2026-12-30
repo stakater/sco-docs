@@ -31,7 +31,8 @@ All parameters are nested under `spec.parameters`.
 | `meshRoute.enabled` | `boolean` | `false` | Advertise the VM on your organisation's Mesh, so enrolled devices can reach it on SSH (`22`), RDP (`3389`) and ICMP |
 | `ports.mesh[].port` | `integer` | — | Extra TCP port that enrolled devices may reach over the Mesh, for example a database (1–65535, up to 16). Needs `meshRoute.enabled: true`. The SSH port is always available and need not be listed. The platform also creates a Mesh group `<organisation>-<project>-<name>-ports` for the virtual machine, which a [MeshPolicy](./mesh-policy.md) can name as a destination to allow one source group onto this virtual machine only. See [Connect a Machine Outside the Mesh to a Virtual Machine](../../how-to-guides/user/connect-machine-to-virtual-machine.md) |
 | `sshPublicKey.data` | `string` | — | Base64-encoded (or raw) SSH public key for VM access |
-| `cloudInit.userData` | `string` | — | Cloud-init `userData` script injected on first boot |
+| `cloudInit.userData` | `string` | — | Cloud-init `userData` script injected on first boot. Stored in the claim as plain text. Mutually exclusive with `cloudInit.secretPath` |
+| `cloudInit.secretPath` | `string` | — | Path to cloud-init user data stored in your organisation's Vault, relative to your project's folder. The entry holds the user data under the property `userdata`. Requires a Vault. Mutually exclusive with `cloudInit.userData`. See [Cloud-Init from the Vault](#cloud-init-from-the-vault) |
 | `peers` | `array` | — | Workloads in this project allowed to reach the VM, each on its own ports. Needs a project with `network.mode: native`. See [Peers](#peers) |
 
 ### Peers
@@ -54,6 +55,18 @@ Each peer reports its state in `status.peering.peers`:
 | `Pending` | Being set up, or the named workload does not exist yet |
 | `Rejected` | Not allowed: the workload is in another project, or the VM's project is not in `native` mode. `message` says which |
 
+### Cloud-Init from the Vault
+
+`cloudInit.secretPath` names an entry in your project's folder of your organisation's [Vault](./vault.md#project-access). The platform reads the user data from it, so the user data never appears in the claim.
+
+- The path is relative to your project's folder: `linux/web` reads `stakater/projects/<organisation>-<project>/linux/web`. `status.cloudInit.secretPath` shows the full path.
+- The entry holds the whole cloud-init file as plain text under the property `userdata`.
+- Each segment of the path starts with an ASCII letter or a digit and may contain ASCII letters, digits, `.`, `_` and `-`. Segments are separated by `/`. The path cannot start or end with `/`, no segment can be empty, and no segment can be a single dot or a double dot. The path can be at most 256 characters. A claim with any other path is rejected.
+- The VM does not start until the user data has loaded. If the entry is stored after the claim is applied, the VM starts by itself.
+- If the entry is removed after it loaded, the VM keeps the user data it loaded, and the claim reports not ready until the entry can be read again. Keep the entry for as long as the claim exists.
+
+`status.cloudInit` reports the state. [Provision a Virtual Machine](../../how-to-guides/user/provision-virtual-machine.md#keep-the-user-data-in-your-vault) walks through the steps and lists the messages.
+
 ## Status Fields
 
 | Field | Type | Description |
@@ -68,6 +81,11 @@ Each peer reports its state in `status.peering.peers`:
 | `status.vm.serviceHostname` | `string` | LoadBalancer hostname (if `connection: public`) |
 | `status.vm.servicePort` | `integer` | SSH port the LoadBalancer listens on (if `connection: public`) |
 | `status.vm.conditions` | `array` | Conditions representing the VM state |
+| `status.cloudInit.source` | `string` | Where the user data comes from (`openbao`). `status.cloudInit` is present only when `cloudInit.secretPath` is set |
+| `status.cloudInit.secretStore` | `string` | Your organisation's Vault, as the platform's secret store names it |
+| `status.cloudInit.secretPath` | `string` | Full Vault path the platform reads. The user data is that entry's `userdata` property |
+| `status.cloudInit.ready` | `boolean` | `true` when the last read of the user data succeeded |
+| `status.cloudInit.message` | `string` | State of the user data in plain words, for example why it did not load |
 | `status.peering.address` | `string` | Address peers use to reach the VM, on the ports granted to them. It stays the same when the VM restarts or moves |
 | `status.peering.peers` | `array` | `kind`, `name`, `state` and `message` for each peer (see [Peers](#peers)) |
 
@@ -190,6 +208,26 @@ spec:
         packages:
           - git
           - curl
+```
+
+### VM with Cloud-Init from the Vault
+
+The user data is stored in the project's Vault folder at `linux/web`, under the property `userdata`.
+
+```yaml
+apiVersion: compute.cloud.stakater.com/v1
+kind: VirtualMachine
+metadata:
+  name: my-vm
+spec:
+  parameters:
+    flavour: fedora
+    instanceType: o1.small
+    connection: private
+    sshPublicKey:
+      data: <base64-encoded-ssh-public-key>
+    cloudInit:
+      secretPath: linux/web
 ```
 
 ### VM Reachable from an OpenShift Cluster

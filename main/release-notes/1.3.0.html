@@ -4193,6 +4193,17 @@ This documentation is either for an old version, or for the unreleased 'main' ve
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#getting-this-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Getting This Release
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#highlights" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7078,6 +7089,17 @@ This documentation is either for an old version, or for the unreleased 'main' ve
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#getting-this-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Getting This Release
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#highlights" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7459,7 +7481,35 @@ This documentation is either for an old version, or for the unreleased 'main' ve
 <div class="highlight"><pre><span></span><code>ghcr.io/stakater/compositions/xpackage/kubestack-config:0.8.28
 ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.2
 </code></pre></div>
+<p>On an installation from the distribution registry, use version 0.0.57 of the Helm chart <code>crossplane-package-ksp-system</code> for this release. It installs <code>kubestack-config</code> 0.8.28 and <code>kubestack-plus</code> 0.1.1, not 0.1.2. See <a href="#getting-this-release">Getting This Release</a>.</p>
 <p>Machine-readable form: <a href="1.3.0.json"><code>1.3.0.json</code></a> (<code>status: released</code>).</p>
+<h2 id="getting-this-release">Getting This Release<a class="headerlink" href="#getting-this-release" title="Permanent link">#</a></h2>
+<p>This release is defined by the two packages above, not by a version of the Helm chart <code>crossplane-package-ksp-system</code>. On an installation from Stakater's distribution registry (<code>ghcr.io/stakater/registry</code>), the chart version to use for it is 0.0.57, the <code>ksp-system</code> release 0.0.57.</p>
+<ul>
+<li><code>ksp</code> v2.12.1, v2.13.0 and v2.14.0 install it.</li>
+<li>An installed cluster upgrades to it with <code>helm upgrade</code> and <code>--version 0.0.57</code>. See <a href="../installation/scobasic.html#upgrading-the-platform">Upgrading the platform</a>.</li>
+</ul>
+<p><code>ksp-system</code> 0.0.57 installs these two packages:</p>
+<table>
+<thead>
+<tr>
+<th>Configuration on the cluster</th>
+<th>Package</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>package-ksp-system-kubestackconfig</code></td>
+<td><code>ghcr.io/stakater/registry/xpackage/kubestack-config:0.8.28</code></td>
+</tr>
+<tr>
+<td><code>package-ksp-system-kubestackplus</code></td>
+<td><code>ghcr.io/stakater/registry/xpackage/kubestack-plus:0.1.1</code></td>
+</tr>
+</tbody>
+</table>
+<p>The chart installs <code>kubestack-plus</code> 0.1.1, not 0.1.2. Every change this page lists for <code>kubestack-plus</code> is in 0.1.1 too. One difference shows on the <code>scobasic</code> variant: with 0.1.1 the Application <code>operator-catalogs</code> is still installed, and 0.1.2 no longer installs it.</p>
+<p>Both packages of this release are published in the distribution registry. <code>kubestack-plus</code> 0.1.2 is there as <code>ghcr.io/stakater/registry/xpackage/kubestack-plus:0.1.2</code>, but no version of the chart installs it. An installation from the chart does not need it: keep the versions the chart installs.</p>
 <h2 id="highlights">Highlights<a class="headerlink" href="#highlights" title="Permanent link">#</a></h2>
 <ul>
 <li><strong>New: platform configuration APIs.</strong> Tune the platform with typed, validated resources in <code>config.platform.stakater.com/v1alpha1</code>. The first is <code>NetworkingConfig</code>, for network isolation and egress rules of platform namespaces.</li>
@@ -7496,7 +7546,7 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.2
 <tr>
 <td><code>kubestack-plus</code></td>
 <td>Crossplane package</td>
-<td>0.1.2</td>
+<td>0.1.2 (<code>ksp-system</code> 0.0.57 installs 0.1.1)</td>
 <td>Installs <code>sco-package-platform-config</code>. Adds the optional <code>gitopsProject</code> parameter</td>
 <td>all</td>
 </tr>
@@ -7972,6 +8022,10 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.2
 <td><code>crossplane-function-random-string</code></td>
 <td>No platform composition uses it. A composition of your own that uses this function needs the function installed by you</td>
 </tr>
+<tr>
+<td><code>operator-catalogs</code></td>
+<td>No longer part of the <code>scobasic</code> variant: the operators its two catalogs serve are only part of <code>hosting</code>, where it stays. <code>ksp-system</code> 0.0.57 from the distribution registry still installs it, see <a href="#getting-this-release">Getting This Release</a></td>
+</tr>
 </tbody>
 </table>
 <h3 id="upgrade-paths">Upgrade Paths<a class="headerlink" href="#upgrade-paths" title="Permanent link">#</a></h3>
@@ -7989,6 +8043,11 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.2
 <td>Supported</td>
 <td>Do the actions before upgrading in <a href="#breaking-changes">Breaking Changes</a> first</td>
 </tr>
+<tr>
+<td><code>ksp-system</code> 0.0.56 from the distribution registry (<code>kubestack-config</code> 0.8.10, <code>kubestack-plus</code> 0.1.1)</td>
+<td>Supported, tested in place</td>
+<td>Do the actions before upgrading in <a href="#breaking-changes">Breaking Changes</a> first. They are written for an upgrade from the previous platform release. Two of the four changes are already in effect on <code>ksp-system</code> 0.0.56: the validation of project access and the removal of the size <code>small</code>. The other two come with this upgrade: Multi Tenant Operator 1.11.1 and the default team Tenants. Then upgrade to <code>ksp-system</code> 0.0.57 as described in <a href="../installation/scobasic.html#upgrading-the-platform">Upgrading the platform</a>. On this upgrade the default team Tenants stay, see <a href="#default-team-tenants-are-no-longer-created">Default team Tenants are no longer created</a></td>
+</tr>
 </tbody>
 </table>
 <h3 id="verify-the-upgrade">Verify the Upgrade<a class="headerlink" href="#verify-the-upgrade" title="Permanent link">#</a></h3>
@@ -7998,7 +8057,7 @@ kubectl<span class="w"> </span>get<span class="w"> </span>configurations.pkg.cro
 <span class="c1"># The operators of this release</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>csv<span class="w"> </span>-A<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'tenant-operator|openshift-gitops-operator'</span>
 </code></pre></div>
-<p>The packages show <code>kubestack-config:0.8.28</code> and <code>kubestack-plus:0.1.2</code>, installed and healthy. The operators show <code>tenant-operator.v1.11.1</code> and <code>openshift-gitops-operator.v1.22.0</code> with phase <code>Succeeded</code>.</p>
+<p>The packages show <code>kubestack-config:0.8.28</code> and <code>kubestack-plus:0.1.2</code>, installed and healthy. An installation of <code>ksp-system</code> 0.0.57 from the distribution registry shows <code>kubestack-config:0.8.28</code> and <code>kubestack-plus:0.1.1</code>, the versions that chart installs, as listed in <a href="#getting-this-release">Getting This Release</a>. The operators show <code>tenant-operator.v1.11.1</code> and <code>openshift-gitops-operator.v1.22.0</code> with phase <code>Succeeded</code>.</p>
 <h2 id="breaking-changes">Breaking Changes<a class="headerlink" href="#breaking-changes" title="Permanent link">#</a></h2>
 <h3 id="project-access-accepts-only-email-addresses-and-group-names">Project access accepts only email addresses and group names<a class="headerlink" href="#project-access-accepts-only-email-addresses-and-group-names" title="Permanent link">#</a></h3>
 <p><strong>What changes.</strong> The <code>Project</code> API validates each entry of <code>spec.parameters.access</code>:</p>
@@ -8070,10 +8129,23 @@ kubectl<span class="w"> </span>get<span class="w"> </span>csv<span class="w"> </
 </code></pre></div>
 <p><strong>To keep the previous behaviour</strong>, set <code>EXPERIMENTAL_NAMESPACE_WEBHOOK_V2</code> to <code>"false"</code> in the operator Subscription's <code>config.env</code>, through an override <code>EnvironmentConfig</code> for the <code>multi-tenant-operator</code> component.</p>
 <h3 id="default-team-tenants-are-no-longer-created">Default team Tenants are no longer created<a class="headerlink" href="#default-team-tenants-are-no-longer-created" title="Permanent link">#</a></h3>
-<p><strong>What changes.</strong> The <code>multi-tenant-operator-config</code> chart no longer creates the default team Tenants <code>alpha</code> and <code>constellation</code> and their Extensions. On upgrade they are deleted from every cluster.</p>
+<p><strong>What changes.</strong> The <code>multi-tenant-operator-config</code> chart no longer creates the default team Tenants <code>alpha</code> and <code>constellation</code> and their Extensions. Whether the upgrade deletes them depends on an annotation that earlier versions of the chart put on them, <code>argocd.argoproj.io/sync-options: Prune=false,Delete=false</code>:</p>
+<ul>
+<li>Without the annotation, Argo CD deletes them on upgrade.</li>
+<li>With the annotation, Argo CD leaves them in place. The Application <code>multi-tenant-operator-config</code> then stays <code>OutOfSync</code>, with health <code>Healthy</code>, and later upgrades do not change that. The upgrade from the distribution registry, from <code>ksp-system</code> 0.0.56 to 0.0.57, is such an upgrade.</li>
+</ul>
 <p><strong>Who is affected.</strong> Clusters where these Tenants hold namespaces or grant access that is still in use.</p>
-<p><strong>Before you upgrade.</strong> Check for them with <code>kubectl get tenants</code>. If you use one, define it in your own GitOps repository before you upgrade, so it is no longer owned by the chart.</p>
-<p><strong>After you upgrade.</strong> <code>kubectl get tenants</code> shows only the Tenants you defined.</p>
+<p><strong>Before you upgrade.</strong> Check for them, and for the annotation:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>tenants.tenantoperator.stakater.com<span class="w"> </span>alpha<span class="w"> </span>constellation<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>custom-columns<span class="o">=</span><span class="s1">'NAME:.metadata.name,SYNC-OPTIONS:.metadata.annotations.argocd\.argoproj\.io/sync-options'</span>
+</code></pre></div>
+<p><code>SYNC-OPTIONS</code> shows <code>Prune=false,Delete=false</code> for a Tenant the upgrade leaves in place, and <code>&lt;none&gt;</code> for a Tenant the upgrade deletes. If you use one, define it in your own GitOps repository before you upgrade, so it is no longer owned by the chart.</p>
+<p><strong>After you upgrade.</strong> Where the Tenants had no annotation, <code>kubectl get tenants</code> shows only the Tenants you defined.</p>
+<p>Where they had the annotation, the two Tenants and their Extensions are still on the cluster, and the Application waits to delete them. List what it waits for (use the namespace of your own Argo CD if the platform uses that one):</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>applications.argoproj.io<span class="w"> </span>multi-tenant-operator-config<span class="w"> </span>-n<span class="w"> </span>openshift-gitops<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .status.resources[?(@.requiresPruning==true)]}{.kind}/{.name}{"\n"}{end}'</span>
+</code></pre></div>
+<p>It prints <code>Tenant/alpha</code>, <code>Tenant/constellation</code>, <code>Extensions/alpha</code> and <code>Extensions/constellation</code>. An organization uses the Tenant that has its name: do not delete <code>alpha</code> or <code>constellation</code> while an organization of that name exists. Contact us if you want the four objects removed.</p>
 <h2 id="configuration-and-api-changes">Configuration and API Changes<a class="headerlink" href="#configuration-and-api-changes" title="Permanent link">#</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">#</a></h3>
 <table>
@@ -8409,6 +8481,10 @@ kubectl<span class="w"> </span>get<span class="w"> </span>csv<span class="w"> </
 <tr>
 <td><code>externalSecrets.operator</code> cannot be changed on a running cluster</td>
 <td>Choose the operator when you install the cluster</td>
+</tr>
+<tr>
+<td><code>User</code> and <code>Group</code> claims are created but never become ready. The same holds for <code>IdentityProvider</code> claims where that API is installed. This release does not install the connection object they need, the <code>ClusterProviderConfig</code> named <code>keycloak-config-rhbk-public</code></td>
+<td>Create the object yourself, or upgrade to a release that installs it: <code>ksp-system</code> 0.0.60 or later on an installation from the distribution registry. See <a href="../installation/scobasic.html#users-and-groups-are-created-but-never-become-ready">Users and groups are created but never become Ready</a></td>
 </tr>
 </tbody>
 </table>

@@ -132,7 +132,9 @@
   {
     "version": "docs-release-1.4.0",
     "title": "docs-release-1.4.0",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-release-notes-next-eso-default",
@@ -152,9 +154,7 @@
   {
     "version": "docs-postgres-storage-sizes",
     "title": "docs-postgres-storage-sizes",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-postgres-backup-byo",

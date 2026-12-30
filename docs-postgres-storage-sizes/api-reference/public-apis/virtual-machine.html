@@ -5,10 +5,10 @@
       
       
       
-        <link rel="canonical" href="https://docs.stakater.com/cloud-orchestrator/docs-postgres-storage-sizes/api-reference/public-apis/virtual-machine.html">
+        <link rel="canonical" href="https://docs.stakater.com/stakater-cloud-orchestrator/docs-postgres-storage-sizes/api-reference/public-apis/virtual-machine.html">
       
       
-        <link rel="prev" href="openshift-cluster.html">
+        <link rel="prev" href="openshift-node-pool.html">
       
       
         <link rel="next" href="s3-bucket.html">
@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.svg">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.3">
     
     
       
@@ -50,7 +50,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -59,7 +59,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-TTH1YYW5TX"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-TTH1YYW5TX",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-TTH1YYW5TX",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-TTH1YYW5TX"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-TTH1YYW5TX",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-TTH1YYW5TX",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>if("undefined"!=typeof __md_analytics){var consent=__md_get("__consent");consent&&consent.analytics&&__md_analytics()}</script>
   
@@ -2344,6 +2344,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../../cloud-user-guide/organization-administration.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organization Administration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../cloud-user-guide/kubectl-access/setup-kubectl.html" class="md-nav__link">
         
   
@@ -2985,6 +3013,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../../how-to-guides/user/add-organization-administrator.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Add an Organization Administrator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-to-guides/user/connect-identity-provider.html" class="md-nav__link">
         
   
@@ -3021,6 +3077,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     
   
     How to Provision an OpenShift Cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to-guides/user/add-openshift-node-pool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Add a Node Pool to an OpenShift Cluster
   
 
     
@@ -3301,6 +3385,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     
   
     How to Expose an Internal Service via the Mesh
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to-guides/user/connect-machine-to-virtual-machine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Connect a Machine Outside the Mesh to a Virtual Machine
   
 
     
@@ -3625,6 +3737,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../../installation/footprint.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resource footprint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../installation/openshift.html" class="md-nav__link">
         
   
@@ -3681,6 +3821,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../../installation/dns-and-certificates.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS and Certificates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../installation/private-ca.html" class="md-nav__link">
         
   
@@ -3709,6 +3877,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../../installation/http-proxy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installing Behind an HTTP Proxy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../installation/branded-urls.html" class="md-nav__link">
         
   
@@ -3717,6 +3913,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     
   
     Branded URLs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/kcp-admin-sign-in.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KCP Administrator Sign-in
   
 
     
@@ -3786,6 +4010,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/platform-backups.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform Backups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3819,7 +4071,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   <span class="md-ellipsis">
     
   
-    Solutions and Marketplace
+    Release Notes
   
 
     
@@ -3832,6 +4084,284 @@ This documentation is for a pull request deployment and is unreleased, it is onl
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Release Notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../release-notes/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../release-notes/1.3.0.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release 1.3.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../release-notes/versioning.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versioning Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../release-notes/release-data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release Data Format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5">
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform Configuration APIs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Platform Configuration APIs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../platform-configuration/overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform Configuration APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../platform-configuration/networking-config.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NetworkingConfig
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6">
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solutions and Marketplace
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3884,10 +4414,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4_2">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6_2">
         
           
-          <label class="md-nav__link" for="__nav_3_4_2" id="__nav_3_4_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_6_2" id="__nav_3_6_2_label" tabindex="0">
             
   
   
@@ -3905,8 +4435,8 @@ This documentation is for a pull request deployment and is unreleased, it is onl
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4_2">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4143,10 +4673,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7">
         
           
-          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
             
   
   
@@ -4164,8 +4694,8 @@ This documentation is for a pull request deployment and is unreleased, it is onl
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4190,6 +4720,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     
   
     Creating Organizations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../service-provider-guide/organizations/organization-settings.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organization Settings and Responsibilities
   
 
     
@@ -4310,10 +4868,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8">
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
             
   
   
@@ -4331,8 +4889,8 @@ This documentation is for a pull request deployment and is unreleased, it is onl
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4421,10 +4979,10 @@ This documentation is for a pull request deployment and is unreleased, it is onl
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9">
         
           
-          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_9" id="__nav_3_9_label" tabindex="0">
             
   
   
@@ -4442,8 +5000,8 @@ This documentation is for a pull request deployment and is unreleased, it is onl
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -5269,6 +5827,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="iam-organization-administrator.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IAM Organization Administrator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="iam-identity-provider.html" class="md-nav__link">
         
   
@@ -5305,6 +5891,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     
   
     OpenShift Cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="openshift-node-pool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift Node Pool
   
 
     
@@ -5442,6 +6056,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#cloud-init-from-the-vault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud-Init from the Vault
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5519,6 +6144,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     <span class="md-ellipsis">
       
         Public VM with Cloud-Init
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vm-with-cloud-init-from-the-vault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VM with Cloud-Init from the Vault
       
     </span>
   </a>
@@ -5716,6 +6352,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     
   
     MeshPolicy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="machine-access.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MachineAccess
   
 
     
@@ -6298,6 +6962,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#cloud-init-from-the-vault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud-Init from the Vault
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6375,6 +7050,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
     <span class="md-ellipsis">
       
         Public VM with Cloud-Init
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vm-with-cloud-init-from-the-vault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VM with Cloud-Init from the Vault
       
     </span>
   </a>
@@ -6511,7 +7197,7 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <td><code>ports.mesh[].port</code></td>
 <td><code>integer</code></td>
 <td>—</td>
-<td>Extra TCP port that enrolled devices may reach over the Mesh, for example a database (1–65535, up to 16). Needs <code>meshRoute.enabled: true</code>. The SSH port is always available and need not be listed</td>
+<td>Extra TCP port that enrolled devices may reach over the Mesh, for example a database (1–65535, up to 16). Needs <code>meshRoute.enabled: true</code>. The SSH port is always available and need not be listed. The platform also creates a Mesh group <code>&lt;organisation&gt;-&lt;project&gt;-&lt;name&gt;-ports</code> for the virtual machine, which a <a href="mesh-policy.html">MeshPolicy</a> can name as a destination to allow one source group onto this virtual machine only. See <a href="../../how-to-guides/user/connect-machine-to-virtual-machine.html">Connect a Machine Outside the Mesh to a Virtual Machine</a></td>
 </tr>
 <tr>
 <td><code>sshPublicKey.data</code></td>
@@ -6523,7 +7209,13 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <td><code>cloudInit.userData</code></td>
 <td><code>string</code></td>
 <td>—</td>
-<td>Cloud-init <code>userData</code> script injected on first boot</td>
+<td>Cloud-init <code>userData</code> script injected on first boot. Stored in the claim as plain text. Mutually exclusive with <code>cloudInit.secretPath</code></td>
+</tr>
+<tr>
+<td><code>cloudInit.secretPath</code></td>
+<td><code>string</code></td>
+<td>—</td>
+<td>Path to cloud-init user data stored in your organisation's Vault, relative to your project's folder. The entry holds the user data under the property <code>userdata</code>. Requires a Vault. Mutually exclusive with <code>cloudInit.userData</code>. See <a href="#cloud-init-from-the-vault">Cloud-Init from the Vault</a></td>
 </tr>
 <tr>
 <td><code>peers</code></td>
@@ -6600,6 +7292,16 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 </tr>
 </tbody>
 </table>
+<h3 id="cloud-init-from-the-vault">Cloud-Init from the Vault<a class="headerlink" href="#cloud-init-from-the-vault" title="Permanent link">#</a></h3>
+<p><code>cloudInit.secretPath</code> names an entry in your project's folder of your organisation's <a href="vault.html#project-access">Vault</a>. The platform reads the user data from it, so the user data never appears in the claim.</p>
+<ul>
+<li>The path is relative to your project's folder: <code>linux/web</code> reads <code>stakater/projects/&lt;organisation&gt;-&lt;project&gt;/linux/web</code>. <code>status.cloudInit.secretPath</code> shows the full path.</li>
+<li>The entry holds the whole cloud-init file as plain text under the property <code>userdata</code>.</li>
+<li>Each segment of the path starts with an ASCII letter or a digit and may contain ASCII letters, digits, <code>.</code>, <code>_</code> and <code>-</code>. Segments are separated by <code>/</code>. The path cannot start or end with <code>/</code>, no segment can be empty, and no segment can be a single dot or a double dot. The path can be at most 256 characters. A claim with any other path is rejected.</li>
+<li>The VM does not start until the user data has loaded. If the entry is stored after the claim is applied, the VM starts by itself.</li>
+<li>If the entry is removed after it loaded, the VM keeps the user data it loaded, and the claim reports not ready until the entry can be read again. Keep the entry for as long as the claim exists.</li>
+</ul>
+<p><code>status.cloudInit</code> reports the state. <a href="../../how-to-guides/user/provision-virtual-machine.html#keep-the-user-data-in-your-vault">Provision a Virtual Machine</a> walks through the steps and lists the messages.</p>
 <h2 id="status-fields">Status Fields<a class="headerlink" href="#status-fields" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -6636,6 +7338,11 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <td>Memory size (e.g., <code>4Gi</code>)</td>
 </tr>
 <tr>
+<td><code>status.vm.internalIP</code></td>
+<td><code>string</code></td>
+<td>Address of the virtual machine inside the platform, the one Mesh peers use to reach it. Shown once it is assigned</td>
+</tr>
+<tr>
 <td><code>status.vm.serviceIP</code></td>
 <td><code>string</code></td>
 <td>LoadBalancer IP address (if <code>connection: public</code>)</td>
@@ -6654,6 +7361,31 @@ This documentation is for a pull request deployment and is unreleased, it is onl
 <td><code>status.vm.conditions</code></td>
 <td><code>array</code></td>
 <td>Conditions representing the VM state</td>
+</tr>
+<tr>
+<td><code>status.cloudInit.source</code></td>
+<td><code>string</code></td>
+<td>Where the user data comes from (<code>openbao</code>). <code>status.cloudInit</code> is present only when <code>cloudInit.secretPath</code> is set</td>
+</tr>
+<tr>
+<td><code>status.cloudInit.secretStore</code></td>
+<td><code>string</code></td>
+<td>Your organisation's Vault, as the platform's secret store names it</td>
+</tr>
+<tr>
+<td><code>status.cloudInit.secretPath</code></td>
+<td><code>string</code></td>
+<td>Full Vault path the platform reads. The user data is that entry's <code>userdata</code> property</td>
+</tr>
+<tr>
+<td><code>status.cloudInit.ready</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code> when the last read of the user data succeeded</td>
+</tr>
+<tr>
+<td><code>status.cloudInit.message</code></td>
+<td><code>string</code></td>
+<td>State of the user data in plain words, for example why it did not load</td>
 </tr>
 <tr>
 <td><code>status.peering.address</code></td>
@@ -6943,6 +7675,22 @@ default are still exposed on port <code>22000</code>.</p>
 <span class="w">        </span><span class="no">packages:</span>
 <span class="w">          </span><span class="no">- git</span>
 <span class="w">          </span><span class="no">- curl</span>
+</code></pre></div>
+<h3 id="vm-with-cloud-init-from-the-vault">VM with Cloud-Init from the Vault<a class="headerlink" href="#vm-with-cloud-init-from-the-vault" title="Permanent link">#</a></h3>
+<p>The user data is stored in the project's Vault folder at <code>linux/web</code>, under the property <code>userdata</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">compute.cloud.stakater.com/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VirtualMachine</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-vm</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">parameters</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">flavour</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fedora</span>
+<span class="w">    </span><span class="nt">instanceType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">o1.small</span>
+<span class="w">    </span><span class="nt">connection</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">private</span>
+<span class="w">    </span><span class="nt">sshPublicKey</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">data</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;base64-encoded-ssh-public-key&gt;</span>
+<span class="w">    </span><span class="nt">cloudInit</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">secretPath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linux/web</span>
 </code></pre></div>
 <h3 id="vm-reachable-from-an-openshift-cluster">VM Reachable from an OpenShift Cluster<a class="headerlink" href="#vm-reachable-from-an-openshift-cluster" title="Permanent link">#</a></h3>
 <p>The project must use <code>network.mode: native</code>. Workloads on the <code>app-cluster</code> OpenShift cluster can reach PostgreSQL on port 5432; nothing else can.</p>
@@ -7650,7 +8398,7 @@ default are still exposed on port <code>22000</code>.</p>
           </form>
         </aside>
       </div>
-      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout(function(){document.querySelector("[data-md-component=consent]").hidden=!1},250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map(function(e){return[e,!0]}))),location.hash="",location.reload()})</script>
     
     
       

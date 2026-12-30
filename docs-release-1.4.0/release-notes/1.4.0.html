@@ -3097,6 +3097,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../how-to-guides/user/add-openshift-node-pool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Add a Node Pool to an OpenShift Cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../how-to-guides/user/connect-to-openshift-cluster.html" class="md-nav__link">
         
   
@@ -4285,6 +4313,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
         
       </ul>
     </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-log-storage-bucket-deletes-logs-older-than-7-days" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The log storage bucket deletes logs older than 7 days
+      
+    </span>
+  </a>
   
 </li>
         
@@ -6232,6 +6271,34 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
   
     <li class="md-nav__item">
+      <a href="../api-reference/public-apis/openshift-node-pool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift Node Pool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../api-reference/public-apis/virtual-machine.html" class="md-nav__link">
         
   
@@ -7085,6 +7152,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#the-log-storage-bucket-deletes-logs-older-than-7-days" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The log storage bucket deletes logs older than 7 days
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7261,11 +7339,13 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.6
 <h2 id="highlights">Highlights<a class="headerlink" href="#highlights" title="Permanent link">#</a></h2>
 <ul>
 <li><strong>Breaking: the Postgres backup API moves to its own chart.</strong> Check one annotation before you upgrade, or the upgrade deletes every <code>XPostgresBackup</code>. See <a href="#breaking-changes">Breaking Changes</a>.</li>
+<li><strong>Breaking: the log storage bucket deletes logs older than 7 days.</strong> On the <code>hosting</code> variant, the first pass after the upgrade deletes them and they cannot be restored. Export the logs you need first. See <a href="#breaking-changes">Breaking Changes</a>.</li>
 <li><strong>New: administrator sign-in to the control plane</strong> with a personal identity from an OIDC provider (<code>kcpAdminAuth</code>), so the audit log names the person.</li>
 <li><strong>New: keep a cluster's own certificates.</strong> <code>certificate.patchDefaultIngress</code> and <code>certificate.patchApiServer</code> leave the default router and the API server certificates alone.</li>
 <li><strong>New: KCP quota controller</strong>, off by default, turned on with <code>quotaController.enabled</code>.</li>
 <li><strong>Branded mesh hostnames:</strong> <code>branding.authHostMesh</code> also serves the mesh under a domain derived from <code>authHost</code>.</li>
-<li><strong>Backups and storage:</strong> seven nightly cluster backups are kept instead of one, the log storage bucket expires objects after 7 days, and OpenShift Data Foundation gets higher memory limits.</li>
+<li><strong>Backups and storage:</strong> seven nightly cluster backups are kept instead of one, and OpenShift Data Foundation gets higher memory limits.</li>
+<li><strong>Access:</strong> organization administrators can read the credentials of a <code>TechnicalUser</code>.</li>
 <li><strong>Console 0.74.0:</strong> an Activity feed on the dashboard, more branding options, and logging out ends the identity provider session.</li>
 <li><strong>Upgrades:</strong> KCP 0.33.8 (<code>kcp-operator-config</code> 0.2.3).</li>
 </ul>
@@ -7330,6 +7410,13 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.6
 <td>0.0.6</td>
 <td>Same version as before, new installer</td>
 <td><code>hosting</code>, <code>scobasic</code></td>
+</tr>
+<tr>
+<td><code>rh-loki-operator-instance</code></td>
+<td>Helm chart</td>
+<td>1.1.0</td>
+<td>Upgraded from 1.0.10. The log storage bucket expires objects after 7 days, see <a href="#breaking-changes">Breaking Changes</a></td>
+<td><code>hosting</code></td>
 </tr>
 </tbody>
 </table>
@@ -7538,12 +7625,6 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.6
 <td>all</td>
 </tr>
 <tr>
-<td><code>rh-loki-operator-instance</code></td>
-<td>1.0.10</td>
-<td>1.1.0</td>
-<td><code>hosting</code></td>
-</tr>
-<tr>
 <td><code>rh-openshift-gitops-instance</code></td>
 <td>1.0.62</td>
 <td>1.1.0</td>
@@ -7685,14 +7766,9 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.6
 </thead>
 <tbody>
 <tr>
-<td>The previous platform release (<code>kubestack-config</code> 0.8.28, <code>kubestack-plus</code> 0.1.2)</td>
+<td>Release 1.3.0 (<code>kubestack-config</code> 0.8.28, <code>kubestack-plus</code> 0.1.2; <code>crossplane-package-ksp-system</code> 0.0.57 on an installation from the distribution registry)</td>
 <td>Supported</td>
-<td>Do the check before upgrading in <a href="#breaking-changes">Breaking Changes</a> first. Where it fails, upgrade to <code>kubestack-config</code> 0.8.30 first, then to this release</td>
-</tr>
-<tr>
-<td>Release 1.3.0 on an installation from the distribution registry (<code>crossplane-package-ksp-system</code> 0.0.57)</td>
-<td>Supported</td>
-<td>Upgrade the chart to 0.0.60 first, then to 0.0.61. This is the path that was tested. Before the step to 0.0.60, do the check in <a href="#breaking-changes">Breaking Changes</a>, and set the annotation by hand where it fails. For the commands, see <a href="../installation/scobasic.html#upgrading-the-platform">Upgrading the platform</a></td>
+<td>Do the actions before upgrading in <a href="#breaking-changes">Breaking Changes</a> first. Then upgrade the chart to 0.0.60, and then to 0.0.61. This is the path that was tested. For the commands, see <a href="../installation/scobasic.html#upgrading-the-platform">Upgrading the platform</a></td>
 </tr>
 </tbody>
 </table>
@@ -7708,7 +7784,7 @@ kubectl<span class="w"> </span>get<span class="w"> </span>xpostgresbackups<span 
 <h2 id="breaking-changes">Breaking Changes<a class="headerlink" href="#breaking-changes" title="Permanent link">#</a></h2>
 <h3 id="the-postgres-backup-api-moves-to-its-own-chart">The Postgres backup API moves to its own chart<a class="headerlink" href="#the-postgres-backup-api-moves-to-its-own-chart" title="Permanent link">#</a></h3>
 <p><strong>What changes.</strong> The Crossplane package <code>postgres-backup</code> (Configuration <code>package-postgres-backup</code>, kind <code>XPostgresBackup</code>) is installed by the new chart <code>crossplane-package-postgres-backup</code> instead of <code>crossplane-package-aws-backup-bucket</code>. The Configuration keeps its name and version, and the new chart takes it over.</p>
-<p><strong>Who is affected.</strong> Clusters on the <code>hosting</code> and <code>scobasic</code> variants that upgrade from a <code>kubestack-config</code> older than 0.8.30. That includes the previous platform release (0.8.28). On such a cluster the Configuration lacks the annotation that stops Argo CD from pruning it. The upgrade then removes the Configuration, and with it the <code>XPostgresBackup</code> API and every <code>XPostgresBackup</code>. New installations are not affected.</p>
+<p><strong>Who is affected.</strong> Clusters on the <code>hosting</code> and <code>scobasic</code> variants that upgrade from release 1.3.0 (<code>kubestack-config</code> 0.8.28) or older. On such a cluster the Configuration lacks the annotation that stops Argo CD from pruning it. The upgrade then removes the Configuration, and with it the <code>XPostgresBackup</code> API and every <code>XPostgresBackup</code>. New installations are not affected.</p>
 <h4 id="before-you-upgrade">Before you upgrade<a class="headerlink" href="#before-you-upgrade" title="Permanent link">#</a></h4>
 <ol>
 <li>Note the objects you have: <code>kubectl get xpostgresbackups -A</code>.</li>
@@ -7721,17 +7797,21 @@ kubectl<span class="w"> </span>get<span class="w"> </span>xpostgresbackups<span 
 <li>
 <p>If it prints <code>Prune=false,Delete=false</code>, upgrade to this release.</p>
 </li>
-<li>If it prints nothing, upgrade to <code>kubestack-config</code> 0.8.30 first, and keep <code>kubestack-plus</code> at 0.1.2. Run the check again until it prints the value, then upgrade to this release.</li>
 <li>
-<p>On an installation from the distribution registry, no version of <code>crossplane-package-ksp-system</code> carries <code>kubestack-config</code> 0.8.30. If the check prints nothing there, set the annotation yourself, directly before you upgrade the chart:</p>
+<p>If it prints nothing, set the annotation yourself, directly before you upgrade:</p>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>annotate<span class="w"> </span>configurations.pkg.crossplane.io<span class="w"> </span>package-postgres-backup<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>argocd.argoproj.io/sync-options<span class="o">=</span><span class="nv">Prune</span><span class="o">=</span>false,Delete<span class="o">=</span><span class="nb">false</span>
 </code></pre></div>
-<p>Run the check again. It prints <code>Prune=false,Delete=false</code>. Then upgrade. You do not remove the annotation afterwards: from this release on, the platform sets it itself. If you decide not to upgrade, remove it with <code>kubectl annotate configurations.pkg.crossplane.io package-postgres-backup argocd.argoproj.io/sync-options-</code>.</p>
+<p>Run the check again. It prints <code>Prune=false,Delete=false</code>. Then upgrade. On an installation from the distribution registry, do this before the step to chart version 0.0.60. You do not remove the annotation afterwards: from this release on, the platform sets it itself. If you decide not to upgrade, remove it with <code>kubectl annotate configurations.pkg.crossplane.io package-postgres-backup argocd.argoproj.io/sync-options-</code>.</p>
 </li>
 </ol>
 <h4 id="after-you-upgrade">After you upgrade<a class="headerlink" href="#after-you-upgrade" title="Permanent link">#</a></h4>
 <p>Run the commands in <a href="#verify-the-upgrade">Verify the Upgrade</a>. The Configuration is installed and healthy, and the list of <code>XPostgresBackup</code> objects is the one you noted.</p>
+<h3 id="the-log-storage-bucket-deletes-logs-older-than-7-days">The log storage bucket deletes logs older than 7 days<a class="headerlink" href="#the-log-storage-bucket-deletes-logs-older-than-7-days" title="Permanent link">#</a></h3>
+<p><strong>What changes.</strong> Objects in the log storage bucket of <code>rh-loki-operator-instance</code> expire after 7 days. The first pass after the upgrade deletes every object older than that. Deleted logs cannot be restored.</p>
+<p><strong>Who is affected.</strong> Clusters on the <code>hosting</code> variant that hold logs older than 7 days and still need them.</p>
+<p><strong>Before you upgrade.</strong> Export the logs older than 7 days that you need to keep.</p>
+<p><strong>After you upgrade.</strong> The platform keeps logs for 7 days.</p>
 <h2 id="configuration-and-api-changes">Configuration and API Changes<a class="headerlink" href="#configuration-and-api-changes" title="Permanent link">#</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">#</a></h3>
 <table>
@@ -7783,7 +7863,7 @@ kubectl<span class="w"> </span>get<span class="w"> </span>xpostgresbackups<span 
 </tr>
 <tr>
 <td><code>KubeStackConfig</code> <code>spec.parameters.audit.enabled</code></td>
-<td><code>true</code> now turns audit on for every organization. Leave an organization out with <code>spec.parameters.audit.enabled: false</code> on its <code>Organization</code></td>
+<td><code>true</code> now turns audit on for every organization. On a cluster that already has <code>true</code>, organizations that had no audit get it on upgrade. The default stays <code>false</code>. Leave an organization out with <code>spec.parameters.audit.enabled: false</code> on its <code>Organization</code></td>
 </tr>
 <tr>
 <td>Nightly cluster backups</td>
@@ -7791,7 +7871,7 @@ kubectl<span class="w"> </span>get<span class="w"> </span>xpostgresbackups<span 
 </tr>
 <tr>
 <td>Log storage bucket (<code>rh-loki-operator-instance</code>)</td>
-<td>Objects expire after 7 days. The first pass after the upgrade deletes the whole backlog older than that. <code>hosting</code> variant</td>
+<td><strong>Breaking.</strong> Objects expire after 7 days. The first pass after the upgrade deletes the whole backlog older than that. <code>hosting</code> variant. See <a href="#breaking-changes">Breaking Changes</a></td>
 </tr>
 <tr>
 <td>OpenShift Data Foundation (<code>odf-instance</code>)</td>

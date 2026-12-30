@@ -511,6 +511,46 @@ When no display extension is set, the UI infers from schema:
 | `type: object` | `object` (nested fields) |
 | `type: array` | `array` (list editor) |
 
+#### Field descriptions
+
+A property's `description` is the field's help text. The schema carries one `description` per
+property, so the form splits it: the **first sentence** renders inline under the label as the
+summary, and the full description sits behind a help icon next to the label, shown in a
+tooltip on hover, keyboard focus or click. A description that is one short sentence renders
+whole, with no icon.
+
+**Write the first sentence to stand alone.** It is all most users read, so it must say what the
+field is without the sentences after it, and fit in 120 characters. Put conditions, formats and
+cross-references in the sentences that follow.
+
+```yaml
+# Good: the summary is complete on its own.
+description: >-
+  Path to your answer file in your organization's OpenBao. Relative to your project's own
+  area: `win/standard` reads stakater/projects/<project>/win/standard.
+
+# Poor: the first sentence runs past 250 characters and is cut mid-clause.
+description: >-
+  Path, relative to your project's own area of your organization's OpenBao, of an entry
+  holding your answer file under the property autounattend.xml: `win/standard` reads ...
+```
+
+The split follows these rules:
+
+- A sentence ends at a period, `?` or `!` followed by a space and a capital letter, or at the
+  end of the text. A period inside a name (`autounattend.xml`, `status.sysprep.secretPath`) or
+  before a lower-case word does not end it.
+- A period after `e.g.`, `i.e.`, `etc.`, `vs.`, `approx.`, `cf.`, `incl.` or `excl.` does not
+  end a sentence, so `e.g. Windows Server` stays whole. When one of them does close a sentence,
+  the summary runs on to the next sentence end.
+- A first sentence over 120 characters is cut at a word boundary and ends with `…`.
+- Line breaks read as spaces, in the summary and in the tooltip.
+- A checkbox uses the summary as its label, or the field label when it has no description.
+- A `readonly` field follows the same rules.
+- An editable select shows no description; its options carry their own.
+- The description is never used as an input placeholder. A text, number or `textarea` input
+  shows `Enter <label>...` instead.
+
 ### Detail Context
 
 | Schema | Condition | Inferred Display |

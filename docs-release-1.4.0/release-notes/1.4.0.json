@@ -7,9 +7,9 @@
   "notes": "1.4.0.html",
   "upgradePaths": [
     {
-      "from": null,
+      "from": "1.3.0",
       "supported": true,
-      "notes": "From release 1.3.0: kubestack-config 0.8.28 and kubestack-plus 0.1.2. Do the actions in breakingChanges[].before first. On an installation from the distribution registry, this release is crossplane-package-ksp-system 0.0.61: from 0.0.57 (release 1.3.0), upgrade the chart to 0.0.60 first, then to 0.0.61. This is the path that was tested."
+      "notes": "From release 1.3.0: kubestack-config 0.8.28 and kubestack-plus 0.1.2. Do the actions in breakingChanges[].before first. On an installation from the distribution registry, this release is crossplane-package-ksp-system 0.0.61: from 0.0.57 (release 1.3.0), upgrade the chart to 0.0.60 first, then to 0.0.61. This is the path that was tested. On scobasic, it removes the Application operator-catalogs, which ksp-system 0.0.57 still installs."
     }
   ],
   "components": [
@@ -590,12 +590,23 @@
       "affects": "Clusters on the hosting variant that hold logs older than 7 days and still need them.",
       "impact": "Objects in the log storage bucket of rh-loki-operator-instance expire after 7 days. The first pass after the upgrade deletes every object older than that. Deleted logs cannot be restored.",
       "before": [
-        "Export the logs older than 7 days that you need to keep."
+        "Export the logs older than 7 days that you need to keep. On an installation from the distribution registry, do this before the step to chart version 0.0.60."
       ],
       "after": [
         "The platform keeps logs for 7 days."
       ],
       "docs": "1.4.0.html#the-log-storage-bucket-deletes-logs-older-than-7-days"
+    },
+    {
+      "id": "postgres-storage-fixed-sizes",
+      "title": "Postgres storage comes in fixed sizes",
+      "affects": "Anyone who creates a Postgres database with a storage size other than 50Gi, 100Gi, 250Gi or 500Gi.",
+      "impact": "A new database with another size is not created, and status.storage.message says why. A new database without a size gets 50Gi (was 10Gi). An existing database keeps its disk, and shows the message until a listed size at least as large as the disk is chosen.",
+      "before": [
+        "In manifests and templates that create new databases, set a listed size or leave the size out. On an installation from the distribution registry, do this before the step to chart version 0.0.60."
+      ],
+      "after": [],
+      "docs": "1.4.0.html#postgres-storage-comes-in-fixed-sizes"
     }
   ],
   "interfaceChanges": [
@@ -636,6 +647,14 @@
       "change": "added",
       "breaking": false,
       "summary": "Now installed by crossplane-package-aws-service-dns-record on clusters with aws.enabled."
+    },
+    {
+      "interface": "Postgres spec.parameters.storage.size",
+      "type": "api",
+      "change": "changed",
+      "breaking": true,
+      "summary": "One of 50Gi, 100Gi, 250Gi or 500Gi. Unset means 50Gi for a new database (was 10Gi).",
+      "docs": "1.4.0.html#postgres-storage-comes-in-fixed-sizes"
     },
     {
       "interface": "postgres-backup installer",

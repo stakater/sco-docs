@@ -4327,6 +4327,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#postgres-storage-comes-in-fixed-sizes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Postgres storage comes in fixed sizes
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7163,6 +7174,17 @@ This documentation is for a pull request deployment and is unreleased, it is onl
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#postgres-storage-comes-in-fixed-sizes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Postgres storage comes in fixed sizes
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7339,7 +7361,9 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.6
 <h2 id="highlights">Highlights<a class="headerlink" href="#highlights" title="Permanent link">#</a></h2>
 <ul>
 <li><strong>Breaking: the Postgres backup API moves to its own chart.</strong> Check one annotation before you upgrade, or the upgrade deletes every <code>XPostgresBackup</code>. See <a href="#breaking-changes">Breaking Changes</a>.</li>
-<li><strong>Breaking: the log storage bucket deletes logs older than 7 days.</strong> On the <code>hosting</code> variant, the first pass after the upgrade deletes them and they cannot be restored. Export the logs you need first. See <a href="#breaking-changes">Breaking Changes</a>.</li>
+<li><strong>Breaking: the log storage bucket deletes logs older than 7 days.</strong> On the <code>hosting</code> variant, the first pass after the upgrade deletes them, and they cannot be restored. Export the logs you need first. See <a href="#breaking-changes">Breaking Changes</a>.</li>
+<li><strong>Breaking: Postgres storage comes in fixed sizes.</strong> A new database uses 50Gi, 100Gi, 250Gi or 500Gi. See <a href="#breaking-changes">Breaking Changes</a>.</li>
+<li><strong>Audit covers every organization.</strong> On a cluster with <code>audit.enabled: true</code>, organizations without audit get it on upgrade. To leave one out, set <code>audit.enabled: false</code> on its <code>Organization</code> first.</li>
 <li><strong>New: administrator sign-in to the control plane</strong> with a personal identity from an OIDC provider (<code>kcpAdminAuth</code>), so the audit log names the person.</li>
 <li><strong>New: keep a cluster's own certificates.</strong> <code>certificate.patchDefaultIngress</code> and <code>certificate.patchApiServer</code> leave the default router and the API server certificates alone.</li>
 <li><strong>New: KCP quota controller</strong>, off by default, turned on with <code>quotaController.enabled</code>.</li>
@@ -7768,7 +7792,7 @@ ghcr.io/stakater/compositions/xpackage/kubestack-plus:0.1.6
 <tr>
 <td>Release 1.3.0 (<code>kubestack-config</code> 0.8.28, <code>kubestack-plus</code> 0.1.2; <code>crossplane-package-ksp-system</code> 0.0.57 on an installation from the distribution registry)</td>
 <td>Supported</td>
-<td>Do the actions before upgrading in <a href="#breaking-changes">Breaking Changes</a> first. Then upgrade the chart to 0.0.60, and then to 0.0.61. This is the path that was tested. For the commands, see <a href="../installation/scobasic.html#upgrading-the-platform">Upgrading the platform</a></td>
+<td>Do the actions before upgrading in <a href="#breaking-changes">Breaking Changes</a> first. Then upgrade the chart to 0.0.60, and then to 0.0.61. This is the path that was tested. On <code>scobasic</code>, it removes the Application <code>operator-catalogs</code>, which <code>ksp-system</code> 0.0.57 still installs. For the commands, see <a href="../installation/scobasic.html#upgrading-the-platform">Upgrading the platform</a></td>
 </tr>
 </tbody>
 </table>
@@ -7802,7 +7826,7 @@ kubectl<span class="w"> </span>get<span class="w"> </span>xpostgresbackups<span 
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>annotate<span class="w"> </span>configurations.pkg.crossplane.io<span class="w"> </span>package-postgres-backup<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>argocd.argoproj.io/sync-options<span class="o">=</span><span class="nv">Prune</span><span class="o">=</span>false,Delete<span class="o">=</span><span class="nb">false</span>
 </code></pre></div>
-<p>Run the check again. It prints <code>Prune=false,Delete=false</code>. Then upgrade. On an installation from the distribution registry, do this before the step to chart version 0.0.60. You do not remove the annotation afterwards: from this release on, the platform sets it itself. If you decide not to upgrade, remove it with <code>kubectl annotate configurations.pkg.crossplane.io package-postgres-backup argocd.argoproj.io/sync-options-</code>.</p>
+<p>Run the check again. It prints <code>Prune=false,Delete=false</code>. Then upgrade. On an installation from the distribution registry, do this before the step to chart version 0.0.60. You do not remove the annotation afterward: from this release on, the platform sets it itself. If you decide not to upgrade, remove it with <code>kubectl annotate configurations.pkg.crossplane.io package-postgres-backup argocd.argoproj.io/sync-options-</code>.</p>
 </li>
 </ol>
 <h4 id="after-you-upgrade">After you upgrade<a class="headerlink" href="#after-you-upgrade" title="Permanent link">#</a></h4>
@@ -7810,8 +7834,13 @@ kubectl<span class="w"> </span>get<span class="w"> </span>xpostgresbackups<span 
 <h3 id="the-log-storage-bucket-deletes-logs-older-than-7-days">The log storage bucket deletes logs older than 7 days<a class="headerlink" href="#the-log-storage-bucket-deletes-logs-older-than-7-days" title="Permanent link">#</a></h3>
 <p><strong>What changes.</strong> Objects in the log storage bucket of <code>rh-loki-operator-instance</code> expire after 7 days. The first pass after the upgrade deletes every object older than that. Deleted logs cannot be restored.</p>
 <p><strong>Who is affected.</strong> Clusters on the <code>hosting</code> variant that hold logs older than 7 days and still need them.</p>
-<p><strong>Before you upgrade.</strong> Export the logs older than 7 days that you need to keep.</p>
+<p><strong>Before you upgrade.</strong> Export the logs older than 7 days that you need to keep. On an installation from the distribution registry, do this before the step to chart version 0.0.60.</p>
 <p><strong>After you upgrade.</strong> The platform keeps logs for 7 days.</p>
+<h3 id="postgres-storage-comes-in-fixed-sizes">Postgres storage comes in fixed sizes<a class="headerlink" href="#postgres-storage-comes-in-fixed-sizes" title="Permanent link">#</a></h3>
+<p><strong>What changes.</strong> <code>spec.parameters.storage.size</code> of a <code>Postgres</code> claim is one of <code>50Gi</code>, <code>100Gi</code>, <code>250Gi</code> or <code>500Gi</code>. A new database without a size gets <code>50Gi</code>; before, it got <code>10Gi</code>.</p>
+<p><strong>Who is affected.</strong> Anyone who creates a database with another size, for example a claim with <code>10Gi</code> applied again from GitOps. No database is created, and <code>status.storage.message</code> says why. An existing database keeps its disk, and shows that message until you choose a listed size at least as large as the disk.</p>
+<p><strong>Before you upgrade.</strong> In manifests and templates that create new databases, set a listed size or leave the size out. On an installation from the distribution registry, do this before the step to chart version 0.0.60.</p>
+<p><strong>After you upgrade.</strong> See <a href="../how-to-guides/user/create-postgres.html">Create a PostgreSQL database</a>.</p>
 <h2 id="configuration-and-api-changes">Configuration and API Changes<a class="headerlink" href="#configuration-and-api-changes" title="Permanent link">#</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">#</a></h3>
 <table>
@@ -7856,6 +7885,10 @@ kubectl<span class="w"> </span>get<span class="w"> </span>xpostgresbackups<span 
 <tr>
 <td><code>postgres-backup</code> installer</td>
 <td><strong>Breaking.</strong> See <a href="#breaking-changes">Breaking Changes</a></td>
+</tr>
+<tr>
+<td><code>Postgres</code> claim <code>spec.parameters.storage.size</code></td>
+<td><strong>Breaking.</strong> One of <code>50Gi</code>, <code>100Gi</code>, <code>250Gi</code> or <code>500Gi</code>. Unset means <code>50Gi</code> for a new database, was <code>10Gi</code>. See <a href="#breaking-changes">Breaking Changes</a></td>
 </tr>
 <tr>
 <td><code>KubeStackConfig</code> <code>spec.parameters.branding.authHostMesh</code></td>

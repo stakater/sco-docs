@@ -88,6 +88,7 @@ nav:
           - installation/dns-and-certificates.md
           - installation/private-ca.md
           - installation/http-proxy.md
+          - installation/mirror-registry-host.md
           - installation/branded-urls.md
           - installation/kcp-admin-sign-in.md
           - installation/openbao-unseal.md

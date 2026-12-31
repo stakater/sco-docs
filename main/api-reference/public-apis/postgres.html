@@ -7079,8 +7079,8 @@ This documentation is either for an old version, or for the unreleased 'main' ve
 <tr>
 <td><code>storage.size</code></td>
 <td><code>string</code></td>
-<td><code>10Gi</code></td>
-<td>Disk size per PostgreSQL instance</td>
+<td>smallest offered size</td>
+<td>Disk size per PostgreSQL instance, one of the sizes your platform offers, for example <code>50Gi</code>. A disk can grow but not shrink. See <a href="../../how-to-guides/user/create-postgres.html#storage-sizes">Storage sizes</a>.</td>
 </tr>
 <tr>
 <td><code>meshAccess.groups</code></td>
@@ -7126,6 +7126,11 @@ This documentation is either for an old version, or for the unreleased 'main' ve
 <td><code>status.plan.message</code></td>
 <td><code>string</code></td>
 <td>Set when the chosen size cannot be applied, with the reason</td>
+</tr>
+<tr>
+<td><code>status.storage.message</code></td>
+<td><code>string</code></td>
+<td>Set when the chosen storage size cannot be applied, with the reason</td>
 </tr>
 <tr>
 <td><code>status.connection.externalHost</code></td>

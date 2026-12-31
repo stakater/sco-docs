@@ -3424,6 +3424,17 @@ This documentation is either for an old version, or for the unreleased 'main' ve
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#storage-sizes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage sizes
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6989,6 +7000,17 @@ This documentation is either for an old version, or for the unreleased 'main' ve
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#storage-sizes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage sizes
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7197,8 +7219,8 @@ This documentation is either for an old version, or for the unreleased 'main' ve
 </tr>
 <tr>
 <td><code>parameters.storage.size</code></td>
-<td><code>10Gi</code></td>
-<td>Disk size per instance</td>
+<td>smallest offered size</td>
+<td>Disk size per instance, one of the sizes your platform offers (see <a href="#storage-sizes">Storage sizes</a>)</td>
 </tr>
 <tr>
 <td><code>parameters.exposeLoadBalancer</code></td>
@@ -7244,7 +7266,7 @@ This documentation is either for an old version, or for the unreleased 'main' ve
 <ul>
 <li>The size applies to every instance: three instances of <code>o1.medium</code> use three times its CPU and memory.</li>
 <li>Without a size, the database runs at a small default: each instance may use up to 2 CPU and 2Gi of memory.</li>
-<li>Disk is set separately with <code>parameters.storage.size</code>.</li>
+<li>Disk is set separately with <code>parameters.storage.size</code> (see <a href="#storage-sizes">Storage sizes</a>).</li>
 </ul>
 <div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database.cloud.stakater.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Postgres</span>
@@ -7258,6 +7280,54 @@ This documentation is either for an old version, or for the unreleased 'main' ve
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>postgres<span class="w"> </span>my-database<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.plan.message}'</span>
 </code></pre></div>
 <p>A database that already runs keeps its current CPU and memory until you choose an offered size.</p>
+<h3 id="storage-sizes">Storage sizes<a class="headerlink" href="#storage-sizes" title="Permanent link">#</a></h3>
+<p>Disk comes in fixed sizes. Each instance gets its own disk of the size you choose:</p>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>Disk per instance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>50Gi</code></td>
+<td>50 GB</td>
+</tr>
+<tr>
+<td><code>100Gi</code></td>
+<td>100 GB</td>
+</tr>
+<tr>
+<td><code>250Gi</code></td>
+<td>250 GB</td>
+</tr>
+<tr>
+<td><code>500Gi</code></td>
+<td>500 GB</td>
+</tr>
+</tbody>
+</table>
+<p>The console lists the sizes your platform offers, with their prices, when you create or edit a database.</p>
+<ul>
+<li>Without a size, a new database gets the smallest one.</li>
+<li>The size applies to every instance: three instances at <code>100Gi</code> use 300 GB.</li>
+<li>You can move a database to a larger size at any time. It does not restart.</li>
+<li>A disk cannot shrink. If you choose a smaller size, the database keeps its current disk.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">database.cloud.stakater.com/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Postgres</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-database</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">parameters</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">storage</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100Gi</span>
+</code></pre></div>
+<p>If you ask for a size the platform does not offer, a new database is not created. When a size cannot be applied, the claim says why:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>postgres<span class="w"> </span>my-database<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.storage.message}'</span>
+</code></pre></div>
+<p>A database created before the fixed sizes keeps its disk, and shows this message until you choose an offered size at least as large as the disk it has.</p>
 <h2 id="step-2-apply-the-claim">Step 2: Apply the Claim<a class="headerlink" href="#step-2-apply-the-claim" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>db.yaml
 </code></pre></div>

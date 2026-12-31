@@ -42,9 +42,7 @@
   {
     "version": "renovate-main-node-26.x",
     "title": "renovate-main-node-26.x",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "renovate-main-node-24.x-lockfile",
@@ -184,7 +182,9 @@
   {
     "version": "docs-mirror-registry-host",
     "title": "docs-mirror-registry-host",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-machine-access-reach-vm-ports",

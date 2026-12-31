@@ -150,13 +150,6 @@
     "aliases": []
   },
   {
-    "version": "docs-postgres-storage-sizes",
-    "title": "docs-postgres-storage-sizes",
-    "aliases": [
-      "latest"
-    ]
-  },
-  {
     "version": "docs-postgres-backup-byo",
     "title": "docs-postgres-backup-byo",
     "aliases": []

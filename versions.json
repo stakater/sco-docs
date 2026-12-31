@@ -132,7 +132,9 @@
   {
     "version": "docs-release-1.4.0",
     "title": "docs-release-1.4.0",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "docs-release-notes-next-eso-default",
@@ -182,9 +184,7 @@
   {
     "version": "docs-mirror-registry-host",
     "title": "docs-mirror-registry-host",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "docs-machine-access-reach-vm-ports",

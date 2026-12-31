@@ -147,6 +147,12 @@
                 "dev"
               ]
             }
+          },
+          "installedBy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       }

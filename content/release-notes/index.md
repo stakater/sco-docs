@@ -12,6 +12,8 @@ Release notes are keyed by the **platform release version**. This documentation 
 
 A release marked *Draft* describes changes that are merged but not yet released. Do not plan an upgrade from it: its content and its component versions can still change. When the version is assigned, the page and its JSON file are renamed to that version.
 
+To upgrade a `scobasic` installation, see [Upgrading `scobasic` Between Versions](scobasic-upgrades.md): the version to upgrade to, the tested upgrades and what each one needs.
+
 ## What Each Release Page Contains
 
 1. **Component versions** — every component the release changes, with its version, and the platform releases you can upgrade from

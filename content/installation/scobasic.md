@@ -1604,20 +1604,43 @@ it reports the cluster as complete and changes nothing. Upgrade the `ksp-system`
 release with Helm instead. You need Helm v3.14 or later, logged in to the
 registry with the same token you installed with.
 
-1. If the claim has `dns.type: byo`, check that it names the domain for hosted
-   OpenShift clusters. From `ksp-system` 0.0.53 on the platform requires it:
+Which version to upgrade to, which upgrades are tested, and what each one needs
+before and after it are in the release notes, see
+[Upgrading `scobasic` Between Versions](../release-notes/scobasic-upgrades.md).
+Read that page first, then follow the steps below.
+
+### Upgrade steps
+
+1. Save the state before the upgrade, so that you can compare afterward:
 
     ```bash
-    oc get kubestackconfig -A -o custom-columns='NAME:.metadata.name,DNS:.spec.parameters.dns.type,HOSTED-CLUSTER-DOMAIN:.spec.parameters.openshiftCluster.internal.baseDomain'
+    helm list -n ksp-system
+    oc get configurations.pkg.crossplane.io | grep ksp-system
+    oc get applications.argoproj.io -A | grep -v -E 'Synced\s+Healthy'
+    oc get organizations.infrastructure.stakater.com -A
     ```
 
-    If `DNS` is `byo` and `HOSTED-CLUSTER-DOMAIN` is `<none>`, add
-    `openshiftCluster.internal.baseDomain` to the claim before you upgrade, see
-    [Certificates and DNS](#certificates-and-dns). Otherwise, the platform stops
-    applying the claim after the upgrade, see
-    [Troubleshooting](#the-claim-reports-dnstype-is-byo).
+1. List your overrides. These are the `EnvironmentConfig` objects you created
+   to change a component. The ones the platform creates are owned by the
+   `KubeStackConfig` claim, and this command leaves them out:
 
-1. Check that you can read the version we gave you:
+    ```bash
+    oc get environmentconfigs -l kubestack.stakater.com/config-scope=addon \
+      -o custom-columns='NAME:.metadata.name,OWNER:.metadata.ownerReferences[0].kind' \
+      | grep -v KubeStackConfig
+    ```
+
+    If it prints only the header line, you have no overrides. An override
+    stays in force across the upgrade. A component whose version or values an
+    override sets keeps them, and does not follow the new version. For each
+    object in the list, decide whether the new version still needs it. To
+    remove an override, delete the object. To put it back, apply your file
+    again.
+
+1. Do what your upgrade needs beforehand, see
+   [What each jump needs](../release-notes/scobasic-upgrades.md#what-each-jump-needs).
+
+1. Check that you can read the version you upgrade to:
 
     ```bash
     helm show chart oci://ghcr.io/stakater/registry/charts/crossplane-package-ksp-system --version <version>
@@ -1636,6 +1659,12 @@ registry with the same token you installed with.
     Use `--reset-then-reuse-values`, not `--reuse-values`: the latter keeps the
     old package versions, so nothing changes.
 
+    Check that Helm has the new version: `helm list -n ksp-system` shows
+    `crossplane-package-ksp-system-<version>` with the status `deployed`.
+
+    Treat the upgrade as one-way. Going back to an earlier version, with
+    `helm rollback` or with a lower `--version`, is not tested.
+
 1. After a few minutes, check the platform packages moved and are healthy, and
    let Argo CD settle:
 
@@ -1643,6 +1672,33 @@ registry with the same token you installed with.
     oc get configurations.pkg.crossplane.io | grep ksp-system
     oc get applications.argoproj.io -A | grep -v -E 'Synced\s+Healthy'
     ```
+
+    The first command shows `kubestack-config` and `kubestack-plus` at the
+    versions the release notes give for
+    [your `ksp-system` version](../release-notes/scobasic-upgrades.md#which-version-to-upgrade-to),
+    with `INSTALLED` and `HEALTHY` both `True`.
+    The second command lists the Applications that are not `Synced` and
+    `Healthy`. Compare that list with the one you saved before the upgrade,
+    with
+    [Components that are unhealthy on every `scobasic` install](#components-that-are-unhealthy-on-every-scobasic-install),
+    and with what the release notes say your upgrade leaves behind.
+
+1. Check the organizations:
+
+    ```bash
+    oc get organizations.infrastructure.stakater.com -A
+    ```
+
+    Every organization that showed `READY` `True` before the upgrade shows it
+    again.
+
+1. Do what your upgrade needs afterward, see
+   [What each jump needs](../release-notes/scobasic-upgrades.md#what-each-jump-needs).
+
+If a check does not give the result described here, do not delete Applications
+or claims to retry, see
+[Unhealthy Applications: do not delete them to retry](#unhealthy-applications-do-not-delete-them-to-retry).
+Contact us with the output of the checks.
 
 ## What's Next?
 

@@ -48,7 +48,7 @@ spec:
 |-----------|---------|-------------|
 | `parameters.instances` | `1` | Number of PostgreSQL instances (replicas). Use `3` for HA. |
 | `parameters.plan` | — | Size of each instance: its CPU and memory (see [Sizes](#sizes)). Empty keeps the default size. |
-| `parameters.storage.size` | `10Gi` | Disk size per instance |
+| `parameters.storage.size` | smallest offered size | Disk size per instance, one of the sizes your platform offers (see [Storage sizes](#storage-sizes)) |
 | `parameters.exposeLoadBalancer` | `false` | When `true`, the database is reachable from outside the project |
 | `parameters.meshAccess.groups` | — | Organisation groups whose members may reach the database over your organisation's [Mesh](create-mesh.md) on port 5432. Once `meshAccess` is set, project members with database access are included automatically, even with an empty list. Leave `meshAccess` out for no mesh access. Database credentials still control who can log in. |
 
@@ -66,7 +66,7 @@ The console lists the sizes your platform offers, with their prices, when you cr
 
 - The size applies to every instance: three instances of `o1.medium` use three times its CPU and memory.
 - Without a size, the database runs at a small default: each instance may use up to 2 CPU and 2Gi of memory.
-- Disk is set separately with `parameters.storage.size`.
+- Disk is set separately with `parameters.storage.size` (see [Storage sizes](#storage-sizes)).
 
 ```yaml
 apiVersion: database.cloud.stakater.com/v1
@@ -85,6 +85,43 @@ kubectl get postgres my-database -o jsonpath='{.status.plan.message}'
 ```
 
 A database that already runs keeps its current CPU and memory until you choose an offered size.
+
+### Storage sizes
+
+Disk comes in fixed sizes. Each instance gets its own disk of the size you choose:
+
+| Size | Disk per instance |
+|------|-------------------|
+| `50Gi` | 50 GB |
+| `100Gi` | 100 GB |
+| `250Gi` | 250 GB |
+| `500Gi` | 500 GB |
+
+The console lists the sizes your platform offers, with their prices, when you create or edit a database.
+
+- Without a size, a new database gets the smallest one.
+- The size applies to every instance: three instances at `100Gi` use 300 GB.
+- You can move a database to a larger size at any time. It does not restart.
+- A disk cannot shrink. If you choose a smaller size, the database keeps its current disk.
+
+```yaml
+apiVersion: database.cloud.stakater.com/v1
+kind: Postgres
+metadata:
+  name: my-database
+spec:
+  parameters:
+    storage:
+      size: 100Gi
+```
+
+If you ask for a size the platform does not offer, a new database is not created. When a size cannot be applied, the claim says why:
+
+```bash
+kubectl get postgres my-database -o jsonpath='{.status.storage.message}'
+```
+
+A database created before the fixed sizes keeps its disk, and shows this message until you choose an offered size at least as large as the disk it has.
 
 ## Step 2: Apply the Claim
 
